@@ -41,6 +41,27 @@
   window.kahSetLang = setLang;
   window.kahLang = curLang;
 
+  // Show AI replies as clean text: turns **bold**, # headings and - lists into real
+  // formatting. Builds DOM nodes only, so a reply can never inject HTML.
+  window.kahRenderReply = function(el, text){
+    el.textContent = '';
+    const lines = String(text).split('\n');
+    lines.forEach((raw, i)=>{
+      const heading = /^\s*#{1,6}\s+/.test(raw);
+      let line = raw.replace(/^\s*#{1,6}\s+/, '').replace(/^(\s*)[-*]\s+/, '$1• ');
+      if (/^\s*(-{3,}|\*{3,})\s*$/.test(raw)) line = '';
+      if (heading) line = '**' + line.replace(/\*\*/g, '') + '**';
+      line.split(/(\*\*[^*]+\*\*)/).forEach(part=>{
+        if (/^\*\*[^*]+\*\*$/.test(part)) {
+          const b = document.createElement('strong');
+          b.textContent = part.slice(2, -2);
+          el.appendChild(b);
+        } else if (part) el.appendChild(document.createTextNode(part));
+      });
+      if (i < lines.length - 1) el.appendChild(document.createElement('br'));
+    });
+  };
+
   function activePage(){
     return document.body.getAttribute('data-page') || 'home';
   }
@@ -88,6 +109,7 @@
 
   function buildFooter(){
     const l = curLang();
+    const social = window.KAH_CONFIG || {}; // YouTube/TikTok icons show only once their URL is set in config.js
     const tl = {
       kw: 'KreyòlAIHub ede Ayisyen aprann, bati, epi grandi ak AI.',
       fr: 'KreyòlAIHub aide les Haïtiens à apprendre, construire et grandir avec l\'IA.',
@@ -112,12 +134,12 @@
                 <a href="${WA}" aria-label="WhatsApp" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.4 14.2c-.2.6-1.2 1.2-1.7 1.3-.4.1-1 .1-1.6-.1-.4-.1-.8-.3-1.4-.5-2.5-1.1-4.1-3.6-4.2-3.8-.1-.2-1-1.3-1-2.5s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5l-.3.4-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>
                 </a>
-                <a href="#" aria-label="YouTube" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">
+                ${social.YOUTUBE_URL ? `<a href="${social.YOUTUBE_URL}" target="_blank" rel="noopener" aria-label="YouTube" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.6-.5-5.3c-.3-1-1-1.7-2-2C18.8 4.2 12 4.2 12 4.2s-6.8 0-8.5.5c-1 .3-1.7 1-2 2C1 8.4 1 12 1 12s0 3.6.5 5.3c.3 1 1 1.7 2 2 1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5c1-.3 1.7-1 2-2 .5-1.7.5-5.3.5-5.3zM9.7 15.3V8.7L15.5 12l-5.8 3.3z"/></svg>
-                </a>
-                <a href="#" aria-label="TikTok" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">
+                </a>` : ''}
+                ${social.TIKTOK_URL ? `<a href="${social.TIKTOK_URL}" target="_blank" rel="noopener" aria-label="TikTok" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.3c-1.3-.2-2.4-.9-3.2-1.9-.4-.6-.7-1.3-.7-2H12v11.1c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5 1.1-2.5 2.5-2.5c.3 0 .6 0 .8.1V7.5c-.3 0-.5-.1-.8-.1-3.4 0-6.2 2.8-6.2 6.2s2.8 6.2 6.2 6.2 6.2-2.8 6.2-6.2V9.3c1.3.9 2.9 1.5 4.6 1.5V7.3c-.2 0-.5 0-.7-.1z"/></svg>
-                </a>
+                </a>` : ''}
               </div>
             </div>
             <div>
