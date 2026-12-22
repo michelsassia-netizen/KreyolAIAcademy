@@ -16,6 +16,6 @@ window.KAH_CONFIG = {
   // Get it at analytics.google.com → Admin → Data Streams → your web stream.
   GA_ID: 'G-T9S2DKKHHR',
   // Social links shown in the footer. Leave empty to hide the icon.
-  YOUTUBE_URL: '',
-  TIKTOK_URL: ''
+  YOUTUBE_URL: 'https://www.youtube.com/@kreyolaihub',
+  TIKTOK_URL: 'https://www.tiktok.com/@kreyolaihub'
 };
