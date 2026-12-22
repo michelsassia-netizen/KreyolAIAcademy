@@ -41,6 +41,22 @@
   window.kahSetLang = setLang;
   window.kahLang = curLang;
 
+  // Friendly message when the AI proxy refuses a request (limits, too long). Returns ''
+  // when the response holds no code we know, so callers keep their own error text.
+  const AI_ERRORS = {
+    limit_minute: { kw:'Ou ale twò vit 🙂 Tann yon minit epi eseye ankò.', fr:'Vous allez un peu vite 🙂 Attendez une minute puis réessayez.', en:'You’re going a bit fast 🙂 Wait a minute and try again.' },
+    limit_person: { kw:'Ou rive nan limit mesaj gratis pou jodi a. Tounen demen! 🌺', fr:'Vous avez atteint la limite gratuite du jour. Revenez demain ! 🌺', en:'You’ve reached today’s free limit. Come back tomorrow! 🌺' },
+    limit_site:   { kw:'Anpil moun sèvi ak AI a jodi a e mesaj gratis yo fini. Tounen demen! 🌺', fr:'L’IA a été très utilisée aujourd’hui et les messages gratuits sont épuisés. Revenez demain ! 🌺', en:'The AI has been very busy and today’s free messages are used up. Come back tomorrow! 🌺' },
+    too_long:     { kw:'Mesaj la twò long. Eseye yon mesaj ki pi kout.', fr:'Le message est trop long. Essayez plus court.', en:'That message is too long. Try a shorter one.' }
+  };
+  window.kahAiError = async function(res){
+    try {
+      const d = await res.json();
+      const m = AI_ERRORS[d && d.error && d.error.code];
+      return m ? m[curLang()] || m.kw : '';
+    } catch (e) { return ''; }
+  };
+
   // Show AI replies as clean text: turns **bold**, # headings and - lists into real
   // formatting. Builds DOM nodes only, so a reply can never inject HTML.
   window.kahRenderReply = function(el, text){

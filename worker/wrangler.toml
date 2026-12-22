@@ -11,3 +11,11 @@
 name = "kreyolaihub2"
 main = "worker.js"
 compatibility_date = "2024-11-01"
+
+# Daily message counts. Create it once with `wrangler d1 create kreyolaihub-usage`
+# (or in the dashboard), then uncomment and paste the id it prints. A `wrangler deploy`
+# without this block removes a binding that was added in the dashboard.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "kreyolaihub-usage"
+# database_id = "PASTE_ID_HERE"
