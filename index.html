@@ -1907,7 +1907,7 @@
 /* ── AI Playground ── streams a result from the Kreyòl worker ── */
 (function(){
   function cfg(k,d){ return (window.KAH_CONFIG && window.KAH_CONFIG[k]) || d; }
-  var WORKER = cfg('WORKER_URL', 'https://kreyolaihubproxy.kreyolaihub.workers.dev');
+  var WORKER = cfg('WORKER_URL', 'https://kreyolaihub2.kreyolaihub.workers.dev');
   var MODEL  = cfg('MODEL', 'claude-haiku-4-5-20251001');
   var TASKS = {
     translate: "You are a precise translator. Translate the user's text into natural, fluent Haitian Creole (Kreyòl Ayisyen). Output only the translation, nothing else.",
@@ -1978,6 +1978,8 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ model: MODEL, max_tokens: 600, system: TASKS[task], messages: [{ role:'user', content: input }] })
       });
+      var refused = !res.ok && window.kahAiError ? await window.kahAiError(res) : '';
+      if (refused){ typewriter(refused, finish); return; }
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var data = await res.json();
       var reply = Array.isArray(data.content) ? data.content.map(function(c){ return c.text || ''; }).join('').trim()
@@ -2052,6 +2054,8 @@
         fd.append('file', blob, 'audio.webm');
         fd.append('language', langMap[lang()] || 'ht');
         var res = await fetch(WORKER.replace(/\/$/, '') + '/transcribe', { method:'POST', body: fd });
+        var refused = !res.ok && window.kahAiError ? await window.kahAiError(res) : '';
+        if (refused){ out.textContent = refused; return; }
         if (!res.ok) throw new Error('HTTP ' + res.status);
         var data = await res.json();
         var text = (data && (data.text || '')).trim();

@@ -3,7 +3,7 @@
 (function(){
   // site/config.js is the single source of truth (read at call time).
   function cfg(key, dflt){ return (window.KAH_CONFIG && window.KAH_CONFIG[key]) || dflt; }
-  const DEFAULT_WORKER = 'https://kreyolaihubproxy.kreyolaihub.workers.dev';
+  const DEFAULT_WORKER = 'https://kreyolaihub2.kreyolaihub.workers.dev';
   const MODEL_FALLBACK = 'claude-haiku-4-5-20251001';
   const MAX_TOKENS = 800;
 
@@ -153,7 +153,7 @@
       button.disabled = true;
       const typing = append('ai', '', { typing: true });
 
-      let reply = '';
+      let reply = '', failed = false;
       try {
         const res = await fetch(cfg('WORKER_URL', DEFAULT_WORKER), {
           method: 'POST',
@@ -165,8 +165,10 @@
             messages: history
           })
         });
-        if (!res.ok) throw new Error('Worker '+res.status);
-        const data = await res.json();
+        const refused = !res.ok && window.kahAiError ? await window.kahAiError(res) : '';
+        if (!res.ok && !refused) throw new Error('Worker '+res.status);
+        failed = !!refused;
+        const data = refused ? { text: refused } : await res.json();
         // Anthropic-style response: {content:[{type:'text', text:'...'}]}
         if (Array.isArray(data.content)) {
           reply = data.content.map(c => c.text || '').join('').trim();
@@ -180,11 +182,13 @@
           reply = '⚠️ Reponn lan vid. Eseye ankò nan yon ti moman.';
         }
       } catch (e) {
+        failed = true;
         reply = '⚠️ Pa ka kontakte Grann/Lekòl AI kounye a. Tcheke koneksyon w. (' + e.message + ')';
       }
       typing.remove();
       append('ai', reply);
-      history.push({ role: 'assistant', content: reply });
+      if (failed) history.pop();   // don't send unanswered messages again
+      else history.push({ role: 'assistant', content: reply });
       input.disabled = false;
       button.disabled = false;
       input.focus();

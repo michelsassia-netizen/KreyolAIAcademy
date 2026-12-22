@@ -140,20 +140,22 @@
       add('u',text); history.push({role:'user',content:text});
       input.value=''; chipsWrap.innerHTML='';
       var typing=add('a','',{typing:true});
-      var reply='';
+      var reply='', failed=false;
       // Match the page language: the site is showing KW / FR / EN — reply in that language.
       var sys = "IMPORTANT: The website is currently displayed in " + langName() +
         ". Greet and reply in " + langName() + " unless the visitor clearly writes in another language.\n\n" + SYSTEM;
       try{
         var res=await fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({model:MODEL,max_tokens:500,system:sys,messages:history})});
-        if(!res.ok) throw new Error('w'+res.status);
-        var data=await res.json();
+        var refused=!res.ok && window.kahAiError ? await window.kahAiError(res) : '';
+        if(!res.ok && !refused) throw new Error('w'+res.status);
+        failed=!!refused;
+        var data=refused ? {content:[{text:refused}]} : await res.json();
         if(Array.isArray(data.content)) reply=data.content.map(function(c){return c.text||'';}).join('').trim();
         else if(data.error) reply='⚠️ '+(data.error.message||'');
         if(!reply) reply=t(T.err);
-      }catch(e){ reply=t(T.err); }
-      typing.remove(); add('a',reply); history.push({role:'assistant',content:reply});
+      }catch(e){ reply=t(T.err); failed=true; }
+      typing.remove(); add('a',reply); if(failed) history.pop(); else history.push({role:'assistant',content:reply});
     }
 
     launch.onclick=open; teaser.onclick=open;
