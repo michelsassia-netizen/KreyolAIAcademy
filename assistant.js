@@ -24,7 +24,7 @@
     "  • Grann AI — yon granmè Ayisyen ki bay sajès, pwovèb, istwa Krik-Krak (paj grann.html).\n" +
     "  • Lekòl AI — èd ak devwa, eksplikasyon an Kreyòl.\n" +
     "  • AI Playground sou paj dakèy la — eseye AI dirèkteman (tradui, ekri imèl, rezime).\n" +
-    "KOMINOTE (paj 'Kominote' / community.html): rantre nan Discord oswa gwoup WhatsApp pou aprann ak lòt Ayisyen.\n" +
+    "KOMINOTE (paj 'Kominote' / community.html): rantre nan Discord pou aprann ak lòt Ayisyen; pou yon kesyon dirèk, ekri nou sou WhatsApp.\n" +
     "KONSILTASYON (paj 'Konsiltasyon' / consulting.html): fòmasyon ak sèvis AI pou biznis ak òganizasyon.\n\n" +
     "KIJAN POU KÒMANSE: di yo klike sou 'Akademi' anwo a (oswa bouton 'Kòmanse Gratis'), kreye yon kont gratis, epi chwazi yon kou. " +
     "Toujou dirije moun nan bay bon paj la. Pa envante bagay ki pa la; si ou pa konnen, di yo kontakte kreyolaihub@gmail.com. " +
@@ -33,9 +33,9 @@
   var T = {
     title:  { kw:'Asistan KreyòlAIHub', fr:'Assistant KreyòlAIHub', en:'KreyòlAIHub Assistant' },
     sub:    { kw:'An liy · reponn an Kreyòl', fr:'En ligne · répond en créole', en:'Online · replies in Kreyòl' },
-    greet:  { kw:'Bonjou! 👋 Mwen se asistan KreyòlAIHub. Mande m nenpòt bagay sou Akademi an, zouti AI yo, oswa kijan pou kòmanse — tout bagay gratis! <img src="assets/flag-ht.svg" alt="Ayiti" style="height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;">',
-              fr:"Bonjour ! 👋 Je suis l'assistant KreyòlAIHub. Demandez-moi tout sur l'Académie, les outils IA, ou comment commencer — c'est gratuit ! <img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'>",
-              en:"Hello! 👋 I'm the KreyòlAIHub assistant. Ask me anything about the Academy, the AI tools, or how to get started — it's free! <img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'>" },
+    greet:  { kw:'Bonjou! 👋 Mwen se asistan KreyòlAIHub. Mande m nenpòt bagay sou Akademi an, zouti AI yo, oswa kijan pou kòmanse — tout bagay gratis!',
+              fr:"Bonjour ! 👋 Je suis l'assistant KreyòlAIHub. Demandez-moi tout sur l'Académie, les outils IA, ou comment commencer — c'est gratuit !",
+              en:"Hello! 👋 I'm the KreyòlAIHub assistant. Ask me anything about the Academy, the AI tools, or how to get started — it's free!" },
     ph:     { kw:'Ekri yon kesyon…', fr:'Posez une question…', en:'Ask a question…' },
     teaser: { kw:'Bezwen èd? Mande m! 👋', fr:"Besoin d'aide ? 👋", en:'Need help? Ask me! 👋' },
     send:   { kw:'Voye', fr:'Envoyer', en:'Send' },
@@ -118,6 +118,7 @@
       var av=el('<span class="kah-as-av">'+(role==='u'?'🧑🏾':'<img src="'+LOGO+'" alt="">')+'</span>');
       var b=document.createElement('div'); b.className='b';
       if(opts.typing){ b.innerHTML='<span class="d"></span><span class="d"></span><span class="d"></span>'; }
+      else if(role!=='u' && window.kahRenderReply){ window.kahRenderReply(b,text); }
       else { b.textContent=text; }
       m.appendChild(av); m.appendChild(b); body.appendChild(m); body.scrollTop=body.scrollHeight; return m;
     }
