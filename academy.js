@@ -394,9 +394,9 @@
     const body = document.getElementById('cert-body');
     if (body){
       const txt = {
-        kw:'a konplete tout '+total+' leson nan kou « '+(cTitle.kw)+' » an Kreyòl Ayisyen — ak konpetans pratik pou itilize AI epi fè lajan.',
-        fr:'a complété les '+total+' leçons du cours « '+(cTitle.fr)+' » en créole haïtien — avec des compétences pratiques pour utiliser l\'IA et générer des revenus.',
-        en:'has completed all '+total+' lessons of the “'+(cTitle.en)+'” course in Haitian Creole — with practical skills to use AI and earn income.'
+        kw:'a konplete tout '+total+' leson nan kou « '+(cTitle.kw)+' » an Kreyòl Ayisyen — ak konpetans pratik pou itilize AI.',
+        fr:'a complété les '+total+' leçons du cours « '+(cTitle.fr)+' » en créole haïtien — avec des compétences pratiques pour utiliser l\'IA.',
+        en:'has completed all '+total+' lessons of the “'+(cTitle.en)+'” course in Haitian Creole — with practical skills to use AI.'
       };
       ['kw','fr','en'].forEach(k=>body.setAttribute('data-'+k, txt[k]));
       body.textContent = txt[l];
