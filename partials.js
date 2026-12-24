@@ -1,6 +1,6 @@
 // Shared nav + footer + lang state for KreyòlAIHub site.
 (function(){
-  const WA = 'https://wa.me/447906520032';
+  const WA = 'https://chat.whatsapp.com/D7mw1aElRMgGAezQRhU2Ni';
   const PAGES = [
     { id: 'academy',    href: 'academy.html',              kw: 'Aprann',    fr: 'Apprendre',     en: 'Learn' },
     { id: 'evaluate',   href: 'index.html#evaluation',     kw: 'Evalye',    fr: 'Évaluer',       en: 'Evaluate' },
