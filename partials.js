@@ -4,8 +4,8 @@
   const PAGES = [
     { id: 'academy',    href: 'academy.html',              kw: 'Aprann',    fr: 'Apprendre',     en: 'Learn' },
     { id: 'tools',      href: 'tools.html',                kw: 'Zouti',     fr: 'Outils',        en: 'Tools' },
-    { id: 'research',   href: 'ai-in-haiti.html#articles', kw: 'Gid',       fr: 'Guides',        en: 'Guides' },
-    { id: 'orgs',       href: 'consulting.html',           kw: 'Antrepriz', fr: 'Organisations', en: 'For Orgs' },
+    { id: 'guide',      href: 'ai-in-haiti.html#articles', kw: 'Gid',       fr: 'Guides',        en: 'Guides' },
+    { id: 'consulting', href: 'consulting.html',           kw: 'Sèvis',     fr: 'Services',      en: 'Services' },
   ];
   const I18N = {
     cta_start:    { kw: 'Kòmanse',     fr: 'Commencer',  en: 'Get Started' },
@@ -160,7 +160,7 @@
               <h4 data-kw="${cols.community.kw}" data-fr="${cols.community.fr}" data-en="${cols.community.en}">${cols.community[l]}</h4>
               <a href="community.html" data-kw="Antre" data-fr="Rejoindre" data-en="Join">Join</a>
               <a href="${WA}">WhatsApp</a>
-              <a href="consulting.html" data-kw="Konsiltasyon" data-fr="Conseil" data-en="Consulting">Consulting</a>
+              <a href="consulting.html" data-kw="Sèvis" data-fr="Services" data-en="Services">Sèvis</a>
             </div>
             <div>
               <h4 data-kw="${cols.company.kw}" data-fr="${cols.company.fr}" data-en="${cols.company.en}">${cols.company[l]}</h4>

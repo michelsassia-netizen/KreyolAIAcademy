@@ -2,11 +2,8 @@
 <html lang="ht"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Consulting for Haitian Businesses | KreyòlAIHub</title>
+<title>Sèvis AI pou biznis ak òganizasyon Ayisyen | KreyòlAIHub</title>
 <meta name="description" content="AI consulting and custom AI solutions for Haitian businesses and organizations. Konsèy AI ak solisyon AI pou biznis Ayisyen — an Kreyòl, Français, ak English.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="canonical" href="https://kreyolaihub.com/consulting.html">
 <meta name="keywords" content="AI Kreyòl, AI an Kreyòl, aprann AI, AI Ayiti, AI Haiti, learn AI Haitian Creole, Haitian Creole AI, Kreyòl Ayisyen AI, artificial intelligence Haiti, KreyòlAIHub, Grann AI">
 <meta name="author" content="KreyòlAIHub">
@@ -17,401 +14,98 @@
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://kreyolaihub.com/consulting.html">
-<meta property="og:title" content="AI Consulting for Haitian Businesses | KreyòlAIHub">
+<meta property="og:title" content="Sèvis AI pou biznis ak òganizasyon Ayisyen | KreyòlAIHub">
 <meta property="og:description" content="AI consulting and custom AI solutions for Haitian businesses and organizations. Konsèy AI ak solisyon AI pou biznis Ayisyen — an Kreyòl, Français, ak English.">
 <meta property="og:image" content="https://kreyolaihub.com/assets/og-card-2026.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KreyòlAIHub — AI an Kreyòl. San limit.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Consulting for Haitian Businesses | KreyòlAIHub">
+<meta name="twitter:title" content="Sèvis AI pou biznis ak òganizasyon Ayisyen | KreyòlAIHub">
 <meta name="twitter:description" content="AI consulting and custom AI solutions for Haitian businesses and organizations. Konsèy AI ak solisyon AI pou biznis Ayisyen — an Kreyòl, Français, ak English.">
 <meta name="twitter:image" content="https://kreyolaihub.com/assets/og-card-2026.png">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<style>
-  .c-hero {
-    background: transparent;
-    padding: 90px 0 70px;
-    border-bottom: 1px solid var(--line-2);
-    position: relative; overflow: hidden;
-  }
-  .c-hero::before {
-    content:""; position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse 700px 400px at 20% 0%, rgba(52,224,140,0.10), transparent 60%),
-      radial-gradient(ellipse 700px 400px at 100% 100%, rgba(255,181,71,0.08), transparent 60%);
-    pointer-events: none;
-  }
-  .c-hero > * { position: relative; }
-  .c-hero h1 .accent { color: var(--green); }
-  .c-hero .lead { font-size: 18px; color: var(--ink-3); max-width: 660px; margin-top: 20px; line-height: 1.6; }
-  .c-hero-photo {
-    margin-top: 50px;
-    border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line);
-    aspect-ratio: 21/8;
-  }
-  .c-hero-photo image-slot {
-    display: block; width: 100%; height: 100%; border: 0;
-    background: linear-gradient(135deg, rgba(255,181,71,0.06), rgba(52,224,140,0.04));
-  }
-  .svc .photo {
-    margin: -40px -40px 24px; height: 200px; overflow: hidden; position: relative;
-    border-bottom: 1px solid var(--line);
-  }
-  .svc .photo image-slot {
-    display: block; width: 100%; height: 100%; border: 0;
-    background: linear-gradient(135deg, rgba(255,181,71,0.08), rgba(52,224,140,0.04));
-  }
-  .team-strip {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
-    margin-top: 50px;
-  }
-  .team-card {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--r-lg); overflow: hidden;
-    backdrop-filter: blur(20px);
-  }
-  .team-card .pic { aspect-ratio: 1; overflow: hidden; }
-  .team-card .pic image-slot {
-    display: block; width: 100%; height: 100%; border: 0;
-    background: linear-gradient(135deg, rgba(255,181,71,0.08), rgba(52,224,140,0.04));
-  }
-  .team-card .meta { padding: 18px 22px; }
-  .team-card .name { font-family: var(--font-head); font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 4px; }
-  .team-card .role { font-size: 12px; color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase; font-family: var(--font-head); }
-  .c-hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
-
-  .services { padding: 80px 0; }
-  .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-  .svc {
-    background: var(--surface); border-radius: var(--r-lg); border: 1px solid var(--line);
-    padding: 40px; position: relative; overflow: hidden;
-    transition: transform .2s, border-color .2s;
-    backdrop-filter: blur(20px);
-  }
-  .svc:hover { transform: translateY(-4px); border-color: var(--hairline); }
-  .svc::before {
-    content:""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(to right, transparent, var(--amber), transparent);
-    opacity: 0.2;
-  }
-  .svc .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-  .svc .icon {
-    width: 60px; height: 60px; border-radius: 16px;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 28px;
-  }
-  .svc.s1 .icon { background: rgba(255,77,94,0.15); color: var(--red); }
-  .svc.s2 .icon { background: rgba(255,181,71,0.20); color: var(--amber); box-shadow: 0 0 24px rgba(255,181,71,0.2); }
-  .svc.s3 .icon { background: rgba(52,224,140,0.15); color: var(--green); }
-  .svc.s4 .icon { background: rgba(91,135,255,0.15); color: var(--navy); }
-  .svc .price {
-    font-family: 'Poppins'; font-weight: 800; font-size: 22px;
-    color: var(--amber);
-  }
-  .svc .price small { font-size: 11px; color: var(--ink-4); font-weight: 500; display: block; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2px; }
-  .svc h3 { font-size: 26px; margin-bottom: 12px; color: var(--ink); }
-  .svc p { color: var(--ink-3); font-size: 15px; line-height: 1.6; }
-  .svc ul { list-style: none; padding: 0; margin: 18px 0 24px; }
-  .svc li { padding: 7px 0 7px 24px; position: relative; font-size: 14px; color: var(--ink-2); }
-  .svc li::before { content:"✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
-
-  /* Process */
-  .process { background: var(--bg-2); padding: 100px 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
-  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 50px; }
-  .step { background: var(--surface); border-radius: var(--r-lg); padding: 32px 28px; border: 1px solid var(--line); position: relative; backdrop-filter: blur(20px); transition: border-color .2s; }
-  .step:hover { border-color: var(--hairline); }
-  .step .n {
-    width: 44px; height: 44px; border-radius: 12px;
-    background: linear-gradient(135deg, var(--amber), #d8870f);
-    color: var(--bg);
-    display: inline-flex; align-items: center; justify-content: center;
-    font-family: 'Poppins'; font-weight: 800; font-size: 18px;
-    margin-bottom: 20px;
-    box-shadow: var(--glow-amber);
-  }
-  .step h4 { font-size: 18px; margin-bottom: 10px; color: var(--ink); }
-  .step p { font-size: 14px; color: var(--ink-3); margin: 0; line-height: 1.6; }
-
-  /* Stats / outcomes */
-  .outcomes { padding: 80px 0; }
-  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 40px; }
-  .stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 32px 26px; backdrop-filter: blur(20px); transition: border-color .2s; }
-  .stat-card:hover { border-color: var(--hairline); }
-  .stat-card .big { font-family: 'Poppins'; font-weight: 800; font-size: 48px; color: var(--amber); letter-spacing: -0.03em; }
-  .stat-card.s1 .big { color: var(--red); }
-  .stat-card.s2 .big { color: var(--green); }
-  .stat-card.s3 .big { color: var(--navy); }
-  .stat-card.s4 .big { color: var(--amber); }
-  .stat-card .lbl { font-family: 'Poppins'; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-4); font-weight: 600; margin-top: 8px; }
-
-  /* Contact form */
-  .contact { background: var(--bg-2); color: var(--ink); padding: 100px 0; border-top: 1px solid var(--line-2); position: relative; overflow: hidden; }
-  .contact::before { content:""; position: absolute; right: -10%; top: -20%; width: 60%; height: 140%; background: radial-gradient(circle, rgba(255,181,71,0.12), transparent 60%); pointer-events: none; }
-  .contact > * { position: relative; }
-  .contact h2 { color: var(--ink); }
-  .contact .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
-  .contact .left .lead { color: var(--ink-3); font-size: 17px; margin-top: 18px; line-height: 1.6; }
-  .contact .info { margin-top: 30px; display: flex; flex-direction: column; gap: 14px; }
-  .contact .info .item { display: flex; gap: 14px; align-items: flex-start; }
-  .contact .info .item .ico {
-    width: 44px; height: 44px; border-radius: 12px;
-    background: var(--surface); border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center;
-    color: var(--amber); flex-shrink: 0;
-    font-size: 18px;
-  }
-  .contact .info .lbl { font-family: 'Poppins'; font-weight: 600; font-size: 14px; color: var(--ink); }
-  .contact .info .val { font-size: 14px; color: var(--ink-3); }
-  .contact form {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    padding: 36px;
-    backdrop-filter: blur(20px);
-  }
-  .contact form .field { margin-bottom: 16px; }
-  .contact form label { display: block; font-size: 12px; font-family: 'Poppins'; font-weight: 600; margin-bottom: 8px; color: var(--ink-2); letter-spacing: 0.04em; text-transform: uppercase; }
-  .contact form input, .contact form select, .contact form textarea {
-    width: 100%; padding: 13px 16px; border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
-    font-size: 14.5px; font-family: 'Noto Sans';
-    transition: border-color .15s;
-  }
-  .contact form input::placeholder, .contact form textarea::placeholder { color: var(--ink-4); }
-  .contact form input:focus, .contact form textarea:focus, .contact form select:focus { outline: none; border-color: var(--amber); background: var(--bg-2); }
-  .contact form textarea { min-height: 110px; resize: vertical; }
-  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .submit-msg {
-    margin-top: 16px; padding: 14px 18px; border-radius: 12px;
-    background: rgba(52,224,140,0.12); color: var(--green);
-    font-family: 'Poppins'; font-weight: 600; font-size: 14px;
-    display: none;
-    border: 1px solid rgba(52,224,140,0.25);
-  }
-  .submit-msg.show { display: block; }
-
-  @media (max-width: 900px) {
-    .services-grid, .process-grid, .stats-row { grid-template-columns: 1fr 1fr; }
-    .contact .grid { grid-template-columns: 1fr; gap: 32px; }
-  }
-  @media (max-width: 560px) {
-    .services-grid, .process-grid, .stats-row { grid-template-columns: 1fr; }
-    .row2 { grid-template-columns: 1fr; }
-  }
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-aishare.css">
+<link rel="stylesheet" href="premium.css">
 </head>
-<body data-page="consulting">
-
+<body class="kx" data-page="consulting">
 <div id="nav-mount"></div>
-
-<header class="c-hero">
-  <div class="container">
-    <div class="eyebrow" data-kw="Konsiltasyon" data-fr="Conseil" data-en="Consulting">Konsiltasyon</div>
-    <h1 style="margin-top: 16px;" data-kw="Nou bati AI <span class='accent'>pou Ayiti</span>.<br/>Depi kwen lari rive nan ministè." data-fr="Nous bâtissons l'IA <span class='accent'>pour Haïti</span>.<br/>Du coin de rue au ministère." data-en="We build AI <span class='accent'>for Haiti</span>.<br/>From street corners to ministries.">Nou bati AI <span class="accent">pou Ayiti</span>.<br>Depi kwen lari rive nan ministè.</h1>
-    <p class="lead" data-kw="Estrateji ak aplikasyon AI konkrè — pou biznis, lekòl, ONG, ak pwogram gouvènman ki bezwen solisyon an Kreyòl." data-fr="Stratégie et implémentation IA concrètes — pour entreprises, écoles, ONG et programmes gouvernementaux qui ont besoin de solutions en créole." data-en="Hands-on AI strategy and implementation — for businesses, schools, NGOs, and government programs that need solutions in Kreyòl.">Estrateji ak aplikasyon AI konkrè — pou biznis, lekòl, ONG, ak pwogram gouvènman ki bezwen solisyon an Kreyòl.</p>
-    <div class="c-hero-ctas">
-      <a href="#contact" class="btn btn-primary btn-lg" data-kw="Pran yon Konsiltasyon" data-fr="Réserver une Consultation" data-en="Book a Consultation">Pran yon Konsiltasyon</a>
-      <a href="mailto:kreyolaihub@gmail.com" class="btn btn-ghost btn-lg" data-kw="Ekri nou pa imèl" data-fr="Écrivez-nous par email" data-en="Email us">Ekri nou pa imèl</a>
-    </div>
-    <div class="c-hero-photo">
-      <image-slot id="cons-hero" shape="rect" src="assets/ph/cons-hero.svg" placeholder="Drop a workshop / consulting photo — team, classroom, or office"></image-slot>
-    </div>
+<main>
+<section class="s-hero"><div class="k-glow" aria-hidden="true" style="top:0"></div><div class="k-wrap">
+  <div>
+    <h1 data-kw="Fè AI travay pou ou, an Kreyòl." data-fr="Faites travailler l’IA pour vous, en créole." data-en="Put AI to work for you, in Kreyòl.">Fè AI travay pou ou, an Kreyòl.</h1>
+    <p class="k-lead" data-kw="Fòmasyon, chatbot ak otomatizasyon pou biznis, lekòl, legliz ak òganizasyon." data-fr="Formation, chatbots et automatisation pour entreprises, écoles, églises et associations." data-en="Training, chatbots and automation for businesses, schools, churches and organisations.">Fòmasyon, chatbot ak otomatizasyon pou biznis, lekòl, legliz ak òganizasyon.</p>
+    <div class="s-cta"><a class="k-btn k-pri" href="#contact" data-kw="Mande yon apèl gratis" data-fr="Demander un appel gratuit" data-en="Request a free call">Mande yon apèl gratis</a><a class="k-btn k-sec2" href="#services" data-kw="Gade sèvis yo" data-fr="Voir les services" data-en="See the services">Gade sèvis yo</a></div>
   </div>
-</header>
+  <div class="s-chat"><header><span data-kw="Restoran ou" data-fr="Votre restaurant" data-en="Your restaurant">Restoran ou</span><em data-kw="Egzanp" data-fr="Exemple" data-en="Example">Egzanp</em></header>
+    <div class="k-talk" lang="ht"><span class="me">Bonjou! Èske nou louvri dimanch?</span><span class="ai">Bonjou! Wi, dimanch nou louvri depi 11è nan maten rive 8è nan aswè.</span><span class="me">Mwen vle rezève yon tab pou 4 moun.</span><span class="ai">Avèk plezi. A ki lè n ap tann nou?</span></div></div>
+</div></section>
 
-<!-- ===================== SERVICES ===================== -->
-<section class="services">
-  <div class="container">
-    <div style="text-align:center; max-width: 640px; margin: 0 auto 50px;">
-      <div class="eyebrow" style="justify-content:center;" data-kw="Sèvis" data-fr="Services" data-en="Services">Sèvis</div>
-      <h2 style="margin-top: 14px;" data-kw="Kat fason nou ka ede." data-fr="Quatre façons de vous aider." data-en="Four ways we can help.">Kat fason nou ka ede.</h2>
-    </div>
-    <div class="services-grid">
-      <div class="svc s1">
-        <div class="photo"><image-slot id="svc-training" shape="rect" src="assets/ph/svc-training.svg" placeholder="Training workshop in progress"></image-slot></div>
-        <div class="top">
-          <div class="icon">🎓</div>
-          <div class="price" data-kw="Apati $500<small>chak atelye</small>" data-fr="Dès 500$<small>par atelier</small>" data-en="From $500<small>per workshop</small>">Apati $500<small>chak atelye</small></div>
-        </div>
-        <h3 data-kw="Fòmasyon AI" data-fr="Formation IA" data-en="AI Training">Fòmasyon AI</h3>
-        <p data-kw="Atelye praktik pou ekip, klas, oswa òganizasyon. Nou vin jwenn ou (oswa anliy), an Kreyòl, Franse, oswa Angle." data-fr="Ateliers pratiques pour équipes, classes ou organisations. Sur place ou en ligne, en créole, français ou anglais." data-en="Hands-on workshops for teams, classrooms, or organizations. We come to you (or run online), in Kreyòl, French, or English.">Atelye praktik pou ekip, klas, oswa òganizasyon. Nou vin jwenn ou (oswa anliy), an Kreyòl, Franse, oswa Angle.</p>
-        <ul>
-          <li data-kw="Demi jou oswa jounen konplè" data-fr="Demi-journée ou journée complète" data-en="Half-day or full-day formats">Demi jou oswa jounen konplè</li>
-          <li data-kw="Anrejistre pou wè ankò" data-fr="Enregistré pour replay" data-en="Recorded for replay">Anrejistre pou wè ankò</li>
-          <li data-kw="Pwogram pèsonalize pou chak odyans" data-fr="Programme personnalisé par public" data-en="Custom curriculum per audience">Pwogram pèsonalize pou chak odyans</li>
-          <li data-kw="Jiska 30 patisipan pa sesyon" data-fr="Jusqu'à 30 participants par session" data-en="Up to 30 participants per session">Jiska 30 patisipan pa sesyon</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost" data-kw="Pale sou fòmasyon →" data-fr="Discuter formation →" data-en="Discuss training →">Pale sou fòmasyon →</a>
-      </div>
-
-      <div class="svc s2">
-        <div class="photo"><image-slot id="svc-chatbot" shape="rect" src="assets/ph/svc-chatbot.svg" placeholder="Phone showing a WhatsApp chatbot"></image-slot></div>
-        <div class="top">
-          <div class="icon">💬</div>
-          <div class="price" data-kw="Apati $500<small>setup + $50/mwa</small>" data-fr="Dès 500$<small>installation + 50$/mois</small>" data-en="From $500<small>setup + $50/mo</small>">Apati $500<small>setup + $50/mwa</small></div>
-        </div>
-        <h3 data-kw="Chatbot Pèsonalize" data-fr="Chatbots sur mesure" data-en="Custom Chatbots">Chatbot Pèsonalize</h3>
-        <p data-kw="Chatbot WhatsApp, Messenger, oswa entènèt pou restoran, klinik, lekòl, boutik. Pale Kreyòl natiralman, 24/7." data-fr="Chatbots WhatsApp, Messenger ou web pour restaurants, cliniques, écoles, commerces. Parlent créole nativement, 24/7." data-en="WhatsApp, Messenger, or web chatbots for restaurants, clinics, schools, shops. Speaks Kreyòl natively, 24/7.">Chatbot WhatsApp, Messenger, oswa entènèt pou restoran, klinik, lekòl, boutik. Pale Kreyòl natiralman, 24/7.</p>
-        <ul>
-          <li data-kw="Pran kòmand, FAQ, rezèvasyon" data-fr="Prise de commande, FAQ, rendez-vous" data-en="Order-taking, FAQ, appointment booking">Pran kòmand, FAQ, rezèvasyon</li>
-          <li data-kw="Konekte ak zouti egzistan (Sheets, Stripe)" data-fr="Intégration outils existants (Sheets, Stripe)" data-en="Plugs into existing tools (Sheets, Stripe)">Konekte ak zouti egzistan (Sheets, Stripe)</li>
-          <li data-kw="Antretyen ak mizajou chak mwa" data-fr="Maintenance &amp; mises à jour mensuelles" data-en="Monthly maintenance &amp; updates">Antretyen ak mizajou chak mwa</li>
-          <li data-kw="Bileng (KW/FR oswa KW/EN)" data-fr="Bilingue (KW/FR ou KW/EN)" data-en="Bilingual (KW/FR or KW/EN)">Bileng (KW/FR oswa KW/EN)</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost" data-kw="Mande yon chatbot →" data-fr="Demander un chatbot →" data-en="Request a chatbot →">Mande yon chatbot →</a>
-      </div>
-
-      <div class="svc s3">
-        <div class="photo"><image-slot id="svc-auto" shape="rect" src="assets/ph/svc-auto.svg" placeholder="Dashboard / automation screen"></image-slot></div>
-        <div class="top">
-          <div class="icon">⚙️</div>
-          <div class="price" data-kw="Apati $800<small>chak workflow</small>" data-fr="Dès 800$<small>par flux</small>" data-en="From $800<small>per workflow</small>">Apati $800<small>chak workflow</small></div>
-        </div>
-        <h3 data-kw="Otomatizasyon" data-fr="Automatisation" data-en="Automation">Otomatizasyon</h3>
-        <p data-kw="Nou otomatize travay ennouyan — antre done, rapò, swivi, fakti. AI fè travay la; ou pran desizyon yo." data-fr="Nous automatisons les tâches ennuyeuses — saisie, rapports, suivis, facturation. L'IA travaille ; vous décidez." data-en="We automate the boring stuff — data entry, reports, follow-ups, invoicing. AI does the lifting; you do the deciding.">Nou otomatize travay ennouyan — antre done, rapò, swivi, fakti. AI fè travay la; ou pran desizyon yo.</p>
-        <ul>
-          <li data-kw="Workflow imèl/WhatsApp" data-fr="Flux email/WhatsApp" data-en="Email/WhatsApp workflows">Workflow imèl/WhatsApp</li>
-          <li data-kw="Jenerasyon dokiman &amp; OCR" data-fr="Génération de documents &amp; OCR" data-en="Document generation &amp; OCR">Jenerasyon dokiman &amp; OCR</li>
-          <li data-kw="Tablo bò rapò" data-fr="Tableaux de bord" data-en="Reporting dashboards">Tablo bò rapò</li>
-          <li data-kw="Entegrasyon ak sistèm ou" data-fr="Intégrations à votre stack" data-en="Integrations with your stack">Entegrasyon ak sistèm ou</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost" data-kw="Trase yon otomatizasyon →" data-fr="Tracer une automatisation →" data-en="Map an automation →">Trase yon otomatizasyon →</a>
-      </div>
-
-      <div class="svc s4">
-        <div class="photo"><image-slot id="svc-school" shape="rect" src="assets/ph/svc-school.svg" placeholder="School classroom or students learning"></image-slot></div>
-        <div class="top">
-          <div class="icon">🏫</div>
-          <div class="price" data-kw="Pèsonalize<small>n ap diskite l</small>" data-fr="Sur mesure<small>cadrage ensemble</small>" data-en="Custom<small>let's scope it</small>">Pèsonalize<small>n ap diskite l</small></div>
-        </div>
-        <h3 data-kw="Pwogram Lekòl" data-fr="Programme Scolaire" data-en="School Curriculum">Pwogram Lekòl</h3>
-        <p data-kw="Konsepsyon pwogram AI konplè pou lekòl, inivèsite, ak ONG. An Kreyòl, ak egzanp ki gen sans lokal — bati pou dire." data-fr="Conception de programmes IA complets pour écoles, universités et ONG. En créole, avec des exemples pertinents localement — bâtis pour durer." data-en="Full AI curriculum design for schools, universities, and NGOs. In Kreyòl, with locally-relevant examples — built to last.">Konsepsyon pwogram AI konplè pou lekòl, inivèsite, ak ONG. An Kreyòl, ak egzanp ki gen sans lokal — bati pou dire.</p>
-        <ul>
-          <li data-kw="Pakou K-12 ak granmoun" data-fr="Parcours K-12 et adultes" data-en="K-12 and adult-learner tracks">Pakou K-12 ak granmoun</li>
-          <li data-kw="Fòmasyon pwofesè enkli" data-fr="Formation des enseignants incluse" data-en="Teacher training included">Fòmasyon pwofesè enkli</li>
-          <li data-kw="Aliyen ak estanda edikasyon Ayisyen" data-fr="Aligné aux standards éducatifs haïtiens" data-en="Aligned to Haitian education standards">Aliyen ak estanda edikasyon Ayisyen</li>
-          <li data-kw="Plan leson nan plizyè lang" data-fr="Plans de cours multilingues" data-en="Multilingual lesson plans">Plan leson nan plizyè lang</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost" data-kw="Pale ak nou →" data-fr="Parlons-en →" data-en="Talk to us →">Pale ak nou →</a>
-      </div>
-    </div>
+<section class="k-sec" id="services" style="scroll-margin-top:30px"><div class="k-wrap">
+  <h2 data-kw="Kat fason nou ka ede w" data-fr="Quatre façons de vous aider" data-en="Four ways we can help">Kat fason nou ka ede w</h2>
+  <div class="k-grid k-2 s-svc">
+    <article class="k-card"><div class="k-ico " aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.300 3.300 0 010 6.500M17.500 14.500c2.300.6 3.500 2.500 3.500 5.500"/></svg></div><h3 data-kw="Fòmasyon AI" data-fr="Formation IA" data-en="AI training">Fòmasyon AI</h3><p class="s-who" data-kw="Pou ekip, klas, legliz ak asosyasyon" data-fr="Pour les équipes, classes, églises et associations" data-en="For teams, classes, churches and associations">Pou ekip, klas, legliz ak asosyasyon</p><ul><li data-kw="Atelye pratik, sou plas oswa anliy" data-fr="Atelier pratique, sur place ou en ligne" data-en="Hands-on workshop, in person or online">Atelye pratik, sou plas oswa anliy</li><li data-kw="An Kreyòl, Franse oswa Angle" data-fr="En créole, français ou anglais" data-en="In Kreyòl, French or English">An Kreyòl, Franse oswa Angle</li><li data-kw="Egzanp ki soti nan travay ekip ou" data-fr="Des exemples tirés du travail de votre équipe" data-en="Examples from your team’s own work">Egzanp ki soti nan travay ekip ou</li></ul><div class="s-foot"><div class="s-price"><span data-kw="Apati $500" data-fr="Dès 500 $" data-en="From $500">Apati $500</span><small data-kw="pou chak atelye" data-fr="par atelier" data-en="per workshop">pou chak atelye</small></div><a class="k-btn k-sec2" href="#contact" data-pick="training" data-kw="Mande enfòmasyon" data-fr="Demander des infos" data-en="Ask about this">Mande enfòmasyon</a></div></article>
+    <article class="k-card"><div class="k-ico gold" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></div><h3 data-kw="Chatbot pou biznis" data-fr="Chatbot pour entreprise" data-en="Business chatbot">Chatbot pou biznis</h3><p class="s-who" data-kw="Pou restoran, klinik, lekòl ak boutik" data-fr="Pour restaurants, cliniques, écoles et boutiques" data-en="For restaurants, clinics, schools and shops">Pou restoran, klinik, lekòl ak boutik</p><ul><li data-kw="Reponn kliyan ou yo lajounen kou lannwit" data-fr="Répond à vos clients jour et nuit" data-en="Answers your customers day and night">Reponn kliyan ou yo lajounen kou lannwit</li><li data-kw="Pran kòmand ak rezèvasyon" data-fr="Prend les commandes et les réservations" data-en="Takes orders and bookings">Pran kòmand ak rezèvasyon</li><li data-kw="Sou WhatsApp, Messenger oswa sit ou" data-fr="Sur WhatsApp, Messenger ou votre site" data-en="On WhatsApp, Messenger or your website">Sou WhatsApp, Messenger oswa sit ou</li></ul><div class="s-foot"><div class="s-price"><span data-kw="Apati $500" data-fr="Dès 500 $" data-en="From $500">Apati $500</span><small data-kw="pou enstale l, epi $50 pa mwa" data-fr="d’installation, puis 50 $ par mois" data-en="to set up, then $50 a month">pou enstale l, epi $50 pa mwa</small></div><a class="k-btn k-sec2" href="#contact" data-pick="chatbot" data-kw="Mande enfòmasyon" data-fr="Demander des infos" data-en="Ask about this">Mande enfòmasyon</a></div></article>
+    <article class="k-card"><div class="k-ico clay" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.500"/><circle cx="19" cy="12" r="2.500"/><circle cx="5" cy="18" r="2.500"/><path d="M7.500 6H12v12H7.500M12 12h4.500"/></svg></div><h3 data-kw="Otomatizasyon" data-fr="Automatisation" data-en="Automation">Otomatizasyon</h3><p class="s-who" data-kw="Pou moun ki pèdi tan nan menm travay la chak jou" data-fr="Pour ceux qui perdent du temps sur des tâches répétitives" data-en="For people losing time to the same task every day">Pou moun ki pèdi tan nan menm travay la chak jou</p><ul><li data-kw="Imèl, rapò, fakti ak swivi kliyan" data-fr="E-mails, rapports, factures et suivi client" data-en="Emails, reports, invoices and customer follow-up">Imèl, rapò, fakti ak swivi kliyan</li><li data-kw="Konekte ak zouti ou itilize deja" data-fr="Connecté aux outils que vous utilisez déjà" data-en="Connected to the tools you already use">Konekte ak zouti ou itilize deja</li><li data-kw="Se ou ki toujou pran desizyon yo" data-fr="C’est toujours vous qui décidez" data-en="You still make the decisions">Se ou ki toujou pran desizyon yo</li></ul><div class="s-foot"><div class="s-price"><span data-kw="Apati $800" data-fr="Dès 800 $" data-en="From $800">Apati $800</span><small data-kw="pou chak travay nou otomatize" data-fr="par tâche automatisée" data-en="per automated task">pou chak travay nou otomatize</small></div><a class="k-btn k-sec2" href="#contact" data-pick="automation" data-kw="Mande enfòmasyon" data-fr="Demander des infos" data-en="Ask about this">Mande enfòmasyon</a></div></article>
+    <article class="k-card"><div class="k-ico white" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3.500 2.700 8.500 2.700 12 0v-5.500M22 9v6"/></svg></div><h3 data-kw="Pwogram lekòl" data-fr="Programme scolaire" data-en="School programme">Pwogram lekòl</h3><p class="s-who" data-kw="Pou lekòl, inivèsite ak ONG" data-fr="Pour écoles, universités et ONG" data-en="For schools, universities and NGOs">Pou lekòl, inivèsite ak ONG</p><ul><li data-kw="Plan leson AI an Kreyòl" data-fr="Plans de cours sur l’IA en créole" data-en="AI lesson plans in Kreyòl">Plan leson AI an Kreyòl</li><li data-kw="Egzanp ki pale ak elèv Ayisyen yo" data-fr="Des exemples qui parlent aux élèves haïtiens" data-en="Examples Haitian students can relate to">Egzanp ki pale ak elèv Ayisyen yo</li><li data-kw="Fòmasyon pou pwofesè yo" data-fr="Formation des enseignants" data-en="Training for the teachers">Fòmasyon pou pwofesè yo</li></ul><div class="s-foot"><div class="s-price"><span data-kw="Pri sou demann" data-fr="Prix sur demande" data-en="Price on request">Pri sou demann</span><small data-kw="selon bezwen lekòl la" data-fr="selon les besoins de l’école" data-en="based on what the school needs">selon bezwen lekòl la</small></div><a class="k-btn k-sec2" href="#contact" data-pick="school" data-kw="Mande enfòmasyon" data-fr="Demander des infos" data-en="Ask about this">Mande enfòmasyon</a></div></article>
   </div>
-</section>
+</div></section>
 
-<!-- ===================== PROCESS ===================== -->
-<section class="process">
-  <div class="container">
-    <div style="text-align:center; max-width: 640px; margin: 0 auto;">
-      <div class="eyebrow" style="justify-content:center;" data-kw="Kijan li mache" data-fr="Comment ça marche" data-en="How it works">Kijan li mache</div>
-      <h2 style="margin-top: 14px;" data-kw="Depi premye apèl rive nan lansman." data-fr="Du premier appel au lancement." data-en="From first call to launch.">Depi premye apèl rive nan lansman.</h2>
-    </div>
-    <div class="process-grid">
-      <div class="step">
-        <div class="n">1</div>
-        <h4 data-kw="Apèl dekouvèt" data-fr="Appel de découverte" data-en="Discovery call">Apèl dekouvèt</h4>
-        <p data-kw="Apèl 30 min gratis pou konprann objektif, odyans, ak kalandriye ou." data-fr="Appel gratuit de 30 min pour comprendre objectif, public et calendrier." data-en="30-min free call to understand your goal, audience, and timeline.">Apèl 30 min gratis pou konprann objektif, odyans, ak kalandriye ou.</p>
-      </div>
-      <div class="step">
-        <div class="n">2</div>
-        <h4 data-kw="Pòte &amp; pri" data-fr="Périmètre &amp; devis" data-en="Scope &amp; quote">Pòte &amp; pri</h4>
-        <p data-kw="Nou voye yon pwopozisyon klè ak liv, etap, ak pri." data-fr="Nous envoyons une proposition claire avec livrables, étapes et prix." data-en="We send a clear proposal with deliverables, milestones, and pricing.">Nou voye yon pwopozisyon klè ak liv, etap, ak pri.</p>
-      </div>
-      <div class="step">
-        <div class="n">3</div>
-        <h4 data-kw="Bati" data-fr="Construction" data-en="Build">Bati</h4>
-        <p data-kw="Sprint 2–6 semèn. Reyinyon chak semèn. Ou wè pwogrè chak etap." data-fr="Sprints de 2 à 6 semaines. Points hebdomadaires. Vous voyez la progression." data-en="2–6 week sprints. Weekly check-ins. You see progress every step.">Sprint 2–6 semèn. Reyinyon chak semèn. Ou wè pwogrè chak etap.</p>
-      </div>
-      <div class="step">
-        <div class="n">4</div>
-        <h4 data-kw="Lansman &amp; sipò" data-fr="Lancement &amp; support" data-en="Launch &amp; support">Lansman &amp; sipò</h4>
-        <p data-kw="Fòmasyon, transfè, ak sipò kontinyèl — atravè WhatsApp oswa apèl planifye." data-fr="Formation, transfert et support continu — par WhatsApp ou appels planifiés." data-en="Training, handover, and ongoing support — by WhatsApp or scheduled calls.">Fòmasyon, transfè, ak sipò kontinyèl — atravè WhatsApp oswa apèl planifye.</p>
-      </div>
-    </div>
+<section class="k-sec"><div class="k-wrap">
+  <h2 data-kw="Kijan sa mache" data-fr="Comment ça marche" data-en="How it works">Kijan sa mache</h2>
+  <div class="k-grid k-4">
+    <div class="k-card"><div class="k-num gold">1</div><h3 data-kw="Nou pale" data-fr="On discute" data-en="We talk">Nou pale</h3><p data-kw="Yon apèl gratis 30 minit pou konprann sa ou bezwen." data-fr="Un appel gratuit de 30 minutes pour comprendre votre besoin." data-en="A free 30-minute call to understand what you need.">Yon apèl gratis 30 minit pou konprann sa ou bezwen.</p></div>
+    <div class="k-card"><div class="k-num ">2</div><h3 data-kw="Ou wè pri a" data-fr="Vous voyez le prix" data-en="You see the price">Ou wè pri a</h3><p data-kw="Nou voye yon pwopozisyon klè anvan ou peye anyen." data-fr="Vous recevez une proposition claire avant de payer quoi que ce soit." data-en="You get a clear proposal before you pay anything.">Nou voye yon pwopozisyon klè anvan ou peye anyen.</p></div>
+    <div class="k-card"><div class="k-num ">3</div><h3 data-kw="Nou bati" data-fr="On construit" data-en="We build">Nou bati</h3><p data-kw="Ou wè pwogrè a epi ou di nou sa pou n chanje." data-fr="Vous suivez l’avancement et vous dites quoi changer." data-en="You see the progress and tell us what to change.">Ou wè pwogrè a epi ou di nou sa pou n chanje.</p></div>
+    <div class="k-card"><div class="k-num ">4</div><h3 data-kw="Nou akonpaye w" data-fr="On vous accompagne" data-en="We support you">Nou akonpaye w</h3><p data-kw="Nou montre ekip ou kijan pou l sèvi avèk li." data-fr="Nous montrons à votre équipe comment s’en servir." data-en="We show your team how to use it.">Nou montre ekip ou kijan pou l sèvi avèk li.</p></div>
   </div>
-</section>
+</div></section>
 
-<!-- ===================== CONTACT ===================== -->
-<section class="contact" id="contact">
-  <div class="container">
-    <div class="grid">
-      <div class="left">
-        <div class="eyebrow" style="color: var(--yellow);" data-kw="Kontak" data-fr="Contact" data-en="Contact">Kontak</div>
-        <h2 style="margin-top: 16px;" data-kw="Ann pale." data-fr="Parlons-en." data-en="Let's talk.">Ann pale.</h2>
-        <p class="lead" data-kw="Di nou kisa w ap eseye bati. N ap reponn nan 24 èdtan." data-fr="Dites-nous ce que vous voulez construire. Réponse sous 24 h." data-en="Tell us what you're trying to build. We'll get back within 24 hours.">Di nou kisa w ap eseye bati. N ap reponn nan 24 èdtan.</p>
-        <div class="info">
-          <div class="item">
-            <div class="ico">📱</div>
-            <div>
-              <div class="lbl" data-kw="WhatsApp" data-fr="WhatsApp" data-en="WhatsApp">WhatsApp</div>
-              <a href="https://chat.whatsapp.com/D7mw1aElRMgGAezQRhU2Ni" target="_blank" rel="noopener" style="color: rgba(248,241,233,0.85); text-decoration: underline;">Rejwenn gwoup WhatsApp</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="ico">✉️</div>
-            <div>
-              <div class="lbl" data-kw="Imèl" data-fr="Email" data-en="Email">Imèl</div>
-              <a href="mailto:kreyolaihub@gmail.com" style="color: rgba(248,241,233,0.85); text-decoration: underline;">kreyolaihub@gmail.com</a>
-            </div>
-          </div>
-          <div class="item">
-            <div class="ico">🌍</div>
-            <div>
-              <div class="lbl" data-kw="Nou travay ak" data-fr="Nous travaillons avec" data-en="We work with">Nou travay ak</div>
-              <div class="val" data-kw="Ayiti · Dyaspora (US, CA, FR, RD) · Òganizasyon entènasyonal" data-fr="Haïti · Diaspora (US, CA, FR, RD) · Organisations internationales" data-en="Haiti · Diaspora (US, CA, FR, DR) · International orgs">Ayiti · Dyaspora (US, CA, FR, RD) · Òganizasyon entènasyonal</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <form onsubmit="event.preventDefault(); document.getElementById('submit-msg').classList.add('show'); this.reset();">
-        <div class="row2">
-          <div class="field">
-            <label for="cname" data-kw="Non" data-fr="Nom" data-en="Name">Non</label>
-            <input id="cname" type="text" placeholder="Jean Pierre" required="">
-          </div>
-          <div class="field">
-            <label for="corg" data-kw="Òganizasyon" data-fr="Organisation" data-en="Organization">Òganizasyon</label>
-            <input id="corg" type="text" placeholder="Restoran X / NGO Y">
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="cmail" data-kw="Imèl" data-fr="Email" data-en="Email">Imèl</label>
-            <input id="cmail" type="email" placeholder="ou@email.com" required="">
-          </div>
-          <div class="field">
-            <label for="cphone" data-kw="WhatsApp / Telefòn" data-fr="WhatsApp / Téléphone" data-en="WhatsApp / Phone">WhatsApp / Telefòn</label>
-            <input id="cphone" type="tel" placeholder="+509…">
-          </div>
-        </div>
-        <div class="field">
-          <label for="cservice" data-kw="Sèvis" data-fr="Service" data-en="Service">Sèvis</label>
-          <select id="cservice" required="">
-            <option value="" data-kw="Chwazi yon sèvis…" data-fr="Choisir un service…" data-en="Choose a service…">Chwazi yon sèvis…</option>
-            <option data-kw="Fòmasyon AI" data-fr="Formation IA" data-en="AI Training">Fòmasyon AI</option>
-            <option data-kw="Chatbot" data-fr="Chatbot" data-en="Chatbot">Chatbot</option>
-            <option data-kw="Otomatizasyon" data-fr="Automatisation" data-en="Automation">Otomatizasyon</option>
-            <option data-kw="Pwogram Lekòl" data-fr="Programme Scolaire" data-en="School Curriculum">Pwogram Lekòl</option>
-            <option data-kw="Pa sèten — konseye m" data-fr="Pas sûr — conseillez-moi" data-en="Not sure — please advise">Pa sèten — konseye m</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="cmsg" data-kw="Pale nou plis" data-fr="Dites-nous plus" data-en="Tell us more">Pale nou plis</label>
-          <textarea id="cmsg" placeholder="Sa w ap eseye akonpli? Kalandriye? Bidjè si li konnen…" data-kw-placeholder="Sa w ap eseye akonpli? Kalandriye? Bidjè si li konnen…" data-fr-placeholder="Que voulez-vous accomplir ? Calendrier ? Budget si connu…" data-en-placeholder="What are you trying to achieve? Timeline? Budget if known…" required=""></textarea>
-        </div>
-        <button class="btn btn-secondary btn-lg" type="submit" style="width: 100%;" data-kw="Voye mesaj la" data-fr="Envoyer le message" data-en="Send message">Voye mesaj la</button>
-        <div class="submit-msg" id="submit-msg" data-kw="✓ Mèsi — n ap reponn nan 24 èdtan." data-fr="✓ Merci — réponse sous 24 h." data-en="✓ Thanks — we'll reply within 24 hours.">✓ Mèsi — n ap reponn nan 24 èdtan.</div>
-      </form>
-    </div>
+<section class="k-sec"><div class="k-wrap s-contact" id="contact">
+  <div class="s-side">
+    <h2 data-kw="Di nou sa ou bezwen" data-fr="Dites-nous ce qu’il vous faut" data-en="Tell us what you need">Di nou sa ou bezwen</h2>
+    <p class="k-lead" data-kw="Ekri kèk mo. Nou pral reponn ou pa imèl pou nou fikse yon apèl gratis." data-fr="Écrivez quelques mots. Nous vous répondrons par e-mail pour fixer un appel gratuit." data-en="Write a few words. We will reply by email to set up a free call.">Ekri kèk mo. Nou pral reponn ou pa imèl pou nou fikse yon apèl gratis.</p>
+    <p class="k-lead" data-kw="Ou pito ekri dirèkteman? <a href='mailto:kreyolaihub@gmail.com'>kreyolaihub@gmail.com</a>" data-fr="Vous préférez écrire directement ? <a href='mailto:kreyolaihub@gmail.com'>kreyolaihub@gmail.com</a>" data-en="Prefer to write directly? <a href='mailto:kreyolaihub@gmail.com'>kreyolaihub@gmail.com</a>">Ou pito ekri dirèkteman? <a href='mailto:kreyolaihub@gmail.com'>kreyolaihub@gmail.com</a></p>
   </div>
-</section>
-
+  <form id="svc-form">
+    <div class="k-field"><label for="cname" data-kw="Non ou" data-fr="Votre nom" data-en="Your name">Non ou</label><input id="cname" name="name" autocomplete="name" required maxlength="120"></div>
+    <div class="k-field"><label for="cmail" data-kw="Imèl ou" data-fr="Votre e-mail" data-en="Your email">Imèl ou</label><input id="cmail" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+    <div class="k-field full"><label for="cservice" data-kw="Ki sèvis ou bezwen?" data-fr="Quel service ?" data-en="Which service?">Ki sèvis ou bezwen?</label><select id="cservice" name="service"><option value="not-sure" data-kw="Mwen poko konnen" data-fr="Je ne sais pas encore" data-en="I am not sure yet">Mwen poko konnen</option><option value="training" data-kw="Fòmasyon AI" data-fr="Formation IA" data-en="AI training">Fòmasyon AI</option><option value="chatbot" data-kw="Chatbot pou biznis" data-fr="Chatbot pour entreprise" data-en="Business chatbot">Chatbot pou biznis</option><option value="automation" data-kw="Otomatizasyon" data-fr="Automatisation" data-en="Automation">Otomatizasyon</option><option value="school" data-kw="Pwogram lekòl" data-fr="Programme scolaire" data-en="School programme">Pwogram lekòl</option></select></div>
+    <div class="k-field full"><label for="cmsg" data-kw="Mesaj ou" data-fr="Votre message" data-en="Your message">Mesaj ou</label><textarea id="cmsg" name="message" required maxlength="4000"></textarea></div>
+    <input class="s-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="k-btn k-pri full" data-kw="Voye mesaj la" data-fr="Envoyer le message" data-en="Send the message">Voye mesaj la</button>
+    <p class="k-msg full" id="svc-msg" role="status" hidden></p>
+  </form>
+</div></section>
+<div class="k-end"></div>
+</main>
 <div id="footer-mount"></div>
-
 <script src="config.js"></script>
 <script src="partials.js"></script>
-<script src="image-slot.js"></script>
-
-
+<script>
+(function(){
+  var f = document.getElementById('svc-form'), msg = document.getElementById('svc-msg'), btn = f.querySelector('button[type=submit]'), state = '';
+  var TXT = {
+    ok:  { kw:'Mèsi! Nou resevwa mesaj ou. N ap reponn ou pa imèl.', fr:'Merci ! Nous avons reçu votre message. Nous vous répondrons par e-mail.', en:'Thank you! We got your message. We will reply by email.' },
+    bad: { kw:'Mesaj la pa pati. Eseye ankò, oswa ekri kreyolaihub@gmail.com.', fr:'Le message n’est pas parti. Réessayez ou écrivez à kreyolaihub@gmail.com.', en:'The message did not send. Try again, or write to kreyolaihub@gmail.com.' }
+  };
+  function show(){ if (!state) return; msg.hidden = false; msg.className = 'k-msg full ' + state; msg.textContent = TXT[state][(window.kahLang && window.kahLang()) || 'kw']; }
+  document.addEventListener('langchange', show);
+  document.querySelectorAll('[data-pick]').forEach(function(a){ a.addEventListener('click', function(){ f.service.value = a.dataset.pick; }); });
+  f.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var d = Object.fromEntries(new FormData(f)); d.source = 'services'; d._subject = 'Nouvo demann sèvis: ' + d.service + ' (KreyòlAIHub)';
+    btn.disabled = true; msg.hidden = true; state = 'bad';
+    try {
+      var r = await fetch(window.KAH_CONFIG.FORMSPREE_URL, { method:'POST', headers:{ 'Accept':'application/json', 'Content-Type':'application/json' }, body: JSON.stringify(d) });
+      if (r.ok){ state = 'ok'; f.reset(); }   // on failure the visitor's text stays in the form
+    } catch (x){}
+    btn.disabled = false; show();
+  });
+})();
+</script>
+<script>
+/* Card border follows the cursor */
+document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".k-card");if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px");},{passive:true});
+</script>
 </body></html>
