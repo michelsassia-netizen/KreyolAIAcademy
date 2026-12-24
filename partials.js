@@ -3,10 +3,8 @@
   const WA = 'https://chat.whatsapp.com/D7mw1aElRMgGAezQRhU2Ni';
   const PAGES = [
     { id: 'academy',    href: 'academy.html',              kw: 'Aprann',    fr: 'Apprendre',     en: 'Learn' },
-    { id: 'evaluate',   href: 'index.html#evaluation',     kw: 'Evalye',    fr: 'Évaluer',       en: 'Evaluate' },
     { id: 'tools',      href: 'tools.html',                kw: 'Zouti',     fr: 'Outils',        en: 'Tools' },
-    { id: 'jobs',       href: 'ai-in-haiti.html#jobs',     kw: 'Djòb',      fr: 'Emplois',       en: 'Jobs' },
-    { id: 'research',   href: 'ai-in-haiti.html#articles', kw: 'Rechèch',   fr: 'Recherche',     en: 'Research' },
+    { id: 'research',   href: 'ai-in-haiti.html#articles', kw: 'Gid',       fr: 'Guides',        en: 'Guides' },
     { id: 'orgs',       href: 'consulting.html',           kw: 'Antrepriz', fr: 'Organisations', en: 'For Orgs' },
   ];
   const I18N = {
@@ -131,9 +129,12 @@
               </a>
               <p data-kw="${tl.kw}" data-fr="${tl.fr}" data-en="${tl.en}">${tl[l]}</p>
               <div style="display:flex; gap:10px; margin-top: 18px;">
-                <a href="${WA}" aria-label="WhatsApp" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">
+                <a href="${WA}" aria-label="WhatsApp gwoup" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.4 14.2c-.2.6-1.2 1.2-1.7 1.3-.4.1-1 .1-1.6-.1-.4-.1-.8-.3-1.4-.5-2.5-1.1-4.1-3.6-4.2-3.8-.1-.2-1-1.3-1-2.5s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5l-.3.4-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>
                 </a>
+                ${social.INSTAGRAM_URL ? `<a href="${social.INSTAGRAM_URL}" target="_blank" rel="noopener" aria-label="Instagram" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+                </a>` : ''}
                 ${social.YOUTUBE_URL ? `<a href="${social.YOUTUBE_URL}" target="_blank" rel="noopener" aria-label="YouTube" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.6-.5-5.3c-.3-1-1-1.7-2-2C18.8 4.2 12 4.2 12 4.2s-6.8 0-8.5.5c-1 .3-1.7 1-2 2C1 8.4 1 12 1 12s0 3.6.5 5.3c.3 1 1 1.7 2 2 1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5c1-.3 1.7-1 2-2 .5-1.7.5-5.3.5-5.3zM9.7 15.3V8.7L15.5 12l-5.8 3.3z"/></svg>
                 </a>` : ''}
@@ -147,7 +148,7 @@
               <a href="aprann-ai-an-kreyol.html" data-kw="Aprann AI an Kreyòl" data-fr="Apprendre l'IA en créole" data-en="Learn AI in Haitian Creole">Aprann AI an Kreyòl</a>
               <a href="ai-in-haiti.html" data-kw="AI an Ayiti" data-fr="IA en Haïti" data-en="AI in Haiti">AI an Ayiti</a>
               <a href="academy.html" data-kw="Akademi" data-fr="Académie" data-en="Academy">Academy</a>
-              <a href="academy.html" data-kw="30 Jou pou Metrize AI" data-fr="30 jours pour maîtriser l'IA" data-en="30 Days to Master AI">30 Days to Master AI</a>
+              <a href="academy.html" data-kw="30 Leson AI" data-fr="30 Leçons IA" data-en="30 AI Lessons">30 Leson AI</a>
             </div>
             <div>
               <h4 data-kw="${cols.build.kw}" data-fr="${cols.build.fr}" data-en="${cols.build.en}">${cols.build[l]}</h4>
@@ -168,6 +169,7 @@
               <a href="privacy.html" data-kw="Vi Prive" data-fr="Confidentialité" data-en="Privacy">Vi Prive</a>
               <a href="terms.html" data-kw="Kondisyon" data-fr="Conditions" data-en="Terms">Kondisyon</a>
               <a href="accessibility.html" data-kw="Aksesibilite" data-fr="Accessibilité" data-en="Accessibility">Aksesibilite</a>
+              <a href="#" onclick="kahCookieChoice(); return false;" data-kw="Chwa cookies" data-fr="Choix des cookies" data-en="Cookie choice">Chwa cookies</a>
             </div>
           </div>
           <div class="footer-bottom">
@@ -220,9 +222,50 @@
       s.id = 'kah-assistant-js'; s.src = 'assistant.js'; s.defer = true;
       document.body.appendChild(s);
     }
-    // Google Analytics (loads once on every page, only if a Measurement ID is set)
-    initAnalytics();
+    // Google Analytics loads only after the visitor says yes
+    askAnalytics();
   });
+
+  // ── Permission for analytics ── nothing loads until the visitor accepts.
+  const CONSENT_KEY = 'kah_analytics_ok';
+  function getConsent(){ try { return localStorage.getItem(CONSENT_KEY); } catch(e){ return null; } }
+  function askAnalytics(){
+    const id = (window.KAH_CONFIG && window.KAH_CONFIG.GA_ID) || '';
+    if (!id) return;
+    const c = getConsent();
+    if (c === 'yes') initAnalytics();
+    else if (c !== 'no') showConsent();
+  }
+  function showConsent(){
+    if (document.getElementById('kah-consent')) return;
+    const T = {
+      msg: { kw:'Èske nou ka sèvi ak Google Analytics pou konte vizit yo epi amelyore sit la?', fr:'Pouvons-nous utiliser Google Analytics pour compter les visites et améliorer le site ?', en:'May we use Google Analytics to count visits and improve the site?' },
+      more:{ kw:'Vi prive', fr:'Confidentialité', en:'Privacy' },
+      no:  { kw:'Non', fr:'Non', en:'No' },
+      yes: { kw:'Wi', fr:'Oui', en:'Yes' }
+    };
+    const l = curLang();
+    const tx = k => `data-kw="${T[k].kw}" data-fr="${T[k].fr}" data-en="${T[k].en}">${T[k][l] || T[k].kw}`;
+    const box = document.createElement('div');
+    box.id = 'kah-consent';
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', 'Cookies');
+    box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:100001;max-width:560px;margin:0 auto;padding:16px 18px;border-radius:16px;background:#0b1530;color:#fff;border:1px solid rgba(255,255,255,0.2);box-shadow:0 12px 40px rgba(0,0,0,0.45);font-size:15px;line-height:1.5;';
+    const btn = 'flex:1;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,0.55);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer;';
+    box.innerHTML = `<div><span ${tx('msg')}</span> <a href="privacy.html" style="color:#8fc7ff;text-decoration:underline;" ${tx('more')}</a></div>
+      <div style="display:flex;gap:10px;margin-top:12px;"><button type="button" data-c="no" style="${btn}" ${tx('no')}</button><button type="button" data-c="yes" style="${btn}" ${tx('yes')}</button></div>`;
+    box.addEventListener('click', e=>{
+      const c = e.target.getAttribute && e.target.getAttribute('data-c');
+      if (!c) return;
+      const before = getConsent();
+      try { localStorage.setItem(CONSENT_KEY, c); } catch(err){}
+      box.remove();
+      if (c === 'yes') initAnalytics();
+      else if (before === 'yes') location.reload(); // stop analytics already running on this page
+    });
+    document.body.appendChild(box);
+  }
+  window.kahCookieChoice = showConsent;
 
   // Google Analytics 4 — dormant until KAH_CONFIG.GA_ID is set (e.g. "G-XXXXXXXXXX").
   function initAnalytics(){
