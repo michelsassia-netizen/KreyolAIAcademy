@@ -7,7 +7,7 @@
 <meta name="msvalidate.01" content="C3BB96BD2001FC10B38C9EF44F7E7534">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=Rajdhani:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="canonical" href="https://kreyolaihub.com/">
 <meta name="keywords" content="AI Kreyòl, AI an Kreyòl, aprann AI, AI Ayiti, AI Haiti, learn AI Haitian Creole, Haitian Creole AI, Kreyòl Ayisyen AI, artificial intelligence Haiti, KreyòlAIHub, Grann AI">
 <meta name="author" content="KreyòlAIHub">
@@ -79,1675 +79,241 @@
 </script>
 <link rel="stylesheet" href="styles.css">
 <style>
-  /* ===================================================================
-     GLOBAL TYPOGRAPHY — catch-all writing system (stabilized)
-     Headings → Poppins · body → Noto Sans · code/mono → JetBrains Mono.
-     Placed first so text nodes inherit reliably regardless of i18n swaps.
-     (Backgrounds, neon borders, grids, and hover transforms untouched.)
-     =================================================================== */
-  h1, h2, h3, h4, h5, h6, .logo, .btn {
-    font-family: 'Poppins', sans-serif !important;
-    font-weight: 700;
+  body[data-page="home"]{background:#05070F;font-size:18px}
+  .h-wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .h-sec{padding:112px 0 0}
+  .h-sec h2,.h-hero h1{font-family:Poppins,sans-serif;font-weight:600;letter-spacing:-.02em;color:#fff;margin:0;text-wrap:balance}
+  .h-sec h2{font-size:clamp(30px,4vw,46px);line-height:1.14;max-width:720px}
+  .h-lead{color:#C3CCEA;font-size:20px;margin:18px 0 0;max-width:640px}
+  .h-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:8px;font:600 17px 'Noto Sans',sans-serif;border:1px solid transparent;cursor:pointer;text-decoration:none;text-align:center}
+  .h-blue{background:#2A5FEB;color:#fff}.h-blue:hover{background:#3B6FF6}
+  .h-white{background:#fff;color:#0B1122}.h-white:hover{background:#DCE6FF}
+  .h-line{background:transparent;color:#F2F5FF;border-color:#31447A}.h-line:hover{border-color:#7FE9FF}
+  :is(.h-btn,.h-tab,.h-row,.h-need,.h-box textarea,.h-faq summary,.h-news input):focus-visible{outline:3px solid #7FE9FF;outline-offset:2px}
+  .h-hero{position:relative;overflow:hidden}
+  .h-hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .h-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,.74) 0%,rgba(5,7,15,.5) 36%,rgba(5,7,15,.86) 74%,#05070F 100%)}
+  .h-hero .h-in{position:relative;max-width:920px;margin:0 auto;padding:84px 24px 0;text-align:center}
+  .h-hero h1{font-size:clamp(38px,6.4vw,76px);line-height:1.07}
+  .h-hero .h-lead{margin:20px auto 0;color:#F2F5FF;font-size:clamp(18px,2vw,21px)}
+  .h-box{margin:40px auto 0;text-align:left;background:#0B1122;border:1px solid #31447A;border-radius:14px;overflow:hidden;scroll-margin-top:96px}
+  .h-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #1F2C52}
+  .h-tab{min-height:58px;border:0;border-bottom:3px solid transparent;background:transparent;color:#C3CCEA;font:600 17px 'Noto Sans',sans-serif;cursor:pointer;padding:0 4px}
+  .h-tab:hover{color:#fff}.h-tab[aria-pressed="true"]{color:#fff;border-bottom-color:#27E0FF}
+  .h-ask{padding:22px 26px 24px;display:flex;flex-direction:column;gap:14px}
+  .h-ask label{color:#C3CCEA;font-size:17px}
+  .h-box textarea{width:100%;box-sizing:border-box;background:#080D1B;border:1px solid #1F2C52;border-radius:8px;padding:14px 16px;font:400 19px/1.45 'Noto Sans',sans-serif;color:#fff;resize:vertical;min-height:104px}
+  .h-box textarea::placeholder{color:#8E9ABF}
+  .h-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .h-acts .h-go{margin-left:auto;padding:0 38px}
+  #mic-btn.recording{border-color:#FFC83D;color:#FFC83D}#mic-btn:disabled{opacity:.45;cursor:default}
+  .h-go:disabled{opacity:.7;cursor:progress}
+  .h-out{border-top:1px solid #1F2C52;background:#080D1B;padding:20px 26px 24px}
+  .h-out b.h-cap{display:block;color:#7FE9FF;font-size:16px;margin-bottom:8px}
+  #playground-output{font-size:19px;min-height:30px;white-space:pre-wrap;overflow-wrap:anywhere;color:#F2F5FF}
+  #playground-output.wait{color:#A9B4D6}
+  .h-after{display:none;flex-wrap:wrap;gap:10px;margin-top:18px}.h-after.on{display:flex}
+  .h-after .h-btn{min-height:46px;padding:0 18px;font-size:16px}
+  .h-note{margin:16px auto 0;max-width:700px;text-align:center;font-size:16px;color:#B8C3E4}
+  .h-course{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:58px}
+  .h-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .h-steps li{position:relative;border-top:2px solid #2A5FEB;padding:28px 22px 0 0;color:#C3CCEA}
+  .h-steps li::before{content:"";position:absolute;top:-10px;left:0;width:18px;height:18px;border-radius:50%;background:#27E0FF}
+  .h-steps li:first-child::before{background:#FFC83D}
+  .h-steps b{display:block;color:#fff;font-size:21px;margin-bottom:4px}
+  .h-rows{margin-top:44px;border-top:1px solid #31447A}
+  .h-row{display:grid;grid-template-columns:250px 1fr auto;gap:12px 40px;align-items:baseline;padding:30px 0;border-bottom:1px solid #31447A;color:#F2F5FF;text-decoration:none}
+  .h-row b{font:600 28px Poppins,sans-serif;color:#fff}.h-row span{font-size:19px;color:#C3CCEA}.h-row em{font-style:normal;font-weight:600;color:#7FE9FF}
+  .h-row:hover b{color:#7FE9FF}
+  .h-needs{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .h-need{text-align:left;background:#0B1122;border:1px solid #1F2C52;border-radius:14px;padding:26px 28px;color:#F2F5FF;cursor:pointer;font:400 19px/1.5 'Noto Sans',sans-serif;display:flex;flex-direction:column;gap:8px}
+  .h-need:hover{border-color:#7FE9FF}.h-need b{color:#FFC83D;font-size:17px}.h-need i{font-style:normal;color:#7FE9FF;font-weight:600;font-size:17px;margin-top:4px}
+  .h-org{background:#1B45C2;border-radius:14px;padding:clamp(28px,5vw,60px);display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;justify-content:space-between}
+  .h-org div{flex:1 1 420px;min-width:0}.h-org .h-lead{color:#fff}
+  .h-made{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:center}
+  .h-made picture{display:block;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#0A1B4A,#05070F)}
+  .h-made img{display:block;width:100%;height:auto}
+  .h-facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin:28px 0 30px;padding:0;list-style:none;color:#C3CCEA}
+  .h-facts b{display:block;font:600 34px Poppins,sans-serif;color:#fff}
+  .h-faq{margin-top:36px;border-top:1px solid #31447A;max-width:860px}
+  .h-faq details{border-bottom:1px solid #31447A}
+  .h-faq summary{cursor:pointer;padding:22px 0;font-weight:600;font-size:20px;color:#fff}
+  .h-faq p{margin:0 0 24px;color:#C3CCEA;max-width:720px}.h-faq a{color:#7FE9FF}
+  .h-touch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+  .h-touch>div{border:1px solid #1F2C52;background:#0B1122;border-radius:14px;padding:30px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .h-touch h3{margin:0;font:600 23px Poppins,sans-serif;color:#fff}.h-touch p{margin:0;color:#C3CCEA}
+  .h-news{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+  .h-news input{flex:1 1 200px;min-width:0;min-height:50px;box-sizing:border-box;border-radius:8px;border:1px solid #31447A;background:#080D1B;color:#fff;padding:0 16px;font:400 17px 'Noto Sans',sans-serif}
+  .h-news input::placeholder{color:#8E9ABF}
+  .h-end{height:112px}
+  /* the AI box is on the page: floating buttons would only cover text */
+  body[data-page="home"] :is(.wa-float,.kah-as-launch,.kah-as-teaser){display:none!important}
+  @media(max-width:760px){
+    body[data-page="home"]{font-size:17px}
+    .h-wrap{padding:0 18px}.h-sec{padding-top:80px}.h-end{height:80px}
+    .h-hero .h-in{padding:40px 16px 0}.h-box{margin-top:26px}
+    .h-tab{font-size:16px;min-height:54px}
+    .h-ask{padding:16px 16px 18px}.h-out{padding:16px 16px 18px}
+    .h-acts .h-go{margin-left:0;flex:1 1 auto}
+    .h-steps{grid-template-columns:1fr;border-left:2px solid #2A5FEB;margin-left:9px}
+    .h-steps li{border-top:0;padding:0 0 26px 26px}.h-steps li:last-child{padding-bottom:0}
+    .h-steps li::before{top:6px;left:-10px}
+    .h-course{margin-bottom:34px}.h-course .h-btn{width:100%}
+    .h-row{grid-template-columns:1fr;gap:6px;padding:24px 0}.h-row b{font-size:25px}
+    .h-needs,.h-touch{grid-template-columns:1fr}.h-need{padding:22px}
+    .h-org .h-btn{width:100%}
+    .h-made{grid-template-columns:1fr;gap:32px}.h-made picture{max-width:230px}
+    .h-touch>div{padding:24px}.h-touch .h-btn{width:100%}
   }
-  body, p, li, input, textarea,
-  span:not([class*="mono"]):not([class*="icon"]) {
-    font-family: 'Noto Sans', sans-serif;
-  }
-  pre, code, .api-card code, [class*="mono"] {
-    font-family: 'JetBrains Mono', 'Share Tech Mono', monospace !important;
-  }
-
-  /* ===== Hero ===== */
-  .hero {
-    position: relative; overflow: hidden;
-    padding: clamp(60px, 9vw, 120px) 0 clamp(40px, 6vw, 80px);
-    background: transparent;
-  }
-  .hero-bg {
-    position: absolute; inset: 0; pointer-events: none; z-index: 0;
-    overflow: hidden;
-  }
-  .hero-bg::before,
-  .hero-bg::after {
-    content:""; position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4;
-  }
-  .hero-bg::before { width: 600px; height: 600px; background: var(--amber); top: -200px; right: -120px; opacity: 0.18; }
-  .hero-bg::after  { width: 500px; height: 500px; background: var(--green); bottom: -200px; left: -150px; opacity: 0.10; }
-  .hero-grid {
-    position: relative; z-index: 1;
-    display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px;
-    align-items: center;
-  }
-  .hero h1 .accent { color: var(--amber); }
-  .hero h1 .accent-2 { color: var(--green); }
-  .hero-lead {
-    font-size: clamp(17px, 1.4vw, 19px); color: var(--ink-2);
-    max-width: 540px; margin-top: 24px; line-height: 1.6;
-  }
-  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
-  .hero-stats {
-    display: flex; gap: 22px; flex-wrap: wrap;
-    margin-top: 28px; font-size: 13px; color: var(--ink-3);
-    font-family: 'Poppins'; font-weight: 500;
-    letter-spacing: 0.04em; text-transform: uppercase;
-  }
-  .hero-stats span { display: inline-flex; align-items: center; gap: 6px; }
-  .hero-stats span::before { content:"·"; color: var(--ink-3); }
-  .hero-stats span:first-child::before { display:none; }
-  .hero-stats b { color: var(--amber); font-weight: 700; }
-
-  /* Hero visual — animated AI card stack */
-  .hero-visual {
-    position: relative;
-    width: 100%;
-    max-width: 470px; margin-left: auto;
-  }
-  .hero-media { width: 100%; aspect-ratio: 1000 / 1500; height: auto; }
-  .hero-media img { height: 100%; }
-  .hero-media-badge {
-    position: absolute; left: 14px; bottom: 14px; z-index: 3;
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 13px; border-radius: 999px;
-    background: rgba(7,11,21,0.72); border: 1px solid var(--hairline);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em;
-    color: var(--ink); text-transform: uppercase;
-  }
-  .hero-media-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
-  .hv-card {
-    position: absolute; background: rgba(20, 17, 15, 0.85);
-    border-radius: 22px; padding: 22px;
-    box-shadow: var(--shadow-lg);
-    border: 1px solid var(--hairline);
-    backdrop-filter: blur(20px);
-    transition: transform .3s;
-  }
-  .hv-flag {
-    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-    border-radius: 22px 0 0 22px;
-    background: linear-gradient(to bottom, var(--amber) 0 33%, var(--red) 33% 66%, var(--green) 66%);
-    box-shadow: 0 0 20px rgba(255, 181, 71, 0.4);
-  }
-  .hv-chat {
-    top: 4%; left: 0; right: 18%;
-    transform: rotate(-3deg);
-  }
-  .hv-chat .row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
-  .hv-chat .av { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
-    background: var(--surface-3); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; font-family: 'Poppins'; border: 1px solid var(--line); }
-  .hv-chat .av.ai { background: var(--amber); color: var(--bg); border: 0; box-shadow: 0 0 16px rgba(255,181,71,0.4); }
-  .hv-chat .bubble {
-    background: var(--surface-2); padding: 10px 14px; border-radius: 14px;
-    font-size: 14px; color: var(--ink); max-width: 280px; line-height: 1.4;
-    border: 1px solid var(--line);
-  }
-  .hv-chat .bubble.user { background: var(--amber); color: var(--bg); border: 0; }
-  .hv-stats {
-    bottom: 6%; right: 0; left: 22%;
-    transform: rotate(3deg);
-    padding: 20px 22px;
-  }
-  .hv-stats .label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); font-family: 'Poppins'; font-weight: 700; }
-  .hv-stats .big { font-family: 'Poppins'; font-weight: 800; font-size: 36px; color: var(--amber); margin: 4px 0 2px; }
-  .hv-stats .progress { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 14px; border: 1px solid var(--line); }
-  .hv-stats .bar { height: 100%; width: 73%; background: linear-gradient(to right, var(--green), var(--amber)); border-radius: 999px; box-shadow: 0 0 12px rgba(52,224,140,0.5); }
-  .hv-stats .row2 { display: flex; justify-content: space-between; font-size: 12px; margin-top: 8px; color: var(--ink-3); }
-  .hv-stats .row2 b { color: var(--green); }
-  .hv-badge {
-    position: absolute; top: 38%; right: -16px;
-    background: linear-gradient(135deg, var(--amber), #d8870f);
-    color: var(--bg);
-    width: 96px; height: 96px; border-radius: 50%;
-    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: 'Poppins'; font-weight: 800; font-size: 12px; line-height: 1;
-    box-shadow: var(--glow-amber), 0 16px 40px rgba(0,0,0,0.5);
-    transform: rotate(8deg);
-    border: 2px solid rgba(255,255,255,0.1);
-  }
-  .hv-badge .big { font-size: 28px; margin-bottom: 2px; }
-
-  /* ===== Trust strip ===== */
-  .trust {
-    background: var(--bg-2); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2);
-    padding: 28px 0;
-  }
-  .trust-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 30px;
-    flex-wrap: wrap;
-    font-family: 'Poppins'; font-size: 13px; color: var(--ink-3);
-    letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600;
-  }
-  .trust-row .item { display: inline-flex; align-items: center; gap: 8px; }
-  .trust-row .item::before { content:""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-
-  /* ===== Who it's for ===== */
-  .who { background: transparent; }
-  .who-head { text-align: center; max-width: 700px; margin: 0 auto 56px; }
-  .who-head .lead { font-size: 18px; color: var(--ink-2); margin-top: 14px; }
-  .who-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
-  }
-  .who-card { background: var(--surface); border-radius: var(--r-lg); padding: 28px 24px; border: 1px solid var(--line); backdrop-filter: blur(20px); transition: border-color .2s; }
-  .who-card:hover { border-color: var(--hairline); }
-  .who-card .icon {
-    width: 50px; height: 50px; border-radius: 14px;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
-    margin-bottom: 16px;
-  }
-  .who-card.c1 .icon { background: rgba(255,77,94,0.15); color: var(--red); }
-  .who-card.c2 .icon { background: rgba(52,224,140,0.15); color: var(--green); }
-  .who-card.c3 .icon { background: rgba(255,181,71,0.18); color: var(--amber); }
-  .who-card.c4 .icon { background: rgba(91,135,255,0.15); color: var(--navy); }
-  .who-card h3 { font-size: 19px; margin-bottom: 8px; }
-  .who-card p { font-size: 14.5px; color: var(--ink-3); margin: 0; line-height: 1.55; }
-
-  /* ===== Pillars ===== */
-  .pillars {
-    background: var(--bg-2); color: var(--ink); position: relative; overflow: hidden;
-    border-top: 1px solid var(--line-2);
-    border-bottom: 1px solid var(--line-2);
-  }
-  .pillars::before {
-    content:""; position: absolute; inset:0;
-    background:
-      radial-gradient(ellipse 600px 400px at 10% 100%, rgba(255,181,71,0.10), transparent 60%),
-      radial-gradient(ellipse 600px 400px at 100% 0%, rgba(52,224,140,0.08), transparent 60%);
-    pointer-events: none;
-  }
-  .pillars-inner { position: relative; }
-  .pillars h2 { color: var(--ink); }
-  .pillars-head { text-align: center; max-width: 700px; margin: 0 auto 56px; }
-  .pillars-head p { color: var(--ink-3); font-size: 18px; margin-top: 14px; max-width: 640px; margin-left: auto; margin-right: auto; }
-  .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .pillar {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    padding: 40px 34px;
-    position: relative;
-    transition: border-color .25s, transform .25s;
-    backdrop-filter: blur(20px);
-    overflow: hidden;
-  }
-  .pillar::before {
-    content:""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(to right, transparent, var(--amber), transparent);
-    opacity: 0.3;
-  }
-  .pillar:hover { border-color: var(--hairline); transform: translateY(-4px); }
-  .pillar .num {
-    font-family: 'Poppins'; font-weight: 700; font-size: 12px;
-    letter-spacing: 0.3em; color: var(--amber);
-    margin-bottom: 22px;
-    text-transform: uppercase;
-  }
-  .pillar h3 { color: var(--ink); margin-bottom: 14px; font-size: 28px; }
-  .pillar p { color: var(--ink-3); font-size: 15px; margin-bottom: 24px; line-height: 1.6; }
-  .pillar ul { list-style: none; padding: 0; margin: 0 0 28px; }
-  .pillar li { font-size: 14px; padding: 8px 0; padding-left: 26px; position: relative; color: var(--ink-2); }
-  .pillar li::before { content:"→"; position: absolute; left: 0; color: var(--amber); font-weight: 700; }
-  .pillar .link {
-    color: var(--amber); font-family: 'Poppins'; font-weight: 600; font-size: 14px;
-    display: inline-flex; align-items: center; gap: 8px;
-    border-bottom: 1px solid transparent; padding-bottom: 2px;
-    transition: gap .2s, border-color .2s;
-  }
-  .pillar .link:hover { border-color: var(--amber); gap: 12px; }
-
-  /* ===== Academy preview ===== */
-  .academy-pv h2 { max-width: 760px; }
-  .academy-pv .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
-  .academy-pv .head-row p { color: var(--ink-3); font-size: 17px; max-width: 540px; line-height: 1.6; }
-
-  .week-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 28px; }
-  .week-card {
-    background: var(--surface); border-radius: var(--r-lg); padding: 32px 28px;
-    border: 1px solid var(--line);
-    position: relative; overflow: hidden;
-    backdrop-filter: blur(20px);
-    transition: border-color .2s, transform .2s;
-  }
-  .week-card:hover { border-color: var(--hairline); transform: translateY(-3px); }
-  .week-card::before {
-    content:""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
-  }
-  .week-card.w1::before { background: var(--red); box-shadow: 0 0 24px rgba(255,77,94,0.4); }
-  .week-card.w2::before { background: var(--amber); box-shadow: var(--glow-amber); }
-  .week-card.w3::before { background: var(--green); box-shadow: var(--glow-green); }
-  .week-card.w4::before { background: var(--navy); }
-  .week-card .w-num { font-family: 'Poppins'; font-weight: 700; font-size: 11px; letter-spacing: 0.22em; color: var(--amber); text-transform: uppercase; }
-  .week-card h3 { font-size: 22px; margin: 10px 0 8px; color: var(--ink); }
-  .week-card .range { font-size: 12px; color: var(--ink-4); margin-bottom: 16px; letter-spacing: 0.05em; }
-  .week-card .items { font-size: 13px; color: var(--ink-3); line-height: 1.7; }
-
-  /* ===== Tools grid ===== */
-  .tools-pv { background: transparent; }
-  .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .tool-card {
-    background: var(--surface); border-radius: var(--r-lg); padding: 28px;
-    border: 1px solid var(--line);
-    display: flex; flex-direction: column; gap: 10px;
-    backdrop-filter: blur(20px);
-    transition: border-color .2s, transform .2s;
-  }
-  .tool-card .row1 { display: flex; align-items: center; justify-content: space-between; }
-  .tool-card .emoji { font-size: 32px; }
-  .tool-card .status {
-    font-family: 'Poppins'; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 4px 10px; border-radius: 999px;
-  }
-  .tool-card .status.live { background: rgba(52,224,140,0.15); color: var(--green); border: 1px solid rgba(52,224,140,0.25); }
-  .tool-card .status.soon { background: var(--surface-2); color: var(--ink-4); border: 1px solid var(--line); }
-  .tool-card h3 { font-size: 20px; margin-top: 6px; color: var(--ink); }
-  .tool-card p { font-size: 14px; color: var(--ink-3); margin: 0; line-height: 1.55; }
-  .tool-card .cta {
-    margin-top: 16px; font-family: 'Poppins'; font-weight: 600; font-size: 14px;
-    color: var(--amber); display: inline-flex; align-items: center; gap: 8px;
-    transition: gap .2s;
-  }
-  .tool-card .cta:hover { gap: 12px; }
-  .tool-card .cta.muted { color: var(--ink-4); cursor: not-allowed; }
-
-  /* ===== Demo strip ===== */
-  .demo-strip {
-    background: var(--bg-2); color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg); padding: 48px 52px;
-    display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px;
-    align-items: center;
-    position: relative; overflow: hidden;
-  }
-  .demo-strip::before {
-    content:""; position: absolute; right: -20%; top: -50%; width: 70%; height: 200%;
-    background: radial-gradient(circle, rgba(255,181,71,0.18), transparent 60%);
-    pointer-events: none;
-  }
-  .demo-strip::after {
-    content:""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
-    background: linear-gradient(to right, transparent, var(--amber), transparent);
-    opacity: 0.4;
-  }
-  .demo-strip h2 { color: var(--ink); position: relative; }
-  .demo-strip p { color: var(--ink-3); margin-top: 12px; font-size: 16px; position: relative; line-height: 1.6; }
-  .demo-strip .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; position: relative; }
-  .demo-strip .live-card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-    padding: 26px; position: relative;
-    backdrop-filter: blur(20px);
-  }
-  .demo-strip .live-card .row { font-size: 14px; color: var(--ink-2); margin: 8px 0; display: flex; justify-content: space-between; gap: 16px; }
-  .demo-strip .live-card .row b { color: var(--amber); }
-  .demo-strip .live-card .pulse {
-    width: 8px; height: 8px; border-radius: 50%; background: var(--green);
-    display: inline-block; margin-right: 8px;
-    box-shadow: 0 0 0 0 rgba(0,166,81,0.7);
-    animation: pulse 1.8s infinite;
-  }
-  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(0,166,81,0.7);} 70%{box-shadow:0 0 0 12px rgba(0,166,81,0);} 100%{box-shadow:0 0 0 0 rgba(0,166,81,0);}}
-
-  .demo-strip .live-card { margin-top: 22px; }
-  .demo-media { display: flex; align-items: center; justify-content: center; position: relative; }
-  .demo-media .media-frame { width: 100%; max-width: 300px; aspect-ratio: 940 / 1410; }
-
-  /* ===== Testimonials ===== */
-  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .tm-card { background: var(--surface); padding: 36px; border-radius: var(--r-lg); border: 1px solid var(--line); backdrop-filter: blur(20px); }
-  .tm-card .quote { font-size: 16px; color: var(--ink); line-height: 1.6; margin-bottom: 24px; font-family: var(--font-display); font-weight: 500; }
-  .tm-card .quote::before { content:"\201C"; display: block; font-size: 48px; line-height: 0.4; color: var(--amber); margin-bottom: 16px; font-family: var(--font-display); }
-  .tm-card .who { display: flex; gap: 12px; align-items: center; }
-  .tm-card .av { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-family: 'Poppins'; }
-  .tm-card.a1 .av { background: var(--red); }
-  .tm-card.a2 .av { background: var(--green); color: var(--bg); }
-  .tm-card.a3 .av { background: var(--amber); color: var(--bg); }
-  .tm-card .name { font-family: 'Poppins'; font-weight: 700; color: var(--ink); font-size: 15px; }
-  .tm-card .role { font-size: 13px; color: var(--ink-4); }
-
-  /* ===== Newsletter ===== */
-  .newsletter {
-    background: linear-gradient(135deg, var(--amber), #d8870f);
-    color: var(--bg);
-    position: relative;
-    overflow: hidden;
-  }
-  .newsletter::before {
-    content:""; position: absolute; inset: 0;
-    background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
-    pointer-events: none;
-  }
-  .newsletter > * { position: relative; }
-  .newsletter-inner {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
-  }
-  .newsletter h2 { color: var(--bg); }
-  .newsletter p { color: rgba(10,9,8,0.78); font-size: 16px; }
-  .newsletter .eyebrow { color: var(--bg) !important; }
-  .newsletter .eyebrow::before { background: var(--bg) !important; }
-  .newsletter form { display: flex; gap: 10px; margin-top: 22px; }
-  .newsletter input {
-    flex: 1; padding: 14px 20px; border-radius: var(--r-pill); border: 0;
-    background: var(--bg); color: var(--ink); font-size: 15px; font-family: 'Noto Sans';
-    box-shadow: var(--shadow-sm);
-  }
-  .newsletter input::placeholder { color: var(--ink-3); }
-  .newsletter input:focus { outline: 2px solid var(--bg); }
-  .newsletter .pic {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-    font-family: 'Poppins'; font-weight: 800;
-  }
-  .newsletter .pic > div {
-    background: rgba(10,9,8,0.10);
-    border-radius: 16px;
-    aspect-ratio: 1; display: inline-flex; align-items: center; justify-content: center;
-    font-size: 28px; color: var(--bg);
-    border: 1px solid rgba(10,9,8,0.18);
-  }
-  .newsletter .pic > div.big { background: var(--bg); color: var(--amber); font-size: 42px; border: 0; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
-  .newsletter form button.btn-primary { background: var(--bg); color: var(--amber); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
-  .newsletter form button.btn-primary:hover { background: #1a1815; transform: translateY(-1px); }
-
-  @media (max-width: 1000px) {
-    .hero-grid, .pillars-grid, .academy-pv .week-grid, .tools-grid, .testimonials-grid, .demo-strip, .newsletter-inner, .who-grid { grid-template-columns: 1fr 1fr; }
-    .hero-grid, .demo-strip, .newsletter-inner { grid-template-columns: 1fr; }
-    .hero-visual { max-width: 420px; margin: 30px auto 0; }
-  }
-  @media (max-width: 640px) {
-    .pillars-grid, .academy-pv .week-grid, .tools-grid, .testimonials-grid, .who-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ===== Made in Haiti section ===== */
-  .haiti-section {
-    position: relative; overflow: hidden;
-    padding: clamp(70px, 9vw, 120px) 0;
-    border-top: 1px solid var(--line-2);
-    border-bottom: 1px solid var(--line-2);
-  }
-  .haiti-bg {
-    position: absolute; inset: 0;
-    background-image: url('assets/haiti-ai-hero.svg');
-    background-size: cover;
-    background-position: center;
-    opacity: 0.55;
-    pointer-events: none;
-  }
-  .haiti-bg::after {
-    content:""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(10,9,8,0.45) 0%, rgba(10,9,8,0.85) 70%, rgba(10,9,8,1) 100%);
-  }
-  .haiti-inner { position: relative; z-index: 2; }
-  .haiti-head { max-width: 720px; margin-bottom: 56px; }
-  .haiti-head h2 .accent { color: var(--amber); font-style: italic; font-family: var(--font-display); font-weight: 800; }
-  .haiti-head p { color: var(--ink-3); font-size: 18px; margin-top: 14px; max-width: 580px; line-height: 1.6; }
-
-  .haiti-grid {
-    display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 1fr 1fr;
-    gap: 18px;
-    min-height: 540px;
-  }
-  .haiti-slot {
-    border-radius: var(--r-lg);
-    overflow: hidden;
-    position: relative;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    backdrop-filter: blur(8px);
-  }
-  .haiti-slot.big { grid-row: span 2; }
-  .haiti-slot image-slot {
-    display: block;
-    width: 100%; height: 100%;
-    border: 0;
-    background: linear-gradient(135deg, rgba(255,181,71,0.08), rgba(52,224,140,0.05));
-  }
-  .haiti-slot image-slot[filled] { background: transparent; }
-  .haiti-caption {
-    position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
-    padding: 22px;
-    background: linear-gradient(180deg, transparent, rgba(10,9,8,0.92) 60%);
-    pointer-events: none;
-  }
-  .haiti-caption .num {
-    display: inline-block;
-    font-family: var(--font-head); font-weight: 700; font-size: 11px;
-    letter-spacing: 0.24em; color: var(--amber); text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-  .haiti-caption .h {
-    font-family: var(--font-head); font-weight: 700; font-size: 20px;
-    color: var(--ink); line-height: 1.2; letter-spacing: -0.01em;
-  }
-  .haiti-caption .s {
-    font-size: 13px; color: var(--ink-3); margin-top: 4px;
-  }
-  .haiti-slot.big .haiti-caption .h { font-size: 28px; }
-  @media (max-width: 900px) {
-    .haiti-grid { grid-template-columns: 1fr 1fr; min-height: auto; }
-    .haiti-slot.big { grid-row: auto; aspect-ratio: 4/3; }
-    .haiti-slot:not(.big) { aspect-ratio: 4/3; }
-  }
-  @media (max-width: 560px) {
-    .haiti-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ============================================================
-     AISHARE THEME — electric-blue / black sci-fi (homepage only)
-     ============================================================ */
-  :root {
-    /* remap accents to electric blue + cyan */
-    --amber:#2f6bff; --amber-2:#2f6bff; --amber-3:#5b8cff; --gold:#2f6bff; --yellow:#2f6bff;
-    --green:#27e0ff; --green-2:#27e0ff;
-    --red:#3f74ff;  --red-2:#3f74ff;
-    --blue:#2f6bff; --navy:#2f6bff; --cream:#eaf2ff;
-    --bg:#04060e; --bg-2:#070c1a; --bg-3:#0c1426;
-    --line:rgba(47,107,255,0.14); --line-2:rgba(47,107,255,0.09); --hairline:rgba(47,107,255,0.30);
-    --glow-amber:0 0 60px rgba(47,107,255,0.35), 0 0 120px rgba(47,107,255,0.18);
-    --glow-blue:0 0 60px rgba(47,107,255,0.42), 0 0 120px rgba(47,107,255,0.20);
-    --glow-green:0 0 60px rgba(39,224,255,0.32), 0 0 120px rgba(39,224,255,0.16);
-  }
-  body {
-    background:#04060e;
-    background-image:
-      linear-gradient(rgba(47,107,255,0.022) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(47,107,255,0.022) 1px, transparent 1px),
-      radial-gradient(ellipse 1100px 620px at 14% -6%, rgba(47,107,255,0.12), transparent 62%),
-      radial-gradient(ellipse 950px 600px at 102% 2%, rgba(39,224,255,0.055), transparent 62%),
-      linear-gradient(180deg,#04060e,#04060e);
-    background-size:60px 60px,60px 60px,auto,auto,auto;
-    background-attachment:fixed;
-  }
-
-  /* ---- Condensed uppercase display titles with metallic fill ---- */
-  .hero h1, h2 {
-    font-family:'Rajdhani','Poppins',sans-serif;
-    text-transform:uppercase; font-weight:700; letter-spacing:0.012em; line-height:1.02;
-    color:#dCE6FF;
-    background:linear-gradient(180deg,#ffffff 0%, #cfe0ff 46%, rgba(120,150,220,0.55) 100%);
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-  }
-  .hero h1 { font-size:clamp(48px,7.4vw,104px); letter-spacing:0.005em; line-height:0.98; }
-  .hero h1 .accent, .hero h1 .accent-2, h2 .accent {
-    -webkit-text-fill-color:initial; color:#27e0ff; background:none;
-    text-shadow:0 0 28px rgba(39,224,255,0.4);
-  }
-  .who-card h3, .pillar h3, .week-card h3, .tool-card h3 {
-    font-family:'Rajdhani','Poppins',sans-serif; text-transform:uppercase;
-    letter-spacing:0.04em; font-weight:700; color:#eaf2ff;
-  }
-  .eyebrow, .tag, .hero-stats, .trust-row, .hero-media-badge, .pillar .num,
-  .week-card .w-num, .tool-card .status, .haiti-caption .num {
-    font-family:'Share Tech Mono', ui-monospace, monospace !important;
-  }
-  .eyebrow { color:#2f6bff; }
-
-  /* ---- Buttons: angular ---- */
-  .btn { border-radius:4px; }
-  .btn-primary { background:var(--blue); color:#fff; box-shadow:0 0 26px rgba(47,107,255,0.5); }
-  .btn-primary:hover { background:#4d83ff; }
-  .btn-ghost { border-color:rgba(47,107,255,0.5); color:#cfe0ff; }
-  .btn-ghost:hover { border-color:var(--blue); color:#fff; background:rgba(47,107,255,0.12); }
-  .btn-secondary { background:#eaf2ff; color:#06101f; border-radius:4px; }
-
-  /* ---- Nav / flag ---- */
-  .flag-stripe { background:linear-gradient(90deg,#2f6bff 0 42%, #27e0ff 42% 72%, #1e49d6 72%); opacity:0.85; }
-  .nav-brand .mark { background:linear-gradient(135deg,#2f6bff,#16308f); box-shadow:var(--glow-blue); border-radius:5px; }
-  .nav-brand .mark::after { background:linear-gradient(to right,#2f6bff 0 50%, #27e0ff 50%); }
-  .nav { background:rgba(4,6,14,0.78); border-bottom:1px solid rgba(47,107,255,0.18); }
-
-  /* ---- HUD feature cards ---- */
-  .who-card, .pillar, .week-card, .tool-card, .tm-card {
-    position:relative;
-    background:linear-gradient(180deg, rgba(13,21,40,0.82), rgba(7,12,26,0.85));
-    border:1px solid rgba(47,107,255,0.26);
-    border-radius:3px;
-  }
-  /* top-right corner bracket */
-  .who-card::before, .pillar::before, .week-card::before, .tool-card::before {
-    content:""; position:absolute; top:10px; right:10px; width:16px; height:16px;
-    border-top:2px solid var(--blue); border-right:2px solid var(--blue);
-    opacity:0.7; background:none; left:auto; box-shadow:none;
-  }
-  /* bottom HUD progress bar */
-  .who-card::after, .pillar::after, .week-card::after, .tool-card::after {
-    content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
-    background:linear-gradient(90deg, var(--blue) 0 70%, rgba(47,107,255,0.12) 70%);
-    box-shadow:0 0 10px rgba(47,107,255,0.45);
-  }
-  /* unify icon chips to blue */
-  .who-card .icon { background:rgba(47,107,255,0.14) !important; color:#5b8cff !important; border-radius:4px; }
-  .who-card.c2 .icon { background:rgba(39,224,255,0.14) !important; color:#27e0ff !important; }
-  .tool-card .status.live { background:rgba(39,224,255,0.15); color:#27e0ff; border-color:rgba(39,224,255,0.3); }
-  .pillar, .tool-card { border-radius:3px; }
-
-  /* ---- Hero media: notched + strong blue glow + HUD bits ---- */
-  .hero-media {
-    border-radius:5px;
-    clip-path:polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
-    box-shadow:0 0 0 1px rgba(47,107,255,0.28), 0 28px 70px -30px rgba(0,0,0,0.7), 0 0 60px -32px rgba(47,107,255,0.32);
-  }
-  .hero-media::before { display:none; }
-  .hero-media-badge { border-radius:4px; border-color:rgba(47,107,255,0.4); background:rgba(4,6,14,0.78); }
-  .hero-media-badge .dot { background:#27e0ff; box-shadow:0 0 10px #27e0ff; }
-  .hud-sq {
-    position:absolute; width:12px; height:12px; background:var(--blue); z-index:4; opacity:0.85;
-    box-shadow:0 0 8px rgba(47,107,255,0.45);
-  }
-  .hud-sq.s1 { top:-6px; left:32%; }
-  .hud-sq.s2 { bottom:16%; left:-6px; background:#27e0ff; box-shadow:0 0 8px rgba(39,224,255,0.45); }
-  .hud-sq.s3 { display:none; }
-  .hud-bracket { position:absolute; width:44px; height:44px; z-index:4; pointer-events:none; }
-  .hud-bracket.tl { top:-6px; left:-6px; border-left:2px solid var(--blue); border-top:2px solid var(--blue); }
-  .hud-bracket.br { bottom:-6px; right:-6px; border-right:2px solid var(--blue); border-bottom:2px solid var(--blue); }
-
-  /* ---- Misc recolors ---- */
-  .trust-row .item::before { background:#27e0ff; }
-  .haiti-bg { filter:hue-rotate(168deg) saturate(1.15) brightness(0.9); opacity:0.42; }
-  .demo-strip { border-color:rgba(47,107,255,0.3); }
-  .demo-strip .live-card .pulse { background:#27e0ff; }
-  .newsletter { background:linear-gradient(135deg,#2f6bff,#16308f); }
-  .newsletter .pic > div.big { color:#2f6bff; }
-  .hero-bg::before { background:#2f6bff; opacity:0.16; }
-  .hero-bg::after { background:#27e0ff; opacity:0.10; }
-
-  /* ---- Proof & Impact grid ---- */
-  .impact-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px; }
-  .impact-card { display:flex; align-items:flex-start; gap:14px; padding:26px 28px; }
-  .impact-card .mk { width:11px; height:11px; margin-top:6px; background:var(--blue); flex-shrink:0; }
-  .impact-card .ttl { font-family:'Rajdhani','Poppins',sans-serif; font-weight:700; font-size:18px; text-transform:uppercase; letter-spacing:0.03em; color:#eaf2ff; line-height:1.15; }
-  .impact-card .dsc { font-size:13.5px; color:var(--ink-3); margin-top:4px; line-height:1.45; }
-  @media (max-width:760px){ .impact-grid{ grid-template-columns:1fr 1fr; } }
-  @media (max-width:480px){ .impact-grid{ grid-template-columns:1fr; } }
-
-  /* ---- Flagship course feature ---- */
-  .flagship {
-    position: relative; overflow: hidden;
-    display: grid; grid-template-columns: 1.55fr 1fr; gap: 36px; align-items: center;
-    background: linear-gradient(135deg, rgba(47,107,255,0.16), rgba(13,21,40,0.9));
-    border: 1px solid rgba(47,107,255,0.42);
-    border-radius: 6px; padding: clamp(28px,4vw,48px);
-    box-shadow: 0 0 0 1px rgba(47,107,255,0.10), 0 30px 70px -38px rgba(0,0,0,0.7);
-    clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
-    margin-bottom: 40px;
-  }
-  .flagship-glow { position:absolute; inset:0; pointer-events:none;
-    background: radial-gradient(ellipse 460px 280px at 88% 12%, rgba(39,224,255,0.12), transparent 62%); }
-  .flagship .fmain { position: relative; z-index: 2; }
-  .f-badge {
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'Share Tech Mono', monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
-    color:#27e0ff; border:1px solid rgba(39,224,255,0.4); padding:6px 14px; border-radius:999px;
-    background: rgba(39,224,255,0.06);
-  }
-  .flagship h3 {
-    font-family:'Rajdhani','Poppins',sans-serif; text-transform:uppercase; font-weight:700;
-    font-size:clamp(28px,3.6vw,44px); color:#ffffff; letter-spacing:0.01em; line-height:1.04;
-    margin:18px 0 10px;
-  }
-  .flagship h3 .ar { color:#27e0ff; }
-  .flagship p { color: var(--ink-2); font-size:16px; line-height:1.6; margin:0 0 22px; max-width:540px; }
-  .flagship ul { list-style:none; padding:0; margin:0 0 26px; display:grid; gap:9px; }
-  .flagship li { position:relative; padding-left:24px; color: var(--ink-2); font-size:14.5px; line-height:1.5; }
-  .flagship li::before { content:""; position:absolute; left:0; top:6px; width:10px; height:10px;
-    background: var(--blue); box-shadow:0 0 10px rgba(47,107,255,0.75); }
-  .flagship .fside { position:relative; z-index:2; text-align:center; }
-  .flagship .bignum {
-    font-family:'Rajdhani','Poppins',sans-serif; font-weight:700; font-size:clamp(96px,12vw,150px); line-height:0.92;
-    color:transparent; -webkit-text-fill-color:transparent;
-    background:linear-gradient(180deg,#ffffff, rgba(120,150,220,0.35)); -webkit-background-clip:text; background-clip:text;
-  }
-  .flagship .bignum small {
-    display:block; font-family:'Share Tech Mono',monospace; font-size:16px; letter-spacing:0.32em;
-    color:#27e0ff; -webkit-text-fill-color:#27e0ff; margin-top:2px;
-  }
-  .flagship .fside-tag { font-family:'Rajdhani','Poppins'; text-transform:uppercase; font-weight:700;
-    letter-spacing:0.06em; color: var(--ink-3); font-size:15px; margin-top:10px; }
-  .upcoming-head { display:flex; align-items:center; gap:18px; margin: 0 0 22px; }
-  .upcoming-head h4 { font-family:'Share Tech Mono',monospace; text-transform:uppercase; letter-spacing:0.14em;
-    font-size:13px; color: var(--ink-3); font-weight:400; white-space:nowrap; }
-  .upcoming-head .rule { flex:1; height:1px; background: var(--line); }
-  .paths-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
-  @media (max-width:820px){ .flagship{ grid-template-columns:1fr; } .flagship .fside{ display:none; } }
-  @media (max-width:900px){ .paths-grid{ grid-template-columns:1fr 1fr; } }
-  @media (max-width:520px){ .paths-grid{ grid-template-columns:1fr; } }
-
-  /* ============================================================
-     CINEMATIC HERO — Haiti 2040 image as the emotional centerpiece
-     ============================================================ */
-  .hero-cine {
-    position: relative; overflow: hidden;
-    min-height: min(92vh, 880px);
-    display: flex; align-items: flex-end;
-    padding: 0 !important;
-    border-bottom: 1px solid rgba(47,107,255,0.18);
-  }
-  .hero-cine-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-  .hero-cine-media img {
-    width: 100%; height: 100%; object-fit: cover; object-position: 18% 36%;
-    transform-origin: 24% 40%;
-    animation: heroKen 26s ease-out forwards;
-  }
-  @keyframes heroKen { from { transform: scale(1.005); } to { transform: scale(1.075); } }
-  @media (prefers-reduced-motion: reduce) { .hero-cine-media img { animation: none; transform: scale(1.01); } }
-
-  /* Premium tech grade: cool edge tint + vignette + faint HUD grid */
-  .hero-cine-grade {
-    position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background:
-      radial-gradient(ellipse 105% 82% at 48% 34%, transparent 56%, rgba(1,4,14,0.55) 100%),
-      linear-gradient(180deg, rgba(8,20,48,0.20), transparent 24%),
-      linear-gradient(90deg, rgba(47,107,255,0.14), transparent 20%, transparent 80%, rgba(39,224,255,0.12));
-  }
-  .hero-cine-grade::after {
-    content:""; position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(120,180,255,0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(120,180,255,0.07) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask: linear-gradient(180deg, #000 0%, #000 42%, transparent 68%);
-            mask: linear-gradient(180deg, #000 0%, #000 42%, transparent 68%);
-    opacity: 0.6;
-  }
-  /* Bottom-anchored scrim: keeps the Citadelle, sunset & city clear up top,
-     darkens only the foreground where the text sits. */
-  .hero-cine-scrim {
-    position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba(2,4,10,0.34) 0%, rgba(2,4,10,0.06) 16%, transparent 34%, transparent 50%, rgba(2,4,10,0.72) 84%, rgba(4,6,14,0.97) 100%);
-  }
-  .hero-cine-inner { position: relative; z-index: 3; width: 100%; padding-top: 0; padding-bottom: 76px; }
-  .hero-cine-copy { max-width: 680px; }
-  .hero-cine .eyebrow {
-    color: #aee2ff;
-    background: rgba(2,4,10,0.45); border: 1px solid rgba(174,226,255,0.30);
-    padding: 7px 14px; border-radius: 999px;
-  }
-  .hero-cine h1 {
-    margin-top: 22px;
-    font-size: clamp(42px, 6vw, 86px); line-height: 0.98;
-    text-shadow: 0 2px 34px rgba(0,0,0,0.7);
-  }
-  .hero-cine h1 .accent { -webkit-text-fill-color: initial; color: #38e2ff; }
-  .hero-cine .hero-lead {
-    color: #eef3fc; margin-top: 20px; max-width: 560px;
-    font-size: clamp(18px, 1.7vw, 22px); text-shadow: 0 1px 20px rgba(0,0,0,0.7);
-  }
-  .hero-cine .hero-eco { color: #dbe8ff; margin-top: 22px; text-shadow: 0 1px 12px rgba(0,0,0,0.6); }
-  .hero-cine .hero-eco i { color: #38e2ff; }
-  .hero-cine .hero-ctas { margin-top: 30px; }
-  .hero-cine .btn-ghost {
-    background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.45); color: #fff;
-    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  }
-  .hero-cine .btn-ghost:hover { background: rgba(255,255,255,0.16); border-color: #fff; }
-  /* Glowing HUD corner brackets + hairline frame */
-  .hero-cine-frame { position: absolute; inset: 18px; z-index: 4; pointer-events: none;
-    box-shadow: inset 0 0 0 1px rgba(120,180,255,0.12); border-radius: 2px; }
-  .hero-cine-frame .c { position: absolute; width: 26px; height: 26px;
-    border: 2px solid rgba(56,226,255,0.75); box-shadow: 0 0 14px rgba(56,226,255,0.4); }
-  .hero-cine-frame .c.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-  .hero-cine-frame .c.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; }
-  .hero-cine-frame .c.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; }
-  .hero-cine-frame .c.br { bottom: 0; right: 0; border-left: 0; border-top: 0; }
-  /* Landmark label */
-  .hero-cine-tag { position: absolute; top: 30px; right: 30px; z-index: 5;
-    display: inline-flex; align-items: center; gap: 9px;
-    padding: 8px 14px; border-radius: 999px;
-    background: rgba(2,6,18,0.5); border: 1px solid rgba(120,180,255,0.28);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    font-family: 'Share Tech Mono', ui-monospace, monospace; font-size: 11.5px;
-    letter-spacing: 0.08em; text-transform: uppercase; color: #dbe8ff; }
-  .hero-cine-tag .d { width: 7px; height: 7px; border-radius: 50%; background: #38e2ff;
-    box-shadow: 0 0 10px #38e2ff; }
-  .hero-cine-flag {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 6;
-    background: linear-gradient(90deg, #002D62 0 33%, #CE1126 33% 66%, #00A651 66%);
-    opacity: 0.9;
-  }
-  @media (max-width: 700px) {
-    .hero-cine { min-height: 88vh; }
-    .hero-cine-media img { object-position: 16% 34%; }
-    .hero-cine-tag { top: auto; bottom: 64px; right: auto; left: var(--pad-x); }
-    .hero-cine-frame { inset: 12px; }
-    .hero-cine-scrim { background:
-      linear-gradient(180deg, rgba(2,4,10,0.40) 0%, transparent 30%, transparent 46%, rgba(2,4,10,0.80) 82%, rgba(4,6,14,0.98) 100%); }
-  }
-
-  /* ============================================================
-     REFINEMENT — calmer, more premium, more whitespace
-     ============================================================ */
-  section { padding: clamp(90px, 11vw, 152px) 0; }
-  .trust { padding: 30px 0; }
-  /* Hero ecosystem descriptor */
-  .hero-eco { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:22px;
-    font-family:'Share Tech Mono', ui-monospace, monospace; text-transform:uppercase;
-    letter-spacing:0.14em; font-size:12.5px; color:var(--ink-2); }
-  .hero-eco i { color:var(--blue); font-style:normal; }
-  .hero-lead { font-size:clamp(17px,1.5vw,20px); color:var(--ink-2); max-width:520px; }
-  /* Typography hierarchy */
-  h2 { font-size:clamp(30px,4.2vw,52px); }
-  .who-head .lead, .academy-pv p, .impact + * p { line-height:1.65; }
-  /* Calmer card hover — drop the heavy blue halo */
-  .who-card:hover, .pillar:hover, .week-card:hover, .tool-card:hover, .tm-card:hover, .stat-card:hover {
-    box-shadow: 0 18px 50px -26px rgba(0,0,0,0.72), 0 0 0 1px rgba(47,107,255,0.20) !important;
-  }
-  /* Restraint: keep blue primary, drop loud accent glows */
-  h1 .accent, h2 .accent { text-shadow:none; }
-  .who-card::after, .pillar::after, .week-card::after, .tool-card::after,
-  .svc::after, .step::after, .stat-card::after, .team-card::after, .soon-card::after { box-shadow:none; }
-  /* ---- Brief sections: hero mission, pillars 2x2, tools subhead, demo, mission band ---- */
-  .hero-mission { margin-top: 22px; font-family:'Share Tech Mono', ui-monospace, monospace;
-    text-transform:uppercase; letter-spacing:0.14em; font-size:12.5px; color:#9fd2ff;
-    text-shadow:0 1px 10px rgba(0,0,0,0.6); }
-  .pillars-grid.g4 { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 820px){ .pillars-grid.g4 { grid-template-columns: 1fr; } }
-  .pillar ul { margin: 18px 0 22px; }
-  .tools-subhead { display:flex; align-items:center; gap:12px; margin: 6px 0 18px; }
-  .tools-subhead > span:first-child { font-family:'Share Tech Mono', monospace; text-transform:uppercase;
-    letter-spacing:0.14em; font-size:13px; color: var(--ink-2); white-space:nowrap; }
-  .tools-subhead .dot-live { width:8px; height:8px; border-radius:50%; background:#27e0ff;
-    box-shadow:0 0 10px #27e0ff; flex-shrink:0; }
-  .tools-subhead .rule { flex:1; height:1px; background: var(--line); }
-  /* Demo sample prompt card */
-  .prompt-card { background: linear-gradient(180deg, rgba(13,21,40,0.9), rgba(7,12,26,0.92));
-    border: 1px solid rgba(47,107,255,0.28); border-radius: 14px; padding: 22px; width:100%;
-    font-family: var(--font-mono); box-shadow: var(--shadow-md); }
-  .prompt-card .pc-head { display:flex; align-items:center; gap:9px; font-size:11px; letter-spacing:0.1em;
-    text-transform:uppercase; color: var(--ink-3); margin-bottom:16px; }
-  .prompt-card .pc-dot { width:8px; height:8px; border-radius:50%; background:#27e0ff; box-shadow:0 0 10px #27e0ff; }
-  .prompt-card .pc-row { display:grid; grid-template-columns: 54px 1fr; gap:12px; align-items:start;
-    font-size:14px; line-height:1.5; padding:12px 0; }
-  .prompt-card .pc-label { font-size:10px; letter-spacing:0.12em; text-transform:uppercase;
-    padding:3px 8px; border-radius:6px; text-align:center; }
-  .prompt-card .pc-you .pc-label { background: rgba(47,107,255,0.18); color:#9fc2ff; }
-  .prompt-card .pc-you span:last-child { color: var(--ink); }
-  .prompt-card .pc-ai .pc-label { background: rgba(39,224,255,0.16); color:#7fe9ff; }
-  .prompt-card .pc-ai span:last-child { color: var(--ink-2); }
-  .prompt-card .pc-arrow { text-align:center; color: var(--blue); font-size:18px; opacity:0.8; }
-  /* Haiti mission band */
-  .mission-band { background:
-      radial-gradient(ellipse 700px 360px at 50% 0%, rgba(47,107,255,0.12), transparent 62%),
-      var(--bg-2);
-    border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
-  .mission-band h2 .accent { color:#38e2ff; }
-
-  /* ---- AI Playground ---- */
-  .playground-section { background: var(--bg-2); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
-  .playground-card { max-width: 840px; margin: 0 auto; padding: clamp(20px, 3vw, 34px); }
-  .pg-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-  .pg-title { font-family: 'Share Tech Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; color: var(--ink-2); }
-  .pg-status { display: inline-flex; align-items: center; gap: 7px; font-family: 'Share Tech Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-3); }
-  .pg-dot { width: 8px; height: 8px; border-radius: 50%; background: #27e0ff; box-shadow: 0 0 10px #27e0ff; }
-  .pg-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .pg-chip { background: var(--surface); border: 1px solid var(--line); color: var(--ink-2);
-    border-radius: 999px; padding: 8px 15px; font-family: var(--font-head); font-weight: 600; font-size: 13px;
-    cursor: pointer; transition: background .15s, border-color .15s, color .15s, box-shadow .15s; }
-  .pg-chip:hover { border-color: var(--blue); color: var(--ink); }
-  .pg-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 0 20px rgba(47,107,255,0.32); }
-  .pg-input { width: 100%; box-sizing: border-box; background: rgba(0,0,0,0.28); border: 1px solid var(--line);
-    border-radius: 14px; color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.6;
-    padding: 16px 18px; resize: vertical; min-height: 112px; }
-  .pg-input::placeholder { color: var(--ink-4); }
-  .pg-input:focus { outline: none; border-color: rgba(47,107,255,0.5); box-shadow: 0 0 0 3px rgba(47,107,255,0.12); }
-  .pg-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
-  .pg-hint { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--ink-4); letter-spacing: 0.04em; }
-  .pg-out-label { font-family: 'Share Tech Mono', monospace; text-transform: uppercase; letter-spacing: 0.14em;
-    font-size: 11px; color: var(--ink-3); margin: 24px 0 10px; }
-  .pg-output { min-height: 124px; background: linear-gradient(180deg, rgba(208,224,255,0.025), rgba(208,224,255,0.012));
-    border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; color: var(--ink);
-    font-size: 15px; line-height: 1.66; white-space: pre-wrap; word-break: break-word; }
-  .pg-output .pg-ph { color: var(--ink-4); }
-  .pg-output.is-streaming { border-color: rgba(47,107,255,0.4); box-shadow: 0 0 0 3px rgba(47,107,255,0.08); }
-  .pg-typing { display: inline-flex; gap: 6px; padding: 4px 0; }
-  .pg-typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); animation: pgTyping 1.2s infinite; }
-  .pg-typing i:nth-child(2) { animation-delay: .15s; }
-  .pg-typing i:nth-child(3) { animation-delay: .3s; }
-  @keyframes pgTyping { 0%,60%,100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
-  @media (max-width: 560px) { .pg-actions { flex-direction: column-reverse; align-items: stretch; } .pg-actions .btn { width: 100%; justify-content: center; } .pg-hint { text-align: center; } }
-
-  /* ---- Playground dashboard panel (SVG framework + glow border) ---- */
-  .pg-panel { position: relative; border-radius: 14px; overflow: hidden;
-    background: linear-gradient(180deg, rgba(13,21,40,0.62), rgba(7,12,26,0.72));
-    border: 1px solid rgba(47,107,255,0.38);
-    box-shadow: var(--glow-blue);
-    transition: box-shadow .25s; }
-  .pg-frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  .pg-corner { position: absolute; width: 16px; height: 16px; z-index: 2; pointer-events: none;
-    border: 2px solid #38e2ff; box-shadow: 0 0 10px rgba(56,226,255,0.45); }
-  .pg-corner.tl { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
-  .pg-corner.tr { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
-  .pg-corner.bl { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
-  .pg-corner.br { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
-  .pg-panel-head { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between;
-    padding: 11px 18px; border-bottom: 1px solid rgba(47,107,255,0.22); background: rgba(47,107,255,0.05); }
-  .pg-panel-title { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #9fd2ff; }
-  .pg-leds { display: inline-flex; gap: 6px; }
-  .pg-leds i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.15); }
-  .pg-leds i:nth-child(1) { background: #ff5f6d; box-shadow: 0 0 8px rgba(255,95,109,0.6); }
-  .pg-leds i:nth-child(2) { background: #ffc62e; box-shadow: 0 0 8px rgba(255,198,46,0.45); }
-  .pg-leds i:nth-child(3) { background: #27e0ff; box-shadow: 0 0 8px rgba(39,224,255,0.6); }
-  .pg-panel .pg-output { position: relative; z-index: 1; border: 0; border-radius: 0; background: transparent; min-height: 132px; }
-  .pg-panel-foot { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px;
-    padding: 9px 18px; border-top: 1px solid rgba(47,107,255,0.18); background: rgba(2,6,18,0.4);
-    font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-4); }
-  .pg-state { color: #7fe9ff; }
-  .pg-wave { margin-left: auto; display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
-  .pg-wave i { width: 3px; height: 5px; background: var(--blue); border-radius: 2px; opacity: 0.5; }
-  .pg-panel.is-streaming { box-shadow: var(--glow-blue), inset 0 0 0 1px rgba(56,226,255,0.5); }
-  .pg-panel.is-streaming .pg-wave i { animation: pgWave 0.9s ease-in-out infinite; }
-  .pg-wave i:nth-child(2){animation-delay:.1s;} .pg-wave i:nth-child(3){animation-delay:.2s;}
-  .pg-wave i:nth-child(4){animation-delay:.3s;} .pg-wave i:nth-child(5){animation-delay:.4s;}
-  @keyframes pgWave { 0%,100% { height:5px; opacity:.5; } 50% { height:16px; opacity:1; } }
-  .pg-panel.is-streaming::after { content:""; position:absolute; left:0; right:0; top:0; height:46px; z-index:2; pointer-events:none;
-    background: linear-gradient(180deg, rgba(56,226,255,0.12), transparent); animation: pgScan 2.2s linear infinite; }
-  @keyframes pgScan { 0% { transform: translateY(38px); } 100% { transform: translateY(360px); } }
-  .pg-skel { display:block; }
-  .pg-skel b { display:block; height:12px; border-radius:6px; margin:0 0 13px;
-    background: linear-gradient(90deg, rgba(120,180,255,0.08) 25%, rgba(120,180,255,0.24) 37%, rgba(120,180,255,0.08) 63%);
-    background-size: 400% 100%; animation: pgShimmer 1.3s ease infinite; }
-  .pg-skel b:nth-child(1){ width:92%; } .pg-skel b:nth-child(2){ width:80%; }
-  .pg-skel b:nth-child(3){ width:86%; } .pg-skel b:nth-child(4){ width:64%; }
-  @keyframes pgShimmer { 0% { background-position:100% 0; } 100% { background-position:0 0; } }
-  @media (prefers-reduced-motion: reduce) {
-    .pg-panel.is-streaming::after, .pg-wave i, .pg-skel b { animation: none !important; }
-  }
-
-  /* ---- Voice input: amber-aura mic + pulsing soundwave ---- */
-  .pg-input-wrap { position: relative; }
-  .pg-input-wrap .pg-input { padding-right: 64px; }
-  .pg-mic-zone { position: absolute; right: 12px; bottom: 12px; z-index: 2;
-    display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; }
-  .pg-mic {
-    /* scoped amber glow so var(--glow-amber) reads warm even on the blue page */
-    --glow-amber: 0 0 18px rgba(244,195,0,0.5), 0 0 44px rgba(244,195,0,0.22);
-    width: 42px; height: 42px; border-radius: 50%;
-    border: 1px solid rgba(244,195,0,0.55);
-    background: radial-gradient(circle at 50% 38%, rgba(244,195,0,0.22), rgba(244,195,0,0.05));
-    color: #ffd766; font-size: 18px; line-height: 1; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center;
-    box-shadow: var(--glow-amber);
-    transition: transform .15s, background .2s;
-  }
-  .pg-mic { position: relative; }
-  .pg-mic:hover { transform: scale(1.06); }
-  .pg-mic.busy { pointer-events: none; }
-  .pg-mic.busy::after { content: ""; position: absolute; inset: -3px; border-radius: 50%;
-    border: 2px solid transparent; border-top-color: #ffd766; animation: micSpin .8s linear infinite; }
-  @keyframes micSpin { to { transform: rotate(360deg); } }
-  .pg-mic.recording {
-    background: radial-gradient(circle at 50% 38%, rgba(255,90,90,0.32), rgba(244,195,0,0.10));
-    border-color: rgba(255,140,90,0.7);
-    animation: micPulse 1.1s ease-in-out infinite;
-  }
-  @keyframes micPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(244,195,0,0.55), 0 0 18px rgba(244,195,0,0.5); }
-    50%      { box-shadow: 0 0 0 10px rgba(244,195,0,0), 0 0 30px rgba(255,170,60,0.75); }
-  }
-  /* soundwave appears only while recording (button = sibling before wave) */
-  .pg-wave-rec { display: none; align-items: center; gap: 3px; height: 26px;
-    padding: 0 4px; border-radius: 8px; background: rgba(2,6,18,0.45); }
-  .pg-mic.recording ~ .pg-wave-rec { display: inline-flex; }
-  .pg-wave-rec i { width: 3px; height: 6px; border-radius: 2px;
-    background: linear-gradient(180deg, #ffd766, #F4C300);
-    box-shadow: 0 0 6px rgba(244,195,0,0.6);
-    animation: micWave 0.7s ease-in-out infinite; }
-  .pg-wave-rec i:nth-child(1){ animation-delay: 0s;    }
-  .pg-wave-rec i:nth-child(2){ animation-delay: .09s;  }
-  .pg-wave-rec i:nth-child(3){ animation-delay: .18s;  }
-  .pg-wave-rec i:nth-child(4){ animation-delay: .27s;  }
-  .pg-wave-rec i:nth-child(5){ animation-delay: .20s;  }
-  .pg-wave-rec i:nth-child(6){ animation-delay: .12s;  }
-  .pg-wave-rec i:nth-child(7){ animation-delay: .05s;  }
-  .pg-wave-rec i:nth-child(8){ animation-delay: .15s;  }
-  @keyframes micWave { 0%, 100% { height: 5px; } 50% { height: 22px; } }
-  @media (prefers-reduced-motion: reduce) {
-    .pg-mic.recording { animation: none; }
-    .pg-wave-rec i { animation: none; height: 14px; }
-  }
-
-  /* ============================================================
-     STANDARD HERO + 3D Citadelle card (same dark bg as the page)
-     ============================================================ */
-  .hero-std { background: transparent; border-bottom: 1px solid var(--line-2); }
-  .hero-std .hero-grid { align-items: center; }
-  .hero-std .hero-copy { max-width: 600px; }
-  .hero-std .hero-lead { margin-top: 20px; color: var(--ink-2); max-width: 520px; }
-  .hero-std .hero-ctas { margin-top: 30px; }
-  .hero-std .hero-mission { margin-top: 22px; font-family: 'Share Tech Mono', ui-monospace, monospace;
-    text-transform: uppercase; letter-spacing: 0.14em; font-size: 12.5px; color: #9fd2ff; }
-
-  /* Stage holds the flip card + the Nèg Mawon emblem */
-  .hero-stage { position: relative; }
-  .neg-mawon { position: absolute; left: -34px; bottom: -30px; width: 200px; height: auto; z-index: 0;
-    color: #2f6bff; opacity: 0.20; pointer-events: none;
-    filter: drop-shadow(0 0 26px rgba(56,226,255,0.45));
-    transition: opacity .4s, transform .3s ease-out; will-change: transform; }
-  .hero-stage:hover .neg-mawon { opacity: 0.42; }
-
-  .hero-3d-wrap { perspective: 1500px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
-  /* The card tilts (JS sets --rx/--ry from the cursor); the inner face flips on hover. */
-  .hero-3d { position: relative; width: 100%; max-width: 480px; transform-style: preserve-3d;
-    transform: rotateX(var(--rx, 4deg)) rotateY(var(--ry, -9deg));
-    transition: transform .25s ease-out; will-change: transform; outline: none; }
-  .flip3d-inner { position: relative; width: 100%; transform-style: preserve-3d;
-    transition: transform .9s cubic-bezier(.2,.8,.2,1); }
-  .hero-3d:hover .flip3d-inner, .hero-3d:focus-visible .flip3d-inner { transform: rotateY(180deg); }
-  .flip3d-face { border-radius: 16px; overflow: hidden;
-    border: 1px solid rgba(47,107,255,0.42);
-    box-shadow: -28px 38px 80px -28px rgba(0,0,0,0.85), 0 0 0 1px rgba(47,107,255,0.22), var(--glow-blue);
-    -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-  .flip3d-front { position: relative; }
-  .flip3d-back { position: absolute; inset: 0; transform: rotateY(180deg);
-    background: radial-gradient(ellipse 90% 70% at 50% 40%, rgba(47,107,255,0.16), transparent 65%), #05080f;
-    display: flex; align-items: center; justify-content: center; }
-  .hero-3d img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
-    object-fit: cover; object-position: 22% 42%; }
-  .hero-3d-sheen { position: absolute; inset: 0; pointer-events: none; z-index: 1;
-    background:
-      linear-gradient(125deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 36%),
-      linear-gradient(180deg, transparent 56%, rgba(2,6,18,0.5)); }
-  .flip3d-hint { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 3;
-    font-family: 'Share Tech Mono', monospace; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
-    color: #cde8ff; background: rgba(2,6,18,0.5); border: 1px solid rgba(120,180,255,0.3);
-    padding: 5px 9px; border-radius: 999px; }
-  .hero-3d .c { position: absolute; width: 18px; height: 18px; z-index: 2;
-    border: 2px solid #38e2ff; box-shadow: 0 0 10px rgba(56,226,255,0.5); }
-  .hero-3d .c.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
-  .hero-3d .c.tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
-  .hero-3d .c.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
-  .hero-3d .c.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
-  .hero-3d-flag { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 2;
-    background: linear-gradient(90deg, #002D62 0 33%, #CE1126 33% 66%, #00A651 66%); opacity: 0.92; }
-  /* AI hub (back face) */
-  .ai-hub { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hub-rings { transform-box: fill-box; transform-origin: center; animation: hubSpin 26s linear infinite; }
-  .hub-core { animation: hubPulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  @keyframes hubSpin { to { transform: rotate(360deg); } }
-  @keyframes hubPulse { 0%,100% { opacity: .65; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
-  .hub-label { position: relative; z-index: 2; text-align: center; padding: 16px; }
-  .hub-label .hub-kicker { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: #7fe9ff; display: block; }
-  .hub-label strong { display: block; font-family: 'Poppins', sans-serif; font-weight: 800; text-transform: uppercase;
-    font-size: clamp(22px, 3vw, 30px); color: #fff; letter-spacing: 0.02em; margin: 6px 0 4px; text-shadow: 0 0 24px rgba(56,226,255,0.55); }
-  .hub-label .hub-sub { font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #cfe0ff; }
-
-  @media (max-width: 1000px) {
-    .hero-3d-wrap { perspective: none; margin-top: 8px; }
-    .hero-3d { transform: none; max-width: 540px; margin: 0 auto; }
-    .neg-mawon { left: 50%; transform: translateX(-50%); bottom: -18px; opacity: 0.14; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-3d, .flip3d-inner { transition: none; }
-    .hub-rings, .hub-core { animation: none; }
-  }
-
-  /* ---- Academy journey: progress meter + checklists + milestone badges ---- */
-  .academy-progress-wrapper { margin: 0 0 24px; background: var(--surface); border: 1px solid var(--line);
-    border-radius: 12px; padding: 16px 18px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  .apw-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .apw-label { font-family: 'Share Tech Mono', ui-monospace, monospace; text-transform: uppercase;
-    letter-spacing: 0.12em; font-size: 12px; color: var(--ink-2); }
-  .apw-pct { font-family: 'Rajdhani', 'Poppins', sans-serif; font-weight: 700; font-size: 19px; color: #38e2ff; }
-  progress#academy-bar { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; border: 0;
-    border-radius: 999px; background: transparent; display: block; }
-  progress#academy-bar::-webkit-progress-bar { background: rgba(47,107,255,0.12); border-radius: 999px;
-    box-shadow: inset 0 0 0 1px rgba(47,107,255,0.18); }
-  progress#academy-bar::-webkit-progress-value { background: linear-gradient(90deg, #2f6bff, #38e2ff);
-    border-radius: 999px; box-shadow: 0 0 14px rgba(56,226,255,0.6); transition: width .45s cubic-bezier(.2,.8,.2,1); }
-  progress#academy-bar::-moz-progress-bar { background: linear-gradient(90deg, #2f6bff, #38e2ff); border-radius: 999px; }
-
-  .wk-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .wk-badge svg { width: 38px; height: 38px; display: block; opacity: 0.5; filter: grayscale(0.4);
-    transition: opacity .3s, filter .3s; }
-  .wk-badge .bdg-check { stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .5s ease; }
-  .week-card.complete .wk-badge svg { opacity: 1; filter: drop-shadow(0 0 10px rgba(244,195,0,0.7)); }
-  .week-card.complete .wk-badge .bdg-check { stroke-dashoffset: 0; }
-  .wk-checklist { display: grid; gap: 9px; margin-top: 14px; }
-  .wk-item { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 14px;
-    line-height: 1.4; color: var(--ink-2); user-select: none; }
-  .wk-item input { appearance: none; -webkit-appearance: none; flex-shrink: 0; width: 18px; height: 18px;
-    margin: 1px 0 0; border-radius: 5px; border: 1.5px solid rgba(47,107,255,0.5); background: rgba(0,0,0,0.25);
-    cursor: pointer; position: relative; transition: background .15s, border-color .15s, box-shadow .15s; }
-  .wk-item input:hover { border-color: #38e2ff; }
-  .wk-item input:checked { background: linear-gradient(135deg, #2f6bff, #38e2ff); border-color: #38e2ff;
-    box-shadow: 0 0 10px rgba(56,226,255,0.5); }
-  .wk-item input:checked::after { content: ""; position: absolute; left: 5px; top: 1.5px; width: 4px; height: 9px;
-    border: 2px solid #04060e; border-top: 0; border-left: 0; transform: rotate(45deg); }
-  .wk-item input:focus-visible { outline: 2px solid #38e2ff; outline-offset: 2px; }
-  .wk-item input:checked + span { color: var(--ink-4); text-decoration: line-through; }
 </style>
 </head>
 <body data-page="home">
-
 <div id="nav-mount"></div>
+<main>
 
-<!-- ===================== HERO ===================== -->
-<header class="hero hero-std">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <div class="eyebrow" data-kw="<img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> Platfòm AI Ayiti a" data-fr="<img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> La plateforme IA d'Haïti" data-en="<img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> Haiti's AI Platform"><img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> Platfòm AI Ayiti a</div>
-      <h1 data-kw="Sant mondyal AI an <span class='accent'>Kreyòl Ayisyen.</span>" data-fr="Le centre mondial de l'IA en <span class='accent'>créole haïtien.</span>" data-en="The global home of AI in <span class='accent'>Haitian Creole.</span>">Sant mondyal AI an <span class="accent">Kreyòl Ayisyen.</span></h1>
-      <p class="hero-lead" data-kw="Kou, zouti, workflow, ak yon kominote pou Ayisyen ki vle bati ak AI." data-fr="Des cours, des outils, des workflows et une communauté pour les Haïtiens qui veulent créer avec l'IA." data-en="Courses, tools, workflows, and community for Haitians who want to build with AI.">Kou, zouti, workflow, ak yon kominote pou Ayisyen ki vle bati ak AI.</p>
-      <div class="hero-ctas">
-        <a href="#demo" class="btn btn-primary btn-lg" data-kw="Eseye AI an Kreyòl — Gratis" data-fr="Essayez l'IA en créole — Gratuit" data-en="Try AI in Kreyòl — Free">Eseye AI an Kreyòl — Gratis</a>
-        <a href="tools.html" class="btn btn-ghost btn-lg" data-kw="Eksplore Zouti yo" data-fr="Explorer les outils" data-en="Explore Tools">Eksplore Zouti yo</a>
+<!-- 1. AI BOX -->
+<section class="h-hero">
+  <picture>
+    <source type="image/webp" srcset="assets/haiti-2040-640.webp 640w, assets/haiti-2040-1280.webp 1280w" sizes="100vw">
+    <img src="assets/haiti-2040-1280.jpg" alt="" width="1280" height="720" fetchpriority="high">
+  </picture>
+  <div class="h-shade" aria-hidden="true"></div>
+  <div class="h-in">
+    <h1 data-kw="Entèlijans ki pale lang ou." data-fr="L’intelligence qui parle votre langue." data-en="Intelligence that speaks your language.">Entèlijans ki pale lang ou.</h1>
+    <p class="h-lead" data-kw="Ekri, tradui, aprann epi konprann papye ou, an Kreyòl. Gratis, san enskripsyon." data-fr="Écrivez, traduisez, apprenez et comprenez vos papiers, en créole. Gratuit, sans inscription." data-en="Write, translate, learn and understand your papers, in Kreyòl. Free, no sign-up.">Ekri, tradui, aprann epi konprann papye ou, an Kreyòl. Gratis, san enskripsyon.</p>
+    <div class="h-box" id="demo">
+      <div class="h-tabs" role="group" aria-label="AI">
+        <button type="button" class="h-tab" data-task="translate" aria-pressed="true" data-kw="Tradui" data-fr="Traduire" data-en="Translate">Tradui</button>
+        <button type="button" class="h-tab" data-task="email" aria-pressed="false" data-kw="Ekri" data-fr="Écrire" data-en="Write">Ekri</button>
+        <button type="button" class="h-tab" data-task="explain" aria-pressed="false" data-kw="Devwa" data-fr="Devoirs" data-en="Homework">Devwa</button>
+        <button type="button" class="h-tab" data-task="paper" aria-pressed="false" data-kw="Papye" data-fr="Papiers" data-en="Papers">Papye</button>
       </div>
-      <div class="hero-mission" data-kw="Demokratize AI pou chak Ayisyen." data-fr="Démocratiser l'IA pour chaque Haïtien." data-en="Democratizing AI for every Haitian.">Demokratize AI pou chak Ayisyen.</div>
-    </div>
-
-    <div class="hero-stage">
-      <img class="neg-mawon" src="assets/ph/neg-mawon.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-      <div class="hero-3d-wrap" id="hero3dWrap">
-        <div class="hero-3d flip3d" id="hero3d" tabindex="0" aria-label="Sitadèl Laferyè → Hub IA">
-          <div class="flip3d-inner">
-            <!-- FRONT: the Citadelle -->
-            <div class="flip3d-face flip3d-front">
-              <picture class="hero-3d-media">
-                <source type="image/webp" srcset="assets/haiti-2040-640.webp 640w, assets/haiti-2040-1280.webp 1280w" sizes="(max-width: 1000px) 80vw, 480px">
-                <img src="assets/haiti-2040.jpg" width="1500" height="1000"
-                     alt="Sitadèl Laferyè an Ayiti ak yon vil fiti ki klere ak teknoloji"
-                     loading="eager" fetchpriority="high" decoding="async">
-              </picture>
-              <span class="hero-3d-sheen" aria-hidden="true"></span>
-              <span class="c tl" aria-hidden="true"></span><span class="c tr" aria-hidden="true"></span>
-              <span class="c bl" aria-hidden="true"></span><span class="c br" aria-hidden="true"></span>
-              <span class="flip3d-hint" aria-hidden="true" data-kw="Pase sou li ↻" data-fr="Survolez ↻" data-en="Hover ↻">Pase sou li ↻</span>
-              <span class="hero-3d-flag" aria-hidden="true"></span>
-            </div>
-            <!-- BACK: futuristic AI hub -->
-            <div class="flip3d-face flip3d-back">
-              <svg class="ai-hub" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <defs>
-                  <radialGradient id="hubCore" cx="50%" cy="50%" r="50%">
-                    <stop offset="0" stop-color="#eaffff"/><stop offset="35%" stop-color="#38e2ff"/><stop offset="100%" stop-color="#2f6bff" stop-opacity="0"/>
-                  </radialGradient>
-                  <linearGradient id="hubLine" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#38e2ff"/><stop offset="1" stop-color="#2f6bff"/>
-                  </linearGradient>
-                </defs>
-                <rect width="480" height="360" fill="#05080f"/>
-                <g stroke="#2f6bff" stroke-opacity="0.10" stroke-width="1">
-                  <line x1="96" y1="0" x2="96" y2="360"/><line x1="192" y1="0" x2="192" y2="360"/>
-                  <line x1="288" y1="0" x2="288" y2="360"/><line x1="384" y1="0" x2="384" y2="360"/>
-                  <line x1="0" y1="90" x2="480" y2="90"/><line x1="0" y1="180" x2="480" y2="180"/><line x1="0" y1="270" x2="480" y2="270"/>
-                </g>
-                <g class="hub-rings" fill="none" stroke="url(#hubLine)" stroke-width="1.4">
-                  <circle cx="240" cy="180" r="62" stroke-opacity="0.7"/>
-                  <circle cx="240" cy="180" r="96" stroke-opacity="0.45" stroke-dasharray="5 9"/>
-                  <circle cx="240" cy="180" r="132" stroke-opacity="0.28" stroke-dasharray="2 10"/>
-                </g>
-                <g class="hub-nodes" fill="#38e2ff">
-                  <circle cx="240" cy="48" r="5"/><circle cx="372" cy="180" r="5"/><circle cx="240" cy="312" r="5"/>
-                  <circle cx="108" cy="180" r="5"/><circle cx="334" cy="86" r="4"/><circle cx="146" cy="274" r="4"/>
-                  <circle cx="334" cy="274" r="4"/><circle cx="146" cy="86" r="4"/>
-                </g>
-                <g stroke="#38e2ff" stroke-opacity="0.4" stroke-width="1">
-                  <line x1="240" y1="180" x2="240" y2="48"/><line x1="240" y1="180" x2="372" y2="180"/>
-                  <line x1="240" y1="180" x2="240" y2="312"/><line x1="240" y1="180" x2="108" y2="180"/>
-                  <line x1="240" y1="180" x2="334" y2="86"/><line x1="240" y1="180" x2="146" y2="274"/>
-                </g>
-                <circle class="hub-core" cx="240" cy="180" r="40" fill="url(#hubCore)"/>
-                <circle cx="240" cy="180" r="9" fill="#eaffff"/>
-              </svg>
-              <div class="hub-label">
-                <span class="hub-kicker">// KreyòlAIHub</span>
-                <strong data-kw="Hub IA Ayiti" data-fr="Hub IA d'Haïti" data-en="Haiti's AI Hub">Hub IA Ayiti</strong>
-                <span class="hub-sub" data-kw="Aprann · Bati · Konekte" data-fr="Apprendre · Construire · Connecter" data-en="Learn · Build · Connect">Aprann · Bati · Konekte</span>
-              </div>
-              <span class="c tl" aria-hidden="true"></span><span class="c tr" aria-hidden="true"></span>
-              <span class="c bl" aria-hidden="true"></span><span class="c br" aria-hidden="true"></span>
-              <span class="hero-3d-flag" aria-hidden="true"></span>
-            </div>
-          </div>
+      <div class="h-ask">
+        <label for="playground-input" id="pg-hint">Ki tèks ou vle tradui?</label>
+        <textarea id="playground-input" rows="3" maxlength="5000"></textarea>
+        <div class="h-acts">
+          <button type="button" class="h-btn h-line" id="mic-btn" aria-pressed="false"><span data-kw="Pale" data-fr="Parler" data-en="Speak">Pale</span></button>
+          <button type="button" class="h-btn h-line" id="pg-example"><span data-kw="Mete yon egzanp" data-fr="Voir un exemple" data-en="Use an example">Mete yon egzanp</span></button>
+          <button type="button" class="h-btn h-blue h-go" id="playground-run"><span data-kw="Jenere" data-fr="Générer" data-en="Generate">Jenere</span></button>
+        </div>
+      </div>
+      <div class="h-out">
+        <b class="h-cap" data-kw="Repons" data-fr="Réponse" data-en="Answer">Repons</b>
+        <div id="playground-output" class="wait" aria-live="polite"></div>
+        <div class="h-after" id="pg-after">
+          <a class="h-btn h-line" id="pg-share" href="#" target="_blank" rel="noopener"><span data-kw="Pataje sou WhatsApp" data-fr="Partager sur WhatsApp" data-en="Share on WhatsApp">Pataje sou WhatsApp</span></a>
+          <button type="button" class="h-btn h-line" id="pg-copy"><span data-kw="Kopye" data-fr="Copier" data-en="Copy">Kopye</span></button>
+          <a class="h-btn h-line" id="pg-fix" href="#"><span data-kw="Korije Kreyòl sa a" data-fr="Corriger ce créole" data-en="Correct this Kreyòl">Korije Kreyòl sa a</span></a>
         </div>
       </div>
     </div>
-  </div>
-</header>
-<!-- ===================== AI PLAYGROUND ===================== -->
-<span id="demo" aria-hidden="true"></span>
-<section class="playground-section" id="playground">
-  <div class="container">
-    <div style="text-align:center; max-width: 680px; margin: 0 auto 36px;">
-      <div class="eyebrow" style="justify-content:center;" data-kw="Demo entèaktif" data-fr="Démo interactive" data-en="Interactive demo">Demo entèaktif</div>
-      <h2 style="margin-top: 14px;" data-kw="Eseye AI an Kreyòl — kounye a." data-fr="Essayez l'IA en créole — maintenant." data-en="Try AI in Kreyòl — right now.">Eseye AI an Kreyòl — kounye a.</h2>
-      <p style="margin-top: 12px; color: var(--ink-3); font-size: 16px; line-height: 1.6;" data-kw="Ekri yon bagay, chwazi yon aksyon, epi gade AI k ap travay — an Kreyòl. San enskripsyon." data-fr="Écrivez quelque chose, choisissez une action et regardez l'IA travailler — en créole. Sans inscription." data-en="Type something, pick an action, and watch AI work — in Kreyòl. No signup.">Ekri yon bagay, chwazi yon aksyon, epi gade AI k ap travay — an Kreyòl. San enskripsyon.</p>
-    </div>
-
-    <div class="playground-card glass">
-      <div class="pg-bar">
-        <span class="pg-title" data-kw="Espas Eseyaj AI" data-fr="Espace d'essai IA" data-en="AI Playground">Espas Eseyaj AI</span>
-        <span class="pg-status"><span class="pg-dot"></span><span data-kw="An dirèk" data-fr="En direct" data-en="Live">An dirèk</span></span>
-      </div>
-
-      <div class="pg-chips" role="group" aria-label="Quick actions">
-        <button type="button" class="pg-chip active" data-task="translate" data-kw="Tradui an Kreyòl" data-fr="Traduire en créole" data-en="Translate to Kreyòl">Tradui an Kreyòl</button>
-        <button type="button" class="pg-chip" data-task="email" data-kw="Ekri yon Email" data-fr="Rédiger un email" data-en="Write an Email">Ekri yon Email</button>
-        <button type="button" class="pg-chip" data-task="summarize" data-kw="Rezime an Kreyòl" data-fr="Résumer en créole" data-en="Summarize in Kreyòl">Rezime an Kreyòl</button>
-        <button type="button" class="pg-chip" data-task="explain" data-kw="Eksplike senp" data-fr="Expliquer simplement" data-en="Explain simply">Eksplike senp</button>
-      </div>
-
-      <div class="pg-input-wrap">
-        <textarea id="playground-input" class="pg-input" rows="4" placeholder="Ekri oswa kole tèks ou la…" data-kw-placeholder="Ekri oswa kole tèks ou la…" data-fr-placeholder="Écrivez ou collez votre texte ici…" data-en-placeholder="Type or paste your text here…"></textarea>
-        <div class="pg-mic-zone">
-          <button id="mic-btn" type="button" class="pg-mic" aria-label="Pale an Kreyòl / Record Creole" title="🎙️">🎙️</button>
-          <div class="pg-wave-rec" id="mic-wave" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-        </div>
-      </div>
-
-      <div class="pg-actions">
-        <span class="pg-hint" aria-hidden="true">⌘ / Ctrl + Enter</span>
-        <button type="button" id="playground-run" class="btn btn-primary btn-lg" data-kw="Jenere →" data-fr="Générer →" data-en="Generate →">Jenere →</button>
-      </div>
-
-      <div class="pg-out-label" data-kw="Rezilta" data-fr="Résultat" data-en="Result">Rezilta</div>
-      <div class="pg-panel" id="playground-panel">
-        <svg class="pg-frame" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <linearGradient id="pgEdge" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#38e2ff"></stop><stop offset="0.5" stop-color="#2f6bff"></stop><stop offset="1" stop-color="#1e49d6"></stop>
-            </linearGradient>
-            <filter id="pgGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4"></feGaussianBlur></filter>
-          </defs>
-          <rect x="1" y="1" width="98" height="98" fill="none" stroke="#2f6bff" stroke-opacity="0.6" stroke-width="2.2" vector-effect="non-scaling-stroke" filter="url(#pgGlow)"></rect>
-          <rect x="1" y="1" width="98" height="98" fill="none" stroke="url(#pgEdge)" stroke-width="1.3" vector-effect="non-scaling-stroke"></rect>
-          <g stroke="#2f6bff" stroke-opacity="0.10" stroke-width="1" vector-effect="non-scaling-stroke">
-            <line x1="20" y1="1" x2="20" y2="99"></line><line x1="40" y1="1" x2="40" y2="99"></line>
-            <line x1="60" y1="1" x2="60" y2="99"></line><line x1="80" y1="1" x2="80" y2="99"></line>
-          </g>
-        </svg>
-        <span class="pg-corner tl" aria-hidden="true"></span><span class="pg-corner tr" aria-hidden="true"></span>
-        <span class="pg-corner bl" aria-hidden="true"></span><span class="pg-corner br" aria-hidden="true"></span>
-
-        <div class="pg-panel-head">
-          <span class="pg-panel-title" data-kw="SÒTI // FLOW" data-fr="SORTIE // FLUX" data-en="OUTPUT // STREAM">SÒTI // FLOW</span>
-          <span class="pg-leds" aria-hidden="true"><i></i><i></i><i></i></span>
-        </div>
-
-        <div id="playground-output" class="pg-output" aria-live="polite">
-          <span class="pg-ph" data-kw="Repons AI a ap parèt isit la…" data-fr="La réponse de l'IA s'affichera ici…" data-en="The AI's answer will stream here…">Repons AI a ap parèt isit la…</span>
-        </div>
-
-        <div class="pg-panel-foot" aria-hidden="true">
-          <span class="pg-meta">MODEL · CLAUDE SONNET</span>
-          <span class="pg-meta pg-state" id="pg-state" data-kw="ESTATI · PARE" data-fr="STATUT · PRÊT" data-en="STATUS · READY">ESTATI · PARE</span>
-          <span class="pg-wave"><i></i><i></i><i></i><i></i><i></i></span>
-        </div>
-      </div>
-    </div>
+    <p class="h-note" data-kw="AI ka fè erè. Verifye enfòmasyon enpòtan. Pa mete modpas, nimewo kat oswa nimewo idantite ou." data-fr="L’IA peut se tromper. Vérifiez les informations importantes. N’écrivez pas de mot de passe, de numéro de carte ou d’identité." data-en="AI can make mistakes. Check important information. Do not enter passwords, card numbers or ID numbers.">AI ka fè erè. Verifye enfòmasyon enpòtan. Pa mete modpas, nimewo kat oswa nimewo idantite ou.</p>
   </div>
 </section>
 
-<!-- ===================== TRUST STRIP ===================== -->
-<div class="trust">
-  <div class="container trust-row">
-    <div class="item" data-kw="Aprantisaj Kreyòl-an-premye" data-fr="Apprentissage créole d'abord" data-en="Haitian Creole-first learning">Aprantisaj Kreyòl-an-premye</div>
-    <div class="item" data-kw="Zouti AI pratik" data-fr="Outils IA pratiques" data-en="Practical AI tools">Zouti AI pratik</div>
-    <div class="item" data-kw="Kominote Ayisyen mondyal" data-fr="Communauté haïtienne mondiale" data-en="Global Haitian community">Kominote Ayisyen mondyal</div>
-    <div class="item" data-kw="Kou, prompt, ak workflow" data-fr="Cours, prompts et workflows" data-en="Courses, prompts &amp; workflows">Kou, prompt, ak workflow</div>
-  </div>
-</div>
-
-<!-- ===================== WHO IT'S FOR ===================== -->
-<section class="who">
-  <div class="container">
-    <div class="who-head">
-      <div class="eyebrow" style="justify-content:center;" data-kw="Chwazi chemen ou" data-fr="Choisissez votre parcours" data-en="Choose your path">Chwazi chemen ou</div>
-      <h2 style="margin-top: 16px;" data-kw="Kisa ou vle fè ak AI?" data-fr="Que voulez-vous faire avec l'IA ?" data-en="What do you want to do with AI?">Kisa ou vle fè ak AI?</h2>
-      <p style="margin-top: 14px; color: var(--ink-3); font-size: 17px; line-height: 1.6; max-width: 640px; margin-left:auto; margin-right:auto;" data-kw="Kit ou fèk kòmanse vwayaj AI ou, w ap bati teknoloji Kreyòl, oswa w ap amelyore yon òganizasyon — kòmanse ak chemen ki fèt pou ou a." data-fr="Que vous débutiez avec l'IA, construisiez de la technologie créole ou amélioriez une organisation — commencez par le parcours conçu pour vous." data-en="Whether you're beginning your AI journey, building Kreyòl technology, or improving an organisation — start with the pathway designed for you.">Kit ou fèk kòmanse vwayaj AI ou, w ap bati teknoloji Kreyòl, oswa w ap amelyore yon òganizasyon — kòmanse ak chemen ki fèt pou ou a.</p>
-    </div>
-    <div class="pillars-grid g4">
-      <div class="pillar">
-        <div class="num" style="font-size:26px;">🎓</div>
-        <h3 data-kw="Aprann AI an Kreyòl" data-fr="Apprendre l'IA en créole" data-en="Learn AI in Kreyòl">Aprann AI an Kreyòl</h3>
-        <p data-kw="Konprann AI atravè leson, zouti, ak pwojè pratik fèt pou moun ki pale Kreyòl." data-fr="Comprenez l'IA grâce à des leçons, outils et projets pratiques conçus pour les créolophones." data-en="Understand AI through practical lessons, tools, and projects made for Haitian Creole speakers.">Konprann AI atravè leson, zouti, ak pwojè pratik fèt pou moun ki pale Kreyòl.</p>
-        <a href="academy.html" class="link" data-kw="Kòmanse premye leson ou →" data-fr="Commencer votre première leçon →" data-en="Start your first lesson →">Kòmanse premye leson ou →</a>
-      </div>
-      <div class="pillar">
-        <div class="num" style="font-size:26px;">🛠️</div>
-        <h3 data-kw="Bati ak AI" data-fr="Construire avec l'IA" data-en="Build with AI">Bati ak AI</h3>
-        <p data-kw="Eksplore asistan Kreyòl, prompt, zouti pratik, ak pwojè kominote." data-fr="Explorez les assistants créoles, prompts, outils pratiques et projets communautaires." data-en="Explore Kreyòl assistants, prompts, practical tools, and community projects.">Eksplore asistan Kreyòl, prompt, zouti pratik, ak pwojè kominote.</p>
-        <a href="tools.html" class="link" data-kw="Eksplore Zouti AI →" data-fr="Explorer les outils IA →" data-en="Explore AI Tools →">Eksplore Zouti AI →</a>
-      </div>
-      <div class="pillar">
-        <div class="num" style="font-size:26px;">🤝</div>
-        <h3 data-kw="Antre nan Kominote a" data-fr="Rejoindre la communauté" data-en="Join the Community">Antre nan Kominote a</h3>
-        <p data-kw="Rankontre elèv, moun k ap bati, edikatè, lengwis, ak chèchè k ap fòme Kreyòl AI." data-fr="Rencontrez apprenants, bâtisseurs, éducateurs, linguistes et chercheurs qui façonnent l'IA créole." data-en="Meet learners, builders, educators, linguists, and researchers shaping Kreyòl AI.">Rankontre elèv, moun k ap bati, edikatè, lengwis, ak chèchè k ap fòme Kreyòl AI.</p>
-        <a href="community.html" class="link" data-kw="Rejwenn Kominote a →" data-fr="Rejoindre la communauté →" data-en="Join the Community →">Rejwenn Kominote a →</a>
-      </div>
-      <div class="pillar">
-        <div class="num" style="font-size:26px;">🏢</div>
-        <h3 data-kw="Transfòme Òganizasyon ou" data-fr="Transformer votre organisation" data-en="Transform Your Organisation">Transfòme Òganizasyon ou</h3>
-        <p data-kw="Jwenn fòmasyon AI, evalyasyon modèl Kreyòl, otomatizasyon, ak sipò aplikasyon." data-fr="Obtenez formation IA, évaluation de modèles créoles, automatisation et accompagnement." data-en="Get AI training, Kreyòl model evaluation, workflow automation, and implementation support.">Jwenn fòmasyon AI, evalyasyon modèl Kreyòl, otomatizasyon, ak sipò aplikasyon.</p>
-        <a href="consulting.html" class="link" data-kw="Eksplore Sèvis yo →" data-fr="Explorer les services →" data-en="Explore Services →">Eksplore Sèvis yo →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== CORE PILLARS ===================== -->
-<section class="pillars">
-  <div class="container pillars-inner">
-    <div class="pillars-head">
-      <div class="eyebrow" style="justify-content:center; color: var(--blue);" data-kw="Platfòm la" data-fr="La plateforme" data-en="The Platform">Platfòm la</div>
-      <h2 style="margin-top: 16px;" data-kw="Yon ekosistèm. Kat fason pou grandi." data-fr="Un écosystème. Quatre façons de grandir." data-en="One ecosystem. Four ways to grow.">Yon ekosistèm. Kat fason pou grandi.</h2>
-    </div>
-    <div class="pillars-grid g4">
-      <div class="pillar">
-        <div class="num" data-kw="01 / Akademi" data-fr="01 / Académie" data-en="01 / Academy">01 / Akademi</div>
-        <h3 data-kw="Aprann AI an Kreyòl" data-fr="Apprendre l'IA en créole" data-en="Learn AI in Haitian Creole">Aprann AI an Kreyòl</h3>
-        <p data-kw="Kou etap-pa-etap an Kreyòl, ak egzanp Ayisyen reyèl." data-fr="Des cours pas à pas en créole, avec de vrais exemples haïtiens." data-en="Step-by-step courses in Kreyòl, with real Haitian examples.">Kou etap-pa-etap an Kreyòl, ak egzanp Ayisyen reyèl.</p>
-        <ul>
-          <li data-kw="Kou etap-pa-etap an Kreyòl" data-fr="Cours pas à pas en créole" data-en="Step-by-step courses in Kreyòl">Kou etap-pa-etap an Kreyòl</li>
-          <li data-kw="Egzanp Ayisyen reyèl" data-fr="Exemples haïtiens réels" data-en="Real Haitian examples">Egzanp Ayisyen reyèl</li>
-          <li data-kw="Sètifika lè ou fini" data-fr="Certificat à la fin" data-en="Certificate on completion">Sètifika lè ou fini</li>
-        </ul>
-        <a href="academy.html" class="link" data-kw="Eksplore Akademi an →" data-fr="Explorer l'Académie →" data-en="Explore the Academy →">Eksplore Akademi an →</a>
-      </div>
-      <div class="pillar">
-        <div class="num" data-kw="02 / Zouti" data-fr="02 / Outils" data-en="02 / Tools">02 / Zouti</div>
-        <h3 data-kw="Sèvi ak zouti AI chwazi" data-fr="Utiliser des outils IA sélectionnés" data-en="Use curated AI tools">Sèvi ak zouti AI chwazi</h3>
-        <p data-kw="Zouti AI pou pwodiktivite ak biznis — chwazi ak swen." data-fr="Des outils IA pour la productivité et le business — choisis avec soin." data-en="Curated AI tools for productivity and business.">Zouti AI pou pwodiktivite ak biznis — chwazi ak swen.</p>
-        <ul>
-          <li data-kw="Zouti AI nou chwazi" data-fr="Outils IA sélectionnés" data-en="Hand-picked AI tools">Zouti AI nou chwazi</li>
-          <li data-kw="Tradui, ekri, rezime" data-fr="Traduire, écrire, résumer" data-en="Translate, write, summarise">Tradui, ekri, rezime</li>
-          <li data-kw="Fèt pou vrè travay" data-fr="Pensés pour de vraies tâches" data-en="Built for real tasks">Fèt pou vrè travay</li>
-        </ul>
-        <a href="tools.html" class="link" data-kw="Gade Zouti yo →" data-fr="Voir les outils →" data-en="Browse Tools →">Gade Zouti yo →</a>
-      </div>
-      <div class="pillar">
-        <div class="num" data-kw="03 / Kominote" data-fr="03 / Communauté" data-en="03 / Community">03 / Kominote</div>
-        <h3 data-kw="Konekte ak moun k ap bati" data-fr="Se connecter aux bâtisseurs" data-en="Connect with builders">Konekte ak moun k ap bati</h3>
-        <p data-kw="Rejwenn Ayisyen k ap bati ak AI toupatou nan mond lan." data-fr="Rejoignez des Haïtiens qui construisent avec l'IA partout dans le monde." data-en="Connect with Haitians building with AI worldwide.">Rejwenn Ayisyen k ap bati ak AI toupatou nan mond lan.</p>
-        <ul>
-          <li data-kw="Diskisyon &amp; atelye" data-fr="Discussions &amp; ateliers" data-en="Discussions &amp; workshops">Diskisyon &amp; atelye</li>
-          <li data-kw="Ayiti + dyaspora" data-fr="Haïti + diaspora" data-en="Haiti + diaspora">Ayiti + dyaspora</li>
-          <li data-kw="Kolabore &amp; rezo" data-fr="Collaborer &amp; réseauter" data-en="Collaborate &amp; network">Kolabore &amp; rezo</li>
-        </ul>
-        <a href="community.html" class="link" data-kw="Antre nan Kominote a →" data-fr="Rejoindre la communauté →" data-en="Join the Community →">Antre nan Kominote a →</a>
-      </div>
-      <div class="pillar">
-        <div class="num" data-kw="04 / Antrepriz" data-fr="04 / Entreprise" data-en="04 / Enterprise">04 / Antrepriz</div>
-        <h3 data-kw="Konsèy pou adopte AI" data-fr="Accompagnement pour adopter l'IA" data-en="Guidance for AI adoption">Konsèy pou adopte AI</h3>
-        <p data-kw="Jwenn konsèy pou adopsyon AI ak pwodwi dijital." data-fr="Recevez un accompagnement pour l'adoption de l'IA et les produits numériques." data-en="Get guidance for AI adoption and digital products.">Jwenn konsèy pou adopsyon AI ak pwodwi dijital.</p>
-        <ul>
-          <li data-kw="Estrateji &amp; fòmasyon AI" data-fr="Stratégie &amp; formation IA" data-en="AI strategy &amp; training">Estrateji &amp; fòmasyon AI</li>
-          <li data-kw="Chatbot &amp; otomatizasyon" data-fr="Chatbots &amp; automatisation" data-en="Chatbots &amp; automation">Chatbot &amp; otomatizasyon</li>
-          <li data-kw="Devlopman pwodwi" data-fr="Développement de produits" data-en="Product development">Devlopman pwodwi</li>
-        </ul>
-        <a href="consulting.html" class="link" data-kw="Travay ak nou →" data-fr="Travailler avec nous →" data-en="Work with us →">Travay ak nou →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== ACADEMY PREVIEW ===================== -->
-<section class="academy-pv">
-  <div class="container">
-    <div style="text-align:center; max-width: 720px; margin: 0 auto 44px;">
-      <div class="eyebrow" style="justify-content:center;" data-kw="Akademi an" data-fr="L'Académie" data-en="The Academy">Akademi an</div>
-      <h2 style="margin-top: 14px;" data-kw="Kòmanse ak kou ki chanje tout bagay la." data-fr="Commencez par le cours qui change tout." data-en="Start with the course that changes everything.">Kòmanse ak kou ki chanje tout bagay la.</h2>
-      <p style="margin-top: 14px; color: var(--ink-3); font-size: 17px; line-height: 1.6;" data-kw="Soti debitan rive itilizatè AI ki gen konfyans an 30 leson, ansenye nèt an Kreyòl Ayisyen." data-fr="Passez de débutant à utilisateur d'IA confiant en 30 leçons, entièrement enseigné en créole haïtien." data-en="Go from beginner to confident AI user in 30 lessons, taught entirely in Haitian Creole.">Soti debitan rive itilizatè AI ki gen konfyans an 30 leson, ansenye nèt an Kreyòl Ayisyen.</p>
-    </div>
-
-    <div class="flagship">
-      <div class="flagship-glow" aria-hidden="true"></div>
-      <div class="fmain">
-        <span class="f-badge" data-kw="● Kou 01 · Disponib kounye a" data-fr="● Cours 01 · Disponible" data-en="● Course 01 · Available now">● Kou 01 · Disponib kounye a</span>
-        <h3 data-kw="30 Leson AI <span class='ar'>— an Kreyòl</span>" data-fr="30 Leçons IA <span class='ar'>— en créole</span>" data-en="30 AI Lessons <span class='ar'>— in Kreyòl</span>">30 Leson AI <span class="ar">— an Kreyòl</span></h3>
-        <p data-kw="Yon vwayaj transfòmasyon: chak semèn pote w pi devan, soti nan baz rive nan pwòp pwojè pa w." data-fr="Un parcours de transformation : chaque semaine vous fait progresser, des bases à vos propres projets." data-en="A transformation journey: each week moves you forward, from the basics to your own projects.">Yon vwayaj transfòmasyon: chak semèn pote w pi devan, soti nan baz rive nan pwòp pwojè pa w.</p>
-        <ul>
-          <li data-kw="Semèn 1 · Baz AI yo" data-fr="Semaine 1 · Les bases de l'IA" data-en="Week 1 · AI basics">Semèn 1 · Baz AI yo</li>
-          <li data-kw="Semèn 2 · Prompt" data-fr="Semaine 2 · Les prompts" data-en="Week 2 · Prompts">Semèn 2 · Prompt</li>
-          <li data-kw="Semèn 3 · Zouti &amp; otomatizasyon" data-fr="Semaine 3 · Outils &amp; automatisation" data-en="Week 3 · Tools &amp; automation">Semèn 3 · Zouti &amp; otomatizasyon</li>
-          <li data-kw="Semèn 4 · Pwojè &amp; pwochen etap" data-fr="Semaine 4 · Projets &amp; prochaines étapes" data-en="Week 4 · Projects &amp; next steps">Semèn 4 · Pwojè &amp; pwochen etap</li>
-        </ul>
-        <a href="academy.html" class="btn btn-primary btn-lg" data-kw="Gade Kou yo" data-fr="Voir les cours" data-en="View Courses">Gade Kou yo</a>
-      </div>
-      <div class="fside" aria-hidden="true">
-        <div class="bignum">30<small data-kw="LESON" data-fr="LEÇONS" data-en="LESSONS">LESON</small></div>
-        <div class="fside-tag" data-kw="pou metrize AI" data-fr="pour maîtriser l'IA" data-en="to master AI">pou metrize AI</div>
-      </div>
-    </div>
-
-    <div class="upcoming-head">
-      <h4 data-kw="Vwayaj 4 semèn nan" data-fr="Le parcours de 4 semaines" data-en="The 4-week journey">Vwayaj 4 semèn nan</h4>
-      <div class="rule"></div>
-    </div>
-
-    <!-- Progress meter (saves to localStorage) -->
-    <div class="academy-progress-wrapper">
-      <div class="apw-top">
-        <span class="apw-label" data-kw="Pwogrè vwayaj ou" data-fr="Progression de votre parcours" data-en="Your journey progress">Pwogrè vwayaj ou</span>
-        <span class="apw-pct" id="academy-pct">0%</span>
-      </div>
-      <progress value="0" max="100" id="academy-bar"></progress>
-    </div>
-
-    <div class="paths-grid week-grid">
-      <div class="week-card w1" data-week="1">
-        <div class="wk-head">
-          <div>
-            <div class="w-num" data-kw="Semèn 01" data-fr="Semaine 01" data-en="Week 01">Semèn 01</div>
-            <h3 data-kw="Baz AI yo" data-fr="Les bases de l'IA" data-en="AI Basics">Baz AI yo</h3>
-          </div>
-          <span class="wk-badge" aria-hidden="true">
-            <svg viewBox="0 0 40 40"><defs><linearGradient id="bdg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="55%" stop-color="#F4C300"/><stop offset="100%" stop-color="#b8860b"/></linearGradient></defs><path d="M20 3 33 10.5v15L20 33 7 25.5v-15z" fill="none" stroke="url(#bdg1)" stroke-width="2"/><path d="M20 8 28 12.5v9L20 26 12 21.5v-9z" fill="url(#bdg1)" opacity="0.18"/><path class="bdg-check" d="M15 20.5l3.4 3.4L26 16.5" fill="none" stroke="url(#bdg1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </div>
-        <div class="wk-checklist">
-          <label class="wk-item"><input type="checkbox" id="wk1-1"><span data-kw="Ki sa AI ye" data-fr="Ce qu'est l'IA" data-en="What AI is">Ki sa AI ye</span></label>
-          <label class="wk-item"><input type="checkbox" id="wk1-2"><span data-kw="Kijan AI aprann" data-fr="Comment l'IA apprend" data-en="How AI learns">Kijan AI aprann</span></label>
-          <label class="wk-item"><input type="checkbox" id="wk1-3"><span data-kw="Premye prompt ou" data-fr="Votre premier prompt" data-en="Your first prompt">Premye prompt ou</span></label>
-        </div>
-      </div>
-      <div class="week-card w2" data-week="2">
-        <div class="wk-head">
-          <div>
-            <div class="w-num" data-kw="Semèn 02" data-fr="Semaine 02" data-en="Week 02">Semèn 02</div>
-            <h3 data-kw="Prompt" data-fr="Les prompts" data-en="Prompts">Prompt</h3>
-          </div>
-          <span class="wk-badge" aria-hidden="true">
-            <svg viewBox="0 0 40 40"><path d="M20 3 33 10.5v15L20 33 7 25.5v-15z" fill="none" stroke="url(#bdg1)" stroke-width="2"/><path d="M20 8 28 12.5v9L20 26 12 21.5v-9z" fill="url(#bdg1)" opacity="0.18"/><path class="bdg-check" d="M15 20.5l3.4 3.4L26 16.5" fill="none" stroke="url(#bdg1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </div>
-        <div class="wk-checklist">
-          <label class="wk-item"><input type="checkbox" id="wk2-1"><span data-kw="Estrikti yon prompt" data-fr="Structurer un prompt" data-en="Structure a prompt">Estrikti yon prompt</span></label>
-          <label class="wk-item"><input type="checkbox" id="wk2-2"><span data-kw="Bay bon kontèks" data-fr="Donner du contexte" data-en="Give good context">Bay bon kontèks</span></label>
-          <label class="wk-item"><input type="checkbox" id="wk2-3"><span data-kw="Amelyore rezilta yo" data-fr="Améliorer les résultats" data-en="Improve the results">Amelyore rezilta yo</span></label>
-        </div>
-      </div>
-      <div class="week-card w3" data-week="3">
-        <div class="wk-head">
-          <div>
-            <div class="w-num" data-kw="Semèn 03" data-fr="Semaine 03" data-en="Week 03">Semèn 03</div>
-            <h3 data-kw="Zouti &amp; Otomatizasyon" data-fr="Outils &amp; automatisation" data-en="Tools &amp; Automation">Zouti &amp; Otomatizasyon</h3>
-          </div>
-          <span class="wk-badge" aria-hidden="true">
-            <svg viewBox="0 0 40 40"><path d="M20 3 33 10.5v15L20 33 7 25.5v-15z" fill="none" stroke="url(#bdg1)" stroke-width="2"/><path d="M20 8 28 12.5v9L20 26 12 21.5v-9z" fill="url(#bdg1)" opacity="0.18"/><path class="bdg-check" d="M15 20.5l3.4 3.4L26 16.5" fill="none" stroke="url(#bdg1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </div>
-        <div class="wk-checklist">
-          <label class="wk-item"><input type="checkbox" id="wk3-1"><span data-kw="Chwazi yon zouti" data-fr="Choisir un outil" data-en="Pick a tool">Chwazi yon zouti</span></label>
-          <label class="wk-item"><input type="checkbox" id="wk3-2"><span data-kw="Otomatize yon tach" data-fr="Automatiser une tâche" data-en="Automate a task">Otomatize yon tach</span></label>
-          <label class="wk-item"><input type="checkbox" id="wk3-3"><span data-kw="Konekte zouti yo" data-fr="Connecter les outils" data-en="Connect your tools">Konekte zouti yo</span></label>
-        </div>
-      </div>
-      <div class="week-card w4" data-week="4">
-        <div class="wk-head">
-          <div>
-            <div class="w-num" data-kw="Semèn 04" data-fr="Semaine 04" data-en="Week 04">Semèn 04</div>
-            <h3 data-kw="Pwojè &amp; Pwochen Etap" data-fr="Projets &amp; prochaines étapes" data-en="Projects &amp; Next Steps">Pwojè &amp; Pwochen Etap</h3>
-          </div>
-          <span class="wk-badge" aria-hidden="true">
-            <svg viewBox="0 0 40 40"><path d="M20 3 33 10.5v15L20 33 7 25.5v-15z" fill="none" stroke="url(#bdg1)" stroke-width="2"/><path d="M20 8 28 12.5v9L20 26 12 21.5v-9z" fill="url(#bdg1)" opacity="0.18"/><path class="bdg-check" d="M15 20.5l3.4 3.4L26 16.5" fill="none" stroke="url(#bdg1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </div>
-        <div class="wk-checklist">
-          <label class="wk-item"><input type="checkbox" id="wk4-1"><span data-kw="Planifye pwojè a" data-fr="Planifier le projet" data-en="Plan the project">Planifye pwojè a</span></label>
-          <label class="wk-item"><input type="checkbox" id="wk4-2"><span data-kw="Bati l vre" data-fr="Le construire" data-en="Build it for real">Bati l vre</span></label>
-          <label class="wk-item"><input type="checkbox" id="wk4-3"><span data-kw="Planifye pwochen etap yo" data-fr="Planifier la suite" data-en="Plan your next steps">Planifye pwochen etap yo</span></label>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== TOOLS (2 PARTS) ===================== -->
-<section class="tools-pv">
-  <div class="container">
-    <div class="head-row" style="display:flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 14px;">
-      <div>
-        <div class="eyebrow" data-kw="Zouti AI" data-fr="Outils IA" data-en="AI Tools">Zouti AI</div>
-        <h2 style="margin-top: 14px;" data-kw="Yon sant pwodwi AI ki pale Kreyòl." data-fr="Un hub de produits IA qui parlent créole." data-en="A product hub of AI that speaks Kreyòl.">Yon sant pwodwi AI ki pale Kreyòl.</h2>
-      </div>
-      <a href="tools.html" class="btn btn-ghost" data-kw="Wè tout zouti →" data-fr="Voir tous les outils →" data-en="See all tools →">Wè tout zouti →</a>
-    </div>
-
-    <!-- Part 1: Live tools -->
-    <div class="tools-subhead">
-      <span data-kw="Zouti ki an dirèk" data-fr="Outils en ligne" data-en="Live tools">Zouti ki an dirèk</span>
-      <span class="dot-live"></span>
-      <div class="rule"></div>
-    </div>
-    <div class="tools-grid">
-      <a href="tools.html#lakay" class="tool-card card-hover" style="text-decoration:none;">
-        <div class="row1"><span class="emoji">🗣️</span><span class="status live" data-kw="An dirèk" data-fr="En ligne" data-en="Live">An dirèk</span></div>
-        <h3>Lakay Pale</h3>
-        <p data-kw="Pratike konvèsasyon ak yon AI ki reponn an Kreyòl Ayisyen." data-fr="Pratiquez la conversation avec une IA qui répond en créole haïtien." data-en="Practice conversation with an AI that speaks Haitian Creole.">Pratike konvèsasyon ak yon AI ki reponn an Kreyòl Ayisyen.</p>
-        <span class="cta" data-kw="Ouvri Lakay Pale →" data-fr="Ouvrir Lakay Pale →" data-en="Open Lakay Pale →">Ouvri Lakay Pale →</span>
-      </a>
-      <a href="grann.html" class="tool-card card-hover" style="text-decoration:none;">
-        <div class="row1"><span class="emoji">👵🏾</span><span class="status live" data-kw="An dirèk" data-fr="En ligne" data-en="Live">An dirèk</span></div>
-        <h3>Grann AI</h3>
-        <p data-kw="Yon granmè Ayisyen dijital — pwovèb, istwa, ak Kreyòl pou timoun." data-fr="Une grand-mère haïtienne numérique — proverbes, histoires et créole pour les enfants." data-en="A digital Haitian grandmother — proverbs, stories, and Kreyòl for kids.">Yon granmè Ayisyen dijital — pwovèb, istwa, ak Kreyòl pou timoun.</p>
-        <span class="cta" data-kw="Pale ak Grann →" data-fr="Parler à Grann →" data-en="Talk to Grann →">Pale ak Grann →</span>
-      </a>
-      <a href="tools.html#lekol" class="tool-card card-hover" style="text-decoration:none;">
-        <div class="row1"><span class="emoji">📚</span><span class="status live" data-kw="An dirèk" data-fr="En ligne" data-en="Live">An dirèk</span></div>
-        <h3>Lekòl AI</h3>
-        <p data-kw="Yon pwofesè pasyan ki eksplike devwa etap pa etap an Kreyòl." data-fr="Un tuteur patient qui explique les devoirs étape par étape en créole." data-en="A patient tutor that explains schoolwork step by step in Kreyòl.">Yon pwofesè pasyan ki eksplike devwa etap pa etap an Kreyòl.</p>
-        <span class="cta" data-kw="Ouvri Lekòl AI →" data-fr="Ouvrir Lekòl AI →" data-en="Open Lekòl AI →">Ouvri Lekòl AI →</span>
-      </a>
-    </div>
-    <p style="margin-top: 16px; color: var(--ink-4); font-size: 13px; line-height: 1.55; max-width: 760px;" data-kw="⚠️ AI ka fè erè. Verifye enfòmasyon enpòtan sou edikasyon, sante, finans, imigrasyon oswa sekirite ak yon pwofesyonèl kalifye." data-fr="⚠️ L'IA peut faire des erreurs. Vérifiez les informations importantes concernant l'éducation, la santé, les finances, l'immigration ou la sécurité auprès d'un professionnel qualifié." data-en="⚠️ AI can make mistakes. Verify important information about education, health, finance, immigration, or safety with a qualified professional.">⚠️ AI ka fè erè. Verifye enfòmasyon enpòtan sou edikasyon, sante, finans, imigrasyon oswa sekirite ak yon pwofesyonèl kalifye.</p>
-  </div>
-</section>
-
-<!-- ===================== DEMO STRIP ===================== -->
-<section>
-  <div class="container">
-    <div class="demo-strip">
-      <div class="demo-text">
-        <div class="eyebrow" style="color: var(--blue);" data-kw="Wè l an aksyon" data-fr="Voyez-le en action" data-en="See it in action">Wè l an aksyon</div>
-        <h2 style="margin-top: 14px;" data-kw="Soti nan prompt rive nan rezilta — an Kreyòl." data-fr="Du prompt au résultat — en créole." data-en="From prompt to result — in Kreyòl.">Soti nan prompt rive nan rezilta — an Kreyòl.</h2>
-        <p data-kw="Mande an Kreyòl, jwenn yon bagay ou ka itilize touswit. Men yon egzanp soti nan pakè prompt nou yo." data-fr="Demandez en créole, obtenez quelque chose d'utilisable tout de suite. Voici un exemple de nos packs de prompts." data-en="Ask in Creole, get something you can use right away. Here's a sample from our prompt packs.">Mande an Kreyòl, jwenn yon bagay ou ka itilize touswit. Men yon egzanp soti nan pakè prompt nou yo.</p>
-        <div class="actions">
-          <a href="grann.html" class="btn btn-secondary btn-lg" data-kw="Eseye yon Egzanp" data-fr="Essayer un exemple" data-en="Try a Sample">Eseye yon Egzanp</a>
-          <a href="academy.html" class="btn btn-ghost btn-lg" style="border-color: var(--cream); color: var(--cream);" data-kw="Kòmanse Gratis" data-fr="Commencer gratuitement" data-en="Start Free">Kòmanse Gratis</a>
-        </div>
-      </div>
-      <div class="demo-media">
-        <div class="prompt-card">
-          <div class="pc-head"><span class="pc-dot"></span><span data-kw="Egzanp · Pakè Prompt" data-fr="Exemple · Pack de prompts" data-en="Sample · Prompt Pack">Egzanp · Pakè Prompt</span></div>
-          <div class="pc-row pc-you"><span class="pc-label">Prompt</span><span data-kw="“Ekri yon deskripsyon pwodwi pou yon savon natirèl ki fèt an Ayiti.”" data-fr="« Rédige une description de produit pour un savon naturel fabriqué en Haïti. »" data-en="“Write a product description for a natural soap made in Haiti.”">“Ekri yon deskripsyon pwodwi pou yon savon natirèl ki fèt an Ayiti.”</span></div>
-          <div class="pc-arrow">↓</div>
-          <div class="pc-row pc-ai"><span class="pc-label">AI</span><span data-kw="“Savon natirèl, fèt ak men an Ayiti ak engredyan lokal — dous pou po w, bon pou kilti nou…”" data-fr="« Savon naturel, fait main en Haïti avec des ingrédients locaux — doux pour votre peau, bon pour notre culture… »" data-en="“Natural soap, handmade in Haiti with local ingredients — gentle on your skin, rooted in our culture…”">“Savon natirèl, fèt ak men an Ayiti ak engredyan lokal — dous pou po w, bon pou kilti nou…”</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== COMMUNITY CONTRIBUTION ===================== -->
-<section style="padding: clamp(60px,8vw,90px) 0; border-top:1px solid var(--line-2);">
-  <div class="container">
-    <div style="text-align:center; max-width: 680px; margin: 0 auto 40px;">
-      <div class="eyebrow" style="justify-content:center;" data-kw="Kontribisyon" data-fr="Contribution" data-en="Contribution">Kontribisyon</div>
-      <h2 style="margin-top: 14px;" data-kw="Kreyòl AI ta dwe bati ak moun ki pale l yo." data-fr="L'IA créole devrait être construite avec ceux qui la parlent." data-en="Kreyòl AI should be built with the people who speak it.">Kreyòl AI ta dwe bati ak moun ki pale l yo.</h2>
-      <p style="margin-top: 12px; color: var(--ink-3); font-size: 16px; line-height: 1.6;" data-kw="Rejwenn elèv, lengwis, edikatè, devlopè, chèchè, ak manm kominote k ap pataje konesans, fidbak, ak eksperyans lang yo." data-fr="Rejoignez apprenants, linguistes, éducateurs, développeurs, chercheurs et membres de la communauté qui partagent leur savoir, leurs retours et leur expérience de la langue." data-en="Join learners, linguists, educators, developers, researchers, and community members sharing their knowledge, feedback, and lived language experience.">Rejwenn elèv, lengwis, edikatè, devlopè, chèchè, ak manm kominote k ap pataje konesans, fidbak, ak eksperyans lang yo.</p>
-    </div>
-    <div class="pillars-grid">
-      <div class="pillar"><h3 data-kw="Revize repons Kreyòl AI" data-fr="Réviser les réponses de l'IA créole" data-en="Review Kreyòl AI responses">Revize repons Kreyòl AI</h3></div>
-      <div class="pillar"><h3 data-kw="Soumèt ka tès kiltirèl" data-fr="Soumettre des cas de test culturels" data-en="Submit cultural test cases">Soumèt ka tès kiltirèl</h3></div>
-      <div class="pillar"><h3 data-kw="Montre yon pwojè" data-fr="Présenter un projet" data-en="Showcase a project">Montre yon pwojè</h3></div>
-      <div class="pillar"><h3 data-kw="Òganize yon atelye" data-fr="Animer un atelier" data-en="Host a workshop">Òganize yon atelye</h3></div>
-      <div class="pillar"><h3 data-kw="Bay resous lang" data-fr="Contribuer des ressources linguistiques" data-en="Contribute language resources">Bay resous lang</h3></div>
-    </div>
-    <div style="text-align:center; margin-top: 30px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-      <a href="community.html" class="btn btn-primary btn-lg" data-kw="Antre nan Kominote a" data-fr="Rejoindre la communauté" data-en="Join the Community">Antre nan Kominote a</a>
-      <a href="community.html" class="btn btn-ghost btn-lg" data-kw="Vin yon Kontribitè" data-fr="Devenir contributeur" data-en="Become a Contributor">Vin yon Kontribitè</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SERVICES FOR ORGANISATIONS ===================== -->
-<section style="padding: clamp(60px,8vw,90px) 0; border-top:1px solid var(--line-2);">
-  <div class="container">
-    <div style="text-align:center; max-width: 700px; margin: 0 auto 44px;">
-      <div class="eyebrow" style="justify-content:center;" data-kw="Pou lekòl, ONG, biznis, ak ekip AI" data-fr="Pour écoles, ONG, entreprises et équipes IA" data-en="For schools, NGOs, businesses, and AI teams">Pou lekòl, ONG, biznis, ak ekip AI</div>
-      <h2 style="margin-top: 14px;" data-kw="Fè AI itil, serye, ak aksesib an Kreyòl." data-fr="Rendez l'IA utile, fiable et accessible en créole." data-en="Make AI useful, trustworthy, and accessible in Haitian Creole.">Fè AI itil, serye, ak aksesib an Kreyòl.</h2>
-    </div>
-    <div class="pillars-grid g4">
-      <div class="pillar">
-        <h3 data-kw="Odit Modèl Kreyòl AI" data-fr="Audit de modèle Kreyòl AI" data-en="Kreyòl AI Model Audit">Odit Modèl Kreyòl AI</h3>
-        <p data-kw="Evalye presizyon lang, enpòtans kiltirèl, fyabilite, ak pèfòmans domèn." data-fr="Évaluer la précision linguistique, la pertinence culturelle, la fiabilité et la performance par domaine." data-en="Evaluate language accuracy, cultural relevance, reliability, and domain performance.">Evalye presizyon lang, enpòtans kiltirèl, fyabilite, ak pèfòmans domèn.</p>
-      </div>
-      <div class="pillar">
-        <h3 data-kw="Fòmasyon &amp; Atelye AI" data-fr="Formation &amp; ateliers IA" data-en="AI Training &amp; Workshops">Fòmasyon &amp; Atelye AI</h3>
-        <p data-kw="Bay ekip yo konpetans AI pratik an Kreyòl, Angle, oswa Franse." data-fr="Dotez les équipes de compétences IA pratiques en créole, anglais ou français." data-en="Equip teams with practical AI skills in Kreyòl, English, or French.">Bay ekip yo konpetans AI pratik an Kreyòl, Angle, oswa Franse.</p>
-      </div>
-      <div class="pillar">
-        <h3 data-kw="Aplikasyon Workflow AI" data-fr="Implémentation de workflows IA" data-en="AI Workflow Implementation">Aplikasyon Workflow AI</h3>
-        <p data-kw="Amelyore rapò, rechèch dokiman, sèvis kliyan, ak pwosesis administratif." data-fr="Améliorez les rapports, la recherche documentaire, le service client et les processus administratifs." data-en="Improve reporting, document search, customer support, and admin processes.">Amelyore rapò, rechèch dokiman, sèvis kliyan, ak pwosesis administratif.</p>
-      </div>
-      <div class="pillar">
-        <h3 data-kw="Patenarya Rechèch &amp; Kominote" data-fr="Partenariats recherche &amp; communauté" data-en="Research &amp; Community Partnerships">Patenarya Rechèch &amp; Kominote</h3>
-        <p data-kw="Ko-devlope evalyasyon, done, pwogram aprantisaj, oswa gwoup patwone." data-fr="Co-développez des évaluations, jeux de données, programmes d'apprentissage ou cohortes sponsorisées." data-en="Co-develop evaluations, datasets, learning programmes, or sponsored cohorts.">Ko-devlope evalyasyon, done, pwogram aprantisaj, oswa gwoup patwone.</p>
-      </div>
-    </div>
-    <div style="text-align:center; margin-top: 30px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-      <a href="consulting.html#contact" class="btn btn-primary btn-lg" data-kw="Diskite Pwojè ou" data-fr="Discuter de votre projet" data-en="Discuss Your Project">Diskite Pwojè ou</a>
-      <a href="consulting.html#contact" class="btn btn-ghost btn-lg" data-kw="Mande yon Odit Modèl" data-fr="Demander un audit de modèle" data-en="Request a Model Audit">Mande yon Odit Modèl</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== FOUNDER & ACCOUNTABILITY ===================== -->
-<section class="mission-band">
-  <div class="narrow" style="text-align:center;">
-    <div class="eyebrow" style="justify-content:center;" data-kw="Responsablite" data-fr="Responsabilité" data-en="Accountability">Responsablite</div>
-    <h2 style="margin-top: 16px;" data-kw="Bati sou lang vivan, AI pratik, ak yon angajman pou inovasyon responsab." data-fr="Bâti sur une langue vivante, une IA pratique et un engagement pour l'innovation responsable." data-en="Built from lived language, practical AI, and a commitment to responsible innovation.">Bati sou lang vivan, AI pratik, ak yon angajman pou inovasyon responsab.</h2>
-    <p style="margin-top: 16px; font-size: 17px; color: var(--ink-2); max-width: 660px; margin-left:auto; margin-right:auto; line-height:1.65;" data-kw="KreyòlAIHub konbine fasilite nan Kreyòl, aplikasyon AI pratik, konsepsyon aprantisaj, ak konstriksyon kominote. Travay nou gide pa transparans, revizyon moun, respè kiltirèl, responsablite done, ak itilite ki mezirab." data-fr="KreyòlAIHub combine la maîtrise du créole, l'implémentation pratique de l'IA, la conception pédagogique et la construction de communauté. Notre travail est guidé par la transparence, la revue humaine, le respect culturel, la responsabilité des données et une utilité mesurable." data-en="KreyòlAIHub combines Haitian Creole fluency, practical AI implementation, learning design, and community building. Our work is guided by transparency, human review, cultural respect, data responsibility, and measurable usefulness.">KreyòlAIHub konbine fasilite nan Kreyòl, aplikasyon AI pratik, konsepsyon aprantisaj, ak konstriksyon kominote. Travay nou gide pa transparans, revizyon moun, respè kiltirèl, responsablite done, ak itilite ki mezirab.</p>
-    <div style="margin-top: 26px;">
-      <a href="about.html" class="btn btn-ghost btn-lg" data-kw="Konsènan KreyòlAIHub" data-fr="À propos de KreyòlAIHub" data-en="About KreyòlAIHub">Konsènan KreyòlAIHub</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== NEWSLETTER (LEAD MAGNET) ===================== -->
-<section class="newsletter" id="newsletter">
-  <div class="container newsletter-inner">
+<!-- 2. FREE COURSE -->
+<section class="h-sec"><div class="h-wrap">
+  <div class="h-course">
     <div>
-      <div class="eyebrow" style="color: var(--navy-deep);" data-kw="Resous gratis" data-fr="Ressource gratuite" data-en="Free resource">Resous gratis</div>
-      <h2 style="margin-top: 14px;" data-kw="Jwenn Pakè Prompt AI an Kreyòl la — gratis." data-fr="Recevez le pack de prompts IA en créole — gratuit." data-en="Get the free Kreyòl AI Prompt Pack.">Jwenn Pakè Prompt AI an Kreyòl la — gratis.</h2>
-      <p data-kw="Antre nan lis Kreyòl AI a pou mizajou chak semèn ak yon pakè prompt ki pare pou itilize an Kreyòl Ayisyen." data-fr="Rejoignez la liste Kreyòl AI pour des mises à jour hebdomadaires et un pack de prompts prêts à l'emploi en créole haïtien." data-en="Join the Kreyòl AI list for weekly updates and a free pack of ready-to-use prompts in Haitian Creole.">Antre nan lis Kreyòl AI a pou mizajou chak semèn ak yon pakè prompt ki pare pou itilize an Kreyòl Ayisyen.</p>
-      <form id="news-form">
-        <input id="news-email" type="email" placeholder="ou@email.com" required="">
-        <button class="btn btn-primary" type="submit" data-kw="Jwenn Pakè AI Gratis la" data-fr="Obtenir le pack IA gratuit" data-en="Get the Free AI Pack">Jwenn Pakè AI Gratis la</button>
+      <h2 data-kw="Aprann AI an Kreyòl, gratis." data-fr="Apprenez l’IA en créole, gratuitement." data-en="Learn AI in Kreyòl, free.">Aprann AI an Kreyòl, gratis.</h2>
+      <p class="h-lead" data-kw="30 leson. Ou kòmanse depi zewo epi ou avanse nan vitès pa w." data-fr="30 leçons. Vous partez de zéro et avancez à votre rythme." data-en="30 lessons. Start from zero and go at your own pace.">30 leson. Ou kòmanse depi zewo epi ou avanse nan vitès pa w.</p>
+    </div>
+    <a class="h-btn h-blue" href="academy.html" data-kw="Kòmanse premye leson an" data-fr="Commencer la première leçon" data-en="Start the first lesson">Kòmanse premye leson an</a>
+  </div>
+  <ol class="h-steps">
+    <li><b data-kw="Baz AI yo" data-fr="Les bases de l’IA" data-en="AI basics">Baz AI yo</b><span data-kw="Kisa AI ye ak kijan li aprann" data-fr="Ce qu’est l’IA et comment elle apprend" data-en="What AI is and how it learns">Kisa AI ye ak kijan li aprann</span></li>
+    <li><b data-kw="Prompt" data-fr="Prompts" data-en="Prompts">Prompt</b><span data-kw="Mande byen pou jwenn bon repons" data-fr="Bien demander pour bien obtenir" data-en="Ask well, get good answers">Mande byen pou jwenn bon repons</span></li>
+    <li><b data-kw="Zouti" data-fr="Outils" data-en="Tools">Zouti</b><span data-kw="Fè AI ede w nan travay chak jou" data-fr="L’IA dans votre travail quotidien" data-en="AI for your everyday work">Fè AI ede w nan travay chak jou</span></li>
+    <li><b data-kw="Pwojè ou" data-fr="Votre projet" data-en="Your project">Pwojè ou</b><span data-kw="Bati l epi resevwa sètifika ou" data-fr="Créez-le et recevez votre certificat" data-en="Build it and get your certificate">Bati l epi resevwa sètifika ou</span></li>
+  </ol>
+</div></section>
+
+<!-- 3. THREE TOOLS -->
+<section class="h-sec"><div class="h-wrap">
+  <h2 data-kw="Twa vwa. Yon sèl lang." data-fr="Trois voix. Une seule langue." data-en="Three voices. One language.">Twa vwa. Yon sèl lang.</h2>
+  <div class="h-rows">
+    <a class="h-row" href="tools.html#lakay"><b>Lakay Pale</b><span data-kw="Yon konvèsasyon natirèl, sou nenpòt sijè." data-fr="Une conversation naturelle, sur tous les sujets." data-en="A natural conversation, on any subject.">Yon konvèsasyon natirèl, sou nenpòt sijè.</span><em data-kw="Pale kounye a" data-fr="Parler maintenant" data-en="Talk now">Pale kounye a</em></a>
+    <a class="h-row" href="grann.html"><b>Grann AI</b><span data-kw="Pwovèb, sajès ak istwa Krik-Krak pou tout fanmi an." data-fr="Proverbes, sagesse et contes Krik-Krak pour toute la famille." data-en="Proverbs, wisdom and Krik-Krak stories for the whole family.">Pwovèb, sajès ak istwa Krik-Krak pou tout fanmi an.</span><em data-kw="Koute yon istwa" data-fr="Écouter une histoire" data-en="Hear a story">Koute yon istwa</em></a>
+    <a class="h-row" href="tools.html#lekol"><b>Lekòl AI</b><span data-kw="Yon pwofesè pasyan ki eksplike devwa etap pa etap." data-fr="Un professeur patient qui explique les devoirs pas à pas." data-en="A patient teacher who explains homework step by step.">Yon pwofesè pasyan ki eksplike devwa etap pa etap.</span><em data-kw="Poze yon kesyon" data-fr="Poser une question" data-en="Ask a question">Poze yon kesyon</em></a>
+  </div>
+</div></section>
+
+<!-- 4. WHAT DO YOU NEED -->
+<section class="h-sec"><div class="h-wrap">
+  <h2 data-kw="Kisa ou bezwen fè jodi a?" data-fr="De quoi avez-vous besoin aujourd’hui ?" data-en="What do you need to do today?">Kisa ou bezwen fè jodi a?</h2>
+  <p class="h-lead" data-kw="Chwazi youn. Egzanp la ap parèt nan bwat AI a." data-fr="Choisissez. L’exemple apparaît dans la boîte IA." data-en="Pick one. The example appears in the AI box.">Chwazi youn. Egzanp la ap parèt nan bwat AI a.</p>
+  <div class="h-needs">
+    <button type="button" class="h-need" data-try="email" data-ex="work"><b data-kw="Travay" data-fr="Travail" data-en="Work">Travay</b><span data-kw="Mande patwon mwen yon jou konje" data-fr="Demander un jour de congé à mon patron" data-en="Ask my boss for a day off">Mande patwon mwen yon jou konje</span><i data-kw="Eseye l" data-fr="Essayer" data-en="Try it">Eseye l</i></button>
+    <button type="button" class="h-need" data-try="explain" data-ex="school"><b data-kw="Lekòl" data-fr="École" data-en="School">Lekòl</b><span data-kw="Eksplike pitit mwen sa yon fraksyon ye" data-fr="Expliquer une fraction à mon enfant" data-en="Explain a fraction to my child">Eksplike pitit mwen sa yon fraksyon ye</span><i data-kw="Eseye l" data-fr="Essayer" data-en="Try it">Eseye l</i></button>
+    <button type="button" class="h-need" data-try="paper" data-ex="letter"><b data-kw="Papye" data-fr="Papiers" data-en="Papers">Papye</b><span data-kw="Konprann yon lèt lekòl la voye" data-fr="Comprendre une lettre de l’école" data-en="Understand a letter from school">Konprann yon lèt lekòl la voye</span><i data-kw="Eseye l" data-fr="Essayer" data-en="Try it">Eseye l</i></button>
+    <button type="button" class="h-need" data-try="email" data-ex="shop"><b data-kw="Biznis" data-fr="Business" data-en="Business">Biznis</b><span data-kw="Reponn yon kliyan ki mande yon pri" data-fr="Répondre à un client qui demande un prix" data-en="Reply to a customer asking for a price">Reponn yon kliyan ki mande yon pri</span><i data-kw="Eseye l" data-fr="Essayer" data-en="Try it">Eseye l</i></button>
+  </div>
+</div></section>
+
+<!-- 5. ORGANISATIONS -->
+<section class="h-sec"><div class="h-wrap"><div class="h-org">
+  <div>
+    <h2 data-kw="Yon atelye AI an Kreyòl pou ekip ou" data-fr="Un atelier IA en créole pour votre équipe" data-en="An AI workshop in Kreyòl for your team">Yon atelye AI an Kreyòl pou ekip ou</h2>
+    <p class="h-lead" data-kw="Pou lekòl, legliz, biznis ak òganizasyon. Ekip ou ap aprann sèvi ak AI nan travay yo fè chak jou." data-fr="Pour les écoles, églises, entreprises et associations. Votre équipe apprend à utiliser l’IA dans son travail quotidien." data-en="For schools, churches, businesses and organisations. Your team learns to use AI in its everyday work.">Pou lekòl, legliz, biznis ak òganizasyon. Ekip ou ap aprann sèvi ak AI nan travay yo fè chak jou.</p>
+  </div>
+  <a class="h-btn h-white" href="consulting.html#contact" data-kw="Mande yon atelye" data-fr="Demander un atelier" data-en="Request a workshop">Mande yon atelye</a>
+</div></div></section>
+
+<!-- 6. ABOUT (no name, no photo) -->
+<section class="h-sec"><div class="h-wrap h-made">
+  <picture><img src="assets/robot-head.webp" alt="" width="600" height="750" loading="lazy"></picture>
+  <div>
+    <h2 data-kw="Fèt pou Ayiti. Pare pou mond lan." data-fr="Fait pour Haïti. Prêt pour le monde." data-en="Made for Haiti. Ready for the world.">Fèt pou Ayiti. Pare pou mond lan.</h2>
+    <p class="h-lead" data-kw="KreyòlAIHub la pou lang nou pa rete dèyè nan epòk AI a, ni an Ayiti ni nan dyaspora a." data-fr="KreyòlAIHub existe pour que notre langue ne reste pas en arrière à l’ère de l’IA, en Haïti comme dans la diaspora." data-en="KreyòlAIHub is here so our language is not left behind in the age of AI, in Haiti or in the diaspora.">KreyòlAIHub la pou lang nou pa rete dèyè nan epòk AI a, ni an Ayiti ni nan dyaspora a.</p>
+    <ul class="h-facts">
+      <li><b>5</b><span data-kw="kou" data-fr="cours" data-en="courses">kou</span></li><li><b>60</b><span data-kw="leson" data-fr="leçons" data-en="lessons">leson</span></li><li><b>3</b><span data-kw="zouti AI" data-fr="outils IA" data-en="AI tools">zouti AI</span></li><li><b>3</b><span data-kw="lang" data-fr="langues" data-en="languages">lang</span></li>
+    </ul>
+    <a class="h-btn h-line" href="about.html" data-kw="Konnen plis sou nou" data-fr="En savoir plus" data-en="More about us">Konnen plis sou nou</a>
+  </div>
+</div></section>
+
+<!-- 7. QUESTIONS -->
+<section class="h-sec"><div class="h-wrap">
+  <h2 data-kw="Kesyon moun poze" data-fr="Questions fréquentes" data-en="Common questions">Kesyon moun poze</h2>
+  <div class="h-faq">
+    <details><summary data-kw="Èske li gratis?" data-fr="Est-ce gratuit ?" data-en="Is it free?">Èske li gratis?</summary><p data-kw="Wi. Ou ka eseye AI a san enskripsyon. Kou yo ak twa zouti yo gratis tou." data-fr="Oui. Vous pouvez essayer l’IA sans inscription. Les cours et les trois outils sont gratuits aussi." data-en="Yes. You can try the AI without signing up. The courses and the three tools are free too.">Wi. Ou ka eseye AI a san enskripsyon. Kou yo ak twa zouti yo gratis tou.</p></details>
+    <details><summary data-kw="Èske m dwe konn AI deja?" data-fr="Dois-je déjà connaître l’IA ?" data-en="Do I need to know AI already?">Èske m dwe konn AI deja?</summary><p data-kw="Non. Premye leson an kòmanse depi zewo, an Kreyòl senp." data-fr="Non. La première leçon part de zéro, en créole simple." data-en="No. The first lesson starts from zero, in simple Kreyòl.">Non. Premye leson an kòmanse depi zewo, an Kreyòl senp.</p></details>
+    <details><summary data-kw="Èske AI a ka fè erè?" data-fr="L’IA peut-elle se tromper ?" data-en="Can the AI make mistakes?">Èske AI a ka fè erè?</summary><p data-kw="Wi. Toujou verifye non, dat ak chif. Pou sante, lajan oswa imigrasyon, pale ak yon pwofesyonèl kalifye." data-fr="Oui. Vérifiez toujours les noms, les dates et les chiffres. Pour la santé, l’argent ou l’immigration, parlez à un professionnel qualifié." data-en="Yes. Always check names, dates and numbers. For health, money or immigration, speak to a qualified professional.">Wi. Toujou verifye non, dat ak chif. Pou sante, lajan oswa imigrasyon, pale ak yon pwofesyonèl kalifye.</p></details>
+    <details><summary data-kw="Kote mesaj mwen ekri yo ale?" data-fr="Où vont mes messages ?" data-en="Where do my messages go?">Kote mesaj mwen ekri yo ale?</summary><p data-kw="Yo ale nan Claude, AI konpayi Anthropic la, pou l ka reponn ou. Pa mete enfòmasyon prive. <a href='privacy.html'>Li règ vi prive nou yo</a>." data-fr="Ils sont envoyés à Claude, l’IA de la société Anthropic, pour obtenir la réponse. N’écrivez pas d’informations privées. <a href='privacy.html'>Lire notre politique de confidentialité</a>." data-en="They go to Claude, the AI made by the company Anthropic, so it can answer you. Do not enter private information. <a href='privacy.html'>Read our privacy policy</a>.">Yo ale nan Claude, AI konpayi Anthropic la, pou l ka reponn ou. Pa mete enfòmasyon prive. <a href='privacy.html'>Li règ vi prive nou yo</a>.</p></details>
+  </div>
+</div></section>
+
+<!-- 8. STAY IN TOUCH -->
+<section class="h-sec"><div class="h-wrap">
+  <h2 data-kw="Rete konekte ak nou" data-fr="Restons en contact" data-en="Stay in touch">Rete konekte ak nou</h2>
+  <div class="h-touch">
+    <div>
+      <h3 data-kw="Kominote WhatsApp la" data-fr="La communauté WhatsApp" data-en="The WhatsApp community">Kominote WhatsApp la</h3>
+      <p data-kw="Poze kesyon, pataje sa w ap aprann, epi rankontre lòt Ayisyen k ap sèvi ak AI." data-fr="Posez vos questions, partagez ce que vous apprenez et rencontrez d’autres Haïtiens qui utilisent l’IA." data-en="Ask questions, share what you learn, and meet other Haitians using AI.">Poze kesyon, pataje sa w ap aprann, epi rankontre lòt Ayisyen k ap sèvi ak AI.</p>
+      <a class="h-btn h-blue" href="https://chat.whatsapp.com/D7mw1aElRMgGAezQRhU2Ni" target="_blank" rel="noopener" data-kw="Rejwenn gwoup la" data-fr="Rejoindre le groupe" data-en="Join the group">Rejwenn gwoup la</a>
+    </div>
+    <div id="newsletter">
+      <h3 data-kw="Pakè prompt gratis" data-fr="Pack de prompts gratuit" data-en="Free prompt pack">Pakè prompt gratis</h3>
+      <p data-kw="Kite imèl ou pou resevwa pakè a ak nouvèl KreyòlAIHub." data-fr="Laissez votre email pour recevoir le pack et les nouvelles de KreyòlAIHub." data-en="Leave your email to receive the pack and KreyòlAIHub news.">Kite imèl ou pou resevwa pakè a ak nouvèl KreyòlAIHub.</p>
+      <form class="h-news" id="news-form">
+        <input type="email" id="news-email" required autocomplete="email" placeholder="ou@email.com" aria-label="Email">
+        <button type="submit" class="h-btn h-line" data-kw="Voye pakè a ban mwen" data-fr="Recevoir le pack" data-en="Send me the pack">Voye pakè a ban mwen</button>
       </form>
-      <div id="news-msg" style="display:none; margin-top:14px; padding:12px 16px; border-radius:12px; background:rgba(10,9,8,0.14); color:var(--bg); font-family:'Poppins'; font-weight:700; font-size:14px;" data-kw="✓ Mèsi! Nou resevwa imèl ou. N ap voye pakè a ba ou." data-fr="✓ Merci ! Nous avons reçu votre email. Nous vous enverrons le pack." data-en="✓ Thanks! We got your email. We will send you the pack.">✓ Mèsi! Nou resevwa imèl ou. N ap voye pakè a ba ou.</div>
-    </div>
-    <div class="pic" aria-hidden="true">
-      <div><img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'></div><div class="big">AI</div><div>🚀</div>
-      <div>📚</div><div>💼</div><div>🤖</div>
-      <div>🎨</div><div>🎙️</div><div>$</div>
+      <p id="news-msg" role="status" style="display:none;color:#7FE9FF" data-kw="Nou resevwa imèl ou. N ap voye pakè a ba ou." data-fr="Nous avons reçu votre email. Nous vous enverrons le pack." data-en="We got your email. We will send you the pack.">Nou resevwa imèl ou. N ap voye pakè a ba ou.</p>
     </div>
   </div>
-</section>
-
-<!-- ===================== FINAL CONVERSION ===================== -->
-<section style="padding: clamp(70px,9vw,110px) 0; text-align:center; border-top:1px solid var(--line-2);">
-  <div class="narrow">
-    <div class="eyebrow" style="justify-content:center;" data-kw="Ann bati l ansanm" data-fr="Construisons-le ensemble" data-en="Let's build it together">Ann bati l ansanm</div>
-    <h2 style="margin-top: 16px;" data-kw="Kreyòl Ayisyen fè pati avni AI a. Ede bati l." data-fr="Le créole haïtien a sa place dans l'avenir de l'IA. Aidez à le construire." data-en="Haitian Creole belongs in the future of AI. Help build it.">Kreyòl Ayisyen fè pati avni AI a. Ede bati l.</h2>
-    <p style="margin-top: 16px; font-size: 18px; color: var(--ink-2); max-width: 620px; margin-left:auto; margin-right:auto; line-height:1.65;" data-kw="Aprann konpetans pratik. Teste teknoloji a. Pataje konesans ou. Kreye zouti ak opòtinite ki sèvi Ayisyen toupatou." data-fr="Apprenez des compétences pratiques. Testez la technologie. Partagez votre savoir. Créez des outils et des opportunités qui servent les Haïtiens partout." data-en="Learn practical skills. Test the technology. Share your knowledge. Create tools and opportunities that serve Haitians worldwide.">Aprann konpetans pratik. Teste teknoloji a. Pataje konesans ou. Kreye zouti ak opòtinite ki sèvi Ayisyen toupatou.</p>
-    <div style="margin-top: 28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-      <a href="#demo" class="btn btn-primary btn-lg" data-kw="Eseye AI an Kreyòl — Gratis" data-fr="Essayez l'IA en créole — Gratuit" data-en="Try AI in Kreyòl — Free">Eseye AI an Kreyòl — Gratis</a>
-      <a href="community.html" class="btn btn-ghost btn-lg" data-kw="Antre nan Kominote a" data-fr="Rejoindre la communauté" data-en="Join the Community">Antre nan Kominote a</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== HAITI MISSION ===================== -->
-<section class="mission-band" id="about">
-  <div class="narrow" style="text-align:center;">
-    <div class="eyebrow" style="justify-content:center;" data-kw="Misyon nou" data-fr="Notre mission" data-en="Our mission">Misyon nou</div>
-    <h2 style="margin-top: 16px;" data-kw="Fèt pou Ayiti. <span class='accent'>Pare pou mond lan.</span>" data-fr="Conçu pour Haïti. <span class='accent'>Prêt pour le monde.</span>" data-en="Built for Haiti. <span class='accent'>Ready for the world.</span>">Fèt pou Ayiti. <span class="accent">Pare pou mond lan.</span></h2>
-    <p style="margin-top: 16px; font-size: 18px; color: var(--ink-2); max-width: 640px; margin-left:auto; margin-right:auto; line-height:1.65;" data-kw="N ap kreye aksè AI, edikasyon, ak zouti ki ede Ayisyen aprann pi vit, bati pi entelijan, epi konpetisyone sou nivo mondyal." data-fr="Nous créons un accès à l'IA, une éducation et des outils qui aident les Haïtiens à apprendre plus vite, à construire plus intelligemment et à rivaliser à l'échelle mondiale." data-en="We're creating AI access, education, and tools that help Haitians learn faster, build smarter, and compete globally.">N ap kreye aksè AI, edikasyon, ak zouti ki ede Ayisyen aprann pi vit, bati pi entelijan, epi konpetisyone sou nivo mondyal.</p>
-    <div style="margin-top: 28px;">
-      <a href="academy.html" class="btn btn-primary btn-lg" data-kw="Kòmanse Akademi an" data-fr="Commencer l'Académie" data-en="Start the Academy">Kòmanse Akademi an</a>
-    </div>
-  </div>
-</section>
-
+</div></section>
+<div class="h-end"></div>
+</main>
 <div id="footer-mount"></div>
-
 <script src="config.js"></script>
 <script src="partials.js"></script>
-<script src="image-slot.js"></script>
 <script>
-/* ── Academy journey: checkbox progress meter persisted to localStorage ── */
-(function(){
-  var KEY = 'kah_journey_v1';
-  var bar = document.getElementById('academy-bar');
-  var pctEl = document.getElementById('academy-pct');
-  if (!bar) return;
-  var boxes = [].slice.call(document.querySelectorAll('.wk-checklist input[type="checkbox"]'));
-  if (!boxes.length) return;
-
-  var saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  boxes.forEach(function(b){ if (saved[b.id]) b.checked = true; });
-
-  function recalc(save){
-    var done = boxes.filter(function(b){ return b.checked; }).length;
-    var pct = Math.round(done / boxes.length * 100);
-    bar.value = pct;
-    if (pctEl) pctEl.textContent = pct + '%';
-    // light up each week's milestone badge once all its items are checked
-    document.querySelectorAll('.week-card[data-week]').forEach(function(card){
-      var ins = card.querySelectorAll('input[type="checkbox"]');
-      var all = ins.length > 0 && [].every.call(ins, function(i){ return i.checked; });
-      card.classList.toggle('complete', all);
-    });
-    if (save){
-      var st = {};
-      boxes.forEach(function(b){ if (b.checked) st[b.id] = 1; });
-      try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
-    }
-  }
-  boxes.forEach(function(b){ b.addEventListener('change', function(){ recalc(true); }); });
-  recalc(false);
-})();
-</script>
-<script>
-/* ── Hero 3D: cursor-driven tilt on the Citadelle⇆AI-hub card + Nèg Mawon parallax ── */
-(function(){
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return; // skip on touch
-  var wrap = document.getElementById('hero3dWrap');
-  var card = document.getElementById('hero3d');
-  var neg  = document.querySelector('.neg-mawon');
-  if (!wrap || !card) return;
-  var raf = null, rx = 4, ry = -9;
-  function onMove(e){
-    var r = wrap.getBoundingClientRect();
-    var px = (e.clientX - r.left) / r.width  - 0.5;   // -0.5 … 0.5
-    var py = (e.clientY - r.top)  / r.height - 0.5;
-    ry = -9 + px * 18;       // sweep left/right
-    rx = 4  - py * 12;       // tip up/down
-    if (neg) neg.style.transform = 'translate(' + (px * -20).toFixed(1) + 'px,' + (py * -14).toFixed(1) + 'px)';
-    if (!raf) raf = requestAnimationFrame(apply);
-  }
-  function apply(){ raf = null; card.style.setProperty('--ry', ry.toFixed(2) + 'deg'); card.style.setProperty('--rx', rx.toFixed(2) + 'deg'); }
-  function reset(){ card.style.setProperty('--ry', '-9deg'); card.style.setProperty('--rx', '4deg'); if (neg) neg.style.transform = ''; }
-  wrap.addEventListener('mousemove', onMove);
-  wrap.addEventListener('mouseleave', reset);
-})();
-</script>
-<script>
-/* ── AI Playground ── streams a result from the Kreyòl worker ── */
+/* ── AI box ── */
 (function(){
   function cfg(k,d){ return (window.KAH_CONFIG && window.KAH_CONFIG[k]) || d; }
-  var WORKER = cfg('WORKER_URL', 'https://kreyolaihubproxy.kreyolaihub.workers.dev');
-  var MODEL  = cfg('MODEL', 'claude-haiku-4-5-20251001');
-  var DEMO_MODEL = 'claude-sonnet-5';   // same model as Grann, Lakay Pale and Lekòl AI: better Kreyòl
-  var TASKS = {
-    translate: "You are a precise translator. Translate the user's text into natural, fluent Haitian Creole (Kreyòl Ayisyen). Output only the translation, nothing else.",
-    email:     "You are a writing assistant. From the user's notes, write one clear, professional email in the same language as the notes (default Haitian Creole). Include a subject line. Keep it concise.",
-    summarize: "Summarize the user's text into 3–5 short, clear bullet points in Haitian Creole (Kreyòl Ayisyen).",
-    explain:   "Explain the user's topic simply and warmly in Haitian Creole (Kreyòl Ayisyen), as if to a curious beginner. Use short sentences."
-  };
+  var WORKER = cfg('WORKER_URL', 'https://kreyolaihub2.kreyolaihub.workers.dev').replace(/\/$/, '');
+  var MODEL = 'claude-sonnet-5';   // same model as Grann, Lakay Pale and Lekòl AI: better Kreyòl
   // How to write good Kreyòl. Added to every demo task that answers in Kreyòl.
   var KREYOL = "\n\nKREYÒL RULES (follow strictly):\n" +
     "- Write the way Haitians really speak, with the official Haitian Creole spelling. Never translate word for word from English or French.\n" +
@@ -1760,171 +326,143 @@
     "'The shop opens at nine on Saturday.' = 'Boutik la louvri a nevè samdi.'\n" +
     "'I have an appointment tomorrow at 2:30.' = 'Mwen gen yon randevou demen a dezè edmi.'\n" +
     "'Please call me back on Monday morning.' = 'Tanpri rele m tounen lendi maten.'";
-  // Shown when the AI cannot answer. Never show a made-up answer here.
-  var FAIL = {
-    kw: 'AI a pa disponib kounye a. Eseye ankò pita.',
-    fr: "L'IA n'est pas disponible pour le moment. Réessayez plus tard.",
-    en: 'The AI is not available right now. Please try again later.'
+  var TASKS = {
+    translate: "You are a precise translator. If the text is not in Haitian Creole, translate it into natural, fluent Haitian Creole (Kreyòl Ayisyen). If it is already in Haitian Creole, translate it into @LANG@. Output only the translation, nothing else.",
+    email:     "You are a writing assistant. From the user's notes, write one short, clear and polite message they can send. Write it in the language they ask for; if they ask for none, use Haitian Creole. Use square brackets for any detail that is missing. Output only the message.",
+    explain:   "You are a patient teacher. Explain the user's homework question or topic simply in Haitian Creole, step by step, with one example from everyday Haitian life. Use short sentences. Do not invent dates, names or numbers. If you are not sure, say so.",
+    paper:     "The user pastes the text of a letter or document. Explain it in simple Haitian Creole in three short parts: 'Sa papye a di', 'Sa pou ou fè', and 'Dat ak chif enpòtan'. Use only what is in the text. If something is unclear, say so. Do not give legal, medical or financial advice. For a serious or official letter, tell the user to check with a qualified person."
   };
-  var STATE = {
-    ready:     { kw:'ESTATI · PARE', fr:'STATUT · PRÊT', en:'STATUS · READY' },
-    streaming: { kw:'ESTATI · AP JENERE', fr:'STATUT · GÉNÉRATION', en:'STATUS · STREAMING' }
+  var PLAIN = "\n\nWrite plain text. No headings with #, no tables, no Markdown.";
+  var TXT = {
+    hint: {
+      translate: { kw:'Ki tèks ou vle tradui?', fr:'Quel texte voulez-vous traduire ?', en:'What text do you want to translate?' },
+      email:     { kw:'Kisa ou bezwen ekri?', fr:'Que voulez-vous écrire ?', en:'What do you need to write?' },
+      explain:   { kw:'Sou ki devwa ou bezwen èd?', fr:'Pour quel devoir avez-vous besoin d’aide ?', en:'What homework do you need help with?' },
+      paper:     { kw:'Kole tèks papye a isit la.', fr:'Collez le texte du document ici.', en:'Paste the text of the paper here.' }
+    },
+    ex: {
+      translate: { kw:'Please arrive 15 minutes early and bring your passport.', fr:'Merci d’arriver 15 minutes en avance avec votre passeport.', en:'Please arrive 15 minutes early and bring your passport.' },
+      work:   { kw:'Yon mesaj pou mande patwon mwen yon jou konje vandredi', fr:'Un message en français pour demander à mon patron un jour de congé vendredi', en:'A message in English asking my boss for Friday off' },
+      shop:   { kw:'Yon mesaj pou reponn yon kliyan ki mande konbyen yon gato anivèsè koute', fr:'Une réponse en français à un client qui demande le prix d’un gâteau d’anniversaire', en:'A reply in English to a customer asking the price of a birthday cake' },
+      school: { kw:'Kisa yon fraksyon ye?', fr:'Qu’est-ce qu’une fraction ?', en:'What is a fraction?' },
+      letter: { kw:'Dear parent, a school conference is planned for March 12 at 4:30 PM in room 8. Please confirm by March 5.', fr:'Cher parent, une réunion est prévue le 12 mars à 16 h 30, salle 8. Merci de confirmer avant le 5 mars.', en:'Dear parent, a school conference is planned for March 12 at 4:30 PM in room 8. Please confirm by March 5.' }
+    },
+    wait: { kw:'Repons AI a ap parèt isit la.', fr:'La réponse de l’IA apparaîtra ici.', en:'The AI answer will appear here.' },
+    busy: { kw:'AI a ap travay…', fr:'L’IA travaille…', en:'The AI is working…' },
+    fail: { kw:'AI a pa disponib kounye a. Eseye ankò pita.', fr:"L'IA n'est pas disponible pour le moment. Réessayez plus tard.", en:'The AI is not available right now. Please try again later.' },
+    copied: { kw:'Li kopye', fr:'Copié', en:'Copied' },
+    copy: { kw:'Kopye', fr:'Copier', en:'Copy' },
+    listen: { kw:'Kanpe', fr:'Arrêter', en:'Stop' },
+    speak: { kw:'Pale', fr:'Parler', en:'Speak' },
+    hear: { kw:'Mwen pa tande anyen. Eseye ankò.', fr:'Je n’ai rien entendu. Réessayez.', en:'I did not hear anything. Try again.' },
+    voiceBusy: { kw:'M ap ekri sa ou di a…', fr:'Transcription en cours…', en:'Writing what you said…' },
+    voiceFail: { kw:'Vwa a pa disponib kounye a. Ekri mesaj ou pito.', fr:'La voix n’est pas disponible. Écrivez votre message.', en:'Voice is not available right now. Please type your message.' },
+    noMic: { kw:'Mikwofòn nan fèmen. Bay pèmisyon oswa ekri mesaj ou.', fr:'Le micro est bloqué. Autorisez-le ou écrivez votre message.', en:'The microphone is blocked. Allow it or type your message.' }
   };
-  function lang(){ return (window.kahLang && window.kahLang()) || 'kw'; }
+  var FIRST = { translate:'translate', email:'work', explain:'school', paper:'letter' };
+  var $ = function(id){ return document.getElementById(id); };
+  var ta = $('playground-input'), out = $('playground-output'), run = $('playground-run'), after = $('pg-after'), mic = $('mic-btn');
+  var tabs = [].slice.call(document.querySelectorAll('.h-tab'));
+  var task = 'translate', answer = '', busy = false;
+  function L(){ return (window.kahLang && window.kahLang()) || 'kw'; }
+  function s(o){ return o[L()] || o.kw; }
+  function say(text, quiet){ out.textContent = text; out.classList.toggle('wait', !!quiet); }
+  function clearAnswer(){ answer = ''; after.classList.remove('on'); say(s(TXT.wait), true); }
 
-  var task  = 'translate';
-  var out   = document.getElementById('playground-output');
-  var ta    = document.getElementById('playground-input');
-  var run   = document.getElementById('playground-run');
-  var panel = document.getElementById('playground-panel');
-  var state = document.getElementById('pg-state');
-  if (!out || !ta || !run) return;
-  var chips = document.querySelectorAll('.pg-chip');
-  function setState(k){ if (state) state.textContent = STATE[k][lang()] || STATE[k].en; }
-
-  chips.forEach(function(c){
-    c.addEventListener('click', function(){
-      chips.forEach(function(x){ x.classList.remove('active'); });
-      c.classList.add('active');
-      task = c.getAttribute('data-task');
-      ta.focus();
+  function pick(name){
+    task = name;
+    tabs.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.task === name)); });
+    $('pg-hint').textContent = s(TXT.hint[name]);
+    ta.placeholder = s(TXT.ex[FIRST[name]]);
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ if (busy) return; pick(b.dataset.task); clearAnswer(); }); });
+  $('pg-example').addEventListener('click', function(){ ta.value = s(TXT.ex[FIRST[task]]); ta.focus(); });
+  document.querySelectorAll('.h-need').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (busy) return;
+      pick(b.dataset.try); clearAnswer(); ta.value = s(TXT.ex[b.dataset.ex]);
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      $('demo').scrollIntoView({ behavior: calm ? 'instant' : 'smooth', block: 'start' });
+      run.focus({ preventScroll: true });
     });
   });
+  document.addEventListener('langchange', function(){ pick(task); if (!answer && !busy) say(s(TXT.wait), true); });
 
-  function typewriter(text, done){
-    out.textContent = '';
-    var i = 0, step = Math.max(1, Math.round(text.length / 140));
-    (function tick(){
-      if (i <= text.length){
-        out.textContent = text.slice(0, i);
-        i += step;
-        out.scrollTop = out.scrollHeight;
-        requestAnimationFrame(tick);
-      } else {
-        out.textContent = text;
-        if (done) done();
-      }
-    })();
+  function show(text){
+    answer = text; say(text);
+    $('pg-share').href = 'https://wa.me/?text=' + encodeURIComponent(text.slice(0, 1500) + '\n\nhttps://kreyolaihub.com');
+    $('pg-fix').href = 'mailto:kreyolaihub@gmail.com?subject=' + encodeURIComponent('Koreksyon Kreyòl') +
+      '&body=' + encodeURIComponent('Repons AI a:\n' + text.slice(0, 1200) + '\n\nMen kijan pou l ye:\n');
+    after.classList.add('on');
   }
+  async function refusal(res){ return window.kahAiError ? await window.kahAiError(res) : ''; }
 
   async function go(){
     var input = ta.value.trim();
+    if (busy) return;
     if (!input){ ta.focus(); return; }
-    run.disabled = true; var label = run.textContent; run.textContent = '…';
-    if (panel) panel.classList.add('is-streaming');
-    setState('streaming');
-    // mock "generating" visual — skeleton shimmer in the dashboard panel
-    out.innerHTML = '<span class="pg-skel"><b></b><b></b><b></b><b></b></span>';
-    var finish = function(){ if (panel) panel.classList.remove('is-streaming'); setState('ready'); run.disabled = false; run.textContent = label; };
+    busy = true; run.disabled = true; answer = ''; after.classList.remove('on'); say(s(TXT.busy), true);
     try {
-      var res = await fetch(WORKER, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: DEMO_MODEL, max_tokens: 1000, system: TASKS[task] + KREYOL, messages: [{ role:'user', content: input }] })
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      var data = await res.json();
-      var reply = Array.isArray(data.content) ? data.content.map(function(c){ return c.text || ''; }).join('').trim()
-                : (data.text || data.completion || '');
-      if (!reply) reply = FAIL[lang()] || FAIL.kw;
-      // small beat so the skeleton reads as "generating", then stream in
-      setTimeout(function(){ typewriter(reply, finish); }, 280);
-    } catch (e){
-      setTimeout(function(){ typewriter(FAIL[lang()] || FAIL.kw, finish); }, 420);
-    }
+      var system = TASKS[task].replace('@LANG@', L() === 'fr' ? 'French' : 'English') + PLAIN + KREYOL;
+      var res = await fetch(WORKER, { method:'POST', headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ model: MODEL, max_tokens: 1000, system: system, messages: [{ role:'user', content: input }] }) });
+      if (!res.ok){ say(await refusal(res) || s(TXT.fail)); }
+      else {
+        var data = await res.json();
+        var text = Array.isArray(data.content) ? data.content.map(function(c){ return c.text || ''; }).join('').trim() : '';
+        if (text) show(text); else say(s(TXT.fail));
+      }
+    } catch (e){ say(s(TXT.fail)); }
+    busy = false; run.disabled = false;
   }
-
   run.addEventListener('click', go);
-  ta.addEventListener('keydown', function(e){
-    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); go(); }
+  ta.addEventListener('keydown', function(e){ if ((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); go(); } });
+  $('pg-copy').addEventListener('click', function(){
+    var label = this.querySelector('span');
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(answer).then(function(){
+      label.textContent = s(TXT.copied); setTimeout(function(){ label.textContent = s(TXT.copy); }, 1800);
+    }).catch(function(){});
   });
 
-  /* ── Voice input: capture mic permission, show live soundwave ── */
-  (function(){
-    var micBtn = document.getElementById('mic-btn');
-    if (!micBtn) return;
-    var stream = null, recorder = null;
-    var supported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-    if (!supported) { micBtn.disabled = true; micBtn.title = 'Mic not supported'; return; }
-
-    function stop(){
-      micBtn.classList.remove('recording');   // hides the soundwave + stops the amber pulse
-      micBtn.setAttribute('aria-pressed', 'false');
-      try { if (recorder && recorder.state !== 'inactive') recorder.stop(); } catch(e){}
-      if (stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
-      recorder = null;
-    }
-
-    async function start(){
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        micBtn.classList.add('recording');     // CSS keyframes drive the pulsing soundwave
-        micBtn.setAttribute('aria-pressed', 'true');
-        if (window.MediaRecorder){
-          var chunks = [];
-          recorder = new MediaRecorder(stream);
-          recorder.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
-          recorder.onstop = function(){
-            var blob;
-            try { blob = new Blob(chunks, { type: 'audio/webm' }); } catch(e){ return; }
-            window._kahLastRecording = blob;
-            if (blob && blob.size) transcribe(blob);   // → speech-to-text → textarea
-          };
-          recorder.start();
-        }
-        micBtn._timer = setTimeout(stop, 30000); // never leave the mic open silently
-      } catch (err){
-        micBtn.classList.remove('recording');
-        out.textContent = (lang() === 'en'
-          ? '🎙️ Microphone unavailable or permission denied (' + err.name + ').'
-          : lang() === 'fr'
-          ? '🎙️ Micro indisponible ou permission refusée (' + err.name + ').'
-          : '🎙️ Mikwofòn pa disponib oswa pèmisyon refize (' + err.name + ').');
+  /* Voice: record, send to /transcribe, put the words in the box */
+  var stream = null, rec = null, timer = null;
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)) mic.disabled = true;
+  function micLabel(on){ mic.classList.toggle('recording', on); mic.setAttribute('aria-pressed', String(on)); mic.querySelector('span').textContent = s(on ? TXT.listen : TXT.speak); }
+  function stopMic(){
+    clearTimeout(timer); micLabel(false);
+    if (rec && rec.state !== 'inactive') rec.stop();
+    if (stream) stream.getTracks().forEach(function(x){ x.stop(); });
+    stream = rec = null;
+  }
+  async function startMic(){
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e){ say(s(TXT.noMic)); return; }
+    var parts = [], type = '';
+    rec = new MediaRecorder(stream); type = rec.mimeType || 'audio/webm';
+    rec.ondataavailable = function(e){ if (e.data && e.data.size) parts.push(e.data); };
+    rec.onstop = function(){ var b = new Blob(parts, { type: type }); if (b.size) transcribe(b); };
+    rec.start(); micLabel(true); timer = setTimeout(stopMic, 30000);   // never leave the mic open
+  }
+  async function transcribe(blob){
+    mic.disabled = true; after.classList.remove('on'); say(s(TXT.voiceBusy), true);
+    try {
+      var fd = new FormData(); fd.append('file', blob, 'audio.webm'); fd.append('language', { kw:'ht', fr:'fr', en:'en' }[L()] || 'ht');
+      var res = await fetch(WORKER + '/transcribe', { method:'POST', body: fd });
+      if (!res.ok){ say(await refusal(res) || s(TXT.voiceFail)); }
+      else {
+        var text = ((await res.json()).text || '').trim();
+        if (text){ ta.value = (ta.value.trim() + ' ' + text).trim(); say(s(TXT.wait), true); ta.focus(); } else say(s(TXT.hear));
       }
-    }
+    } catch (e){ say(s(TXT.voiceFail)); }
+    mic.disabled = false;
+  }
+  mic.addEventListener('click', function(){ if (rec) stopMic(); else startMic(); });
+  window.addEventListener('pagehide', stopMic);
 
-    // Send the recorded audio to the worker's /transcribe route, drop text in the box.
-    async function transcribe(blob){
-      var langMap = { kw:'ht', fr:'fr', en:'en' };
-      var busyMsg = { kw:'⌛ Ap transkri Kreyòl ou…', fr:'⌛ Transcription en cours…', en:'⌛ Transcribing…' };
-      micBtn.classList.add('busy');
-      var phPrev = ta.getAttribute('placeholder');
-      ta.setAttribute('placeholder', busyMsg[lang()] || busyMsg.kw);
-      try {
-        var fd = new FormData();
-        fd.append('file', blob, 'audio.webm');
-        fd.append('language', langMap[lang()] || 'ht');
-        var res = await fetch(WORKER.replace(/\/$/, '') + '/transcribe', { method:'POST', body: fd });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        var data = await res.json();
-        var text = (data && (data.text || '')).trim();
-        if (text){
-          ta.value = ta.value ? (ta.value.replace(/\s*$/,'') + ' ' + text) : text;
-          ta.focus();
-        } else {
-          out.textContent = (lang()==='en' ? '🎙️ Didn’t catch that — try again.'
-                           : lang()==='fr' ? '🎙️ Je n’ai rien capté — réessayez.'
-                           : '🎙️ Mwen pa tande anyen — eseye ankò.');
-        }
-      } catch (e){
-        out.textContent = (lang()==='en' ? '🎙️ Transcription unavailable right now (' + e.message + ').'
-                         : lang()==='fr' ? '🎙️ Transcription indisponible pour le moment (' + e.message + ').'
-                         : '🎙️ Transkripsyon pa disponib kounye a (' + e.message + ').');
-      } finally {
-        micBtn.classList.remove('busy');
-        if (phPrev != null) ta.setAttribute('placeholder', phPrev);
-      }
-    }
-
-    micBtn.addEventListener('click', function(){
-      clearTimeout(micBtn._timer);
-      if (micBtn.classList.contains('recording')) stop(); else start();
-    });
-    window.addEventListener('beforeunload', stop);
-  })();
+  pick('translate'); clearAnswer();
 })();
 </script>
-
 <script>
   // Newsletter (Kreyòl AI Prompt Pack) signup → your Formspree inbox.
   (function(){
@@ -1942,7 +480,7 @@
       function done(ok){
         if (btn) btn.disabled = false;
         if (ok){ if (msg) msg.style.display = 'block'; f.reset(); }
-        else { alert('Oops — mesaj la pa pati. Eseye ankò.'); }
+        else { alert({kw:'Imèl la pa pati. Eseye ankò.',fr:'L’envoi a échoué. Réessayez.',en:'It did not send. Please try again.'}[(window.kahLang && window.kahLang()) || 'kw']); }
       }
       if (!endpoint) { done(true); return; }
       fetch(endpoint, {
@@ -1953,5 +491,4 @@
     });
   })();
 </script>
-
 </body></html>
