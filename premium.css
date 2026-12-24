@@ -138,5 +138,6 @@ button.k-card{cursor:pointer}
   .kx .footer-grid{grid-template-columns:1fr 1fr;gap:32px 20px}.kx .footer-brand{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.k-slide,.k-card::before,.k-btn{transition:none}.k-box.busy::before{animation:none}}
+.s-hero{overflow-x:clip}
 .s-hero .k-glow{left:74%;width:min(760px,100%);background:radial-gradient(closest-side,rgba(37,99,235,.3),transparent)}
 @media(max-width:480px){.k-tab{font-size:15px;letter-spacing:-.01em}.s-hero .k-glow{left:50%;top:330px!important}}
