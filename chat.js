@@ -90,6 +90,10 @@
     }
   };
 
+  // Spelling the owner wants in every tool.
+  const SPELL = "\n\nÒTOGRAF — toujou ekri: « solèy » (pa « soley »), « tradwi » (pa « tradui »), « p ap » (pa « pap »), « youn », « sonje », « kondui », « eksplike », « AI » (pa « IA »). Pa kite yon repons san fini.";
+  Object.keys(PERSONAS).forEach(k => { PERSONAS[k].system += SPELL; });
+
   // Build a UI handler for every <form class="chat-input" data-bot="X">
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('form.chat-input[data-bot]').forEach(form => {

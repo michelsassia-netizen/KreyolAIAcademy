@@ -67,7 +67,7 @@
     "- Kominote page: a WhatsApp group to learn with other Haitians.\n" +
     "- The AI can make mistakes.\n\n" +
     "KREYÒL\n" +
-    "Write the way Haitians really speak, in the official spelling: 'p ap', 'k ap', 'n ap', 'youn', 'apre sa', 'solèy', 'pri' (never 'prè' for price), 'kondui'. Never translate word for word from French or English.";
+    "Write the way Haitians really speak, in the official spelling: 'p ap', 'k ap', 'n ap', 'youn', 'apre sa', 'solèy', 'tradwi' (never 'tradui'), 'AI' (never 'IA'), 'pri' (never 'prè' for price), 'kondui'. Never translate word for word from French or English.";
 
   var T = {
     title:  { kw:'Asistan KreyòlAIHub', fr:'Assistant KreyòlAIHub', en:'KreyòlAIHub Assistant' },
