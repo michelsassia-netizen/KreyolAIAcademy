@@ -601,13 +601,7 @@
     wrap.innerHTML = QUICK[mode]
       .map(([q, label]) => `<button type="button" data-q="${q.replace(/"/g, '&quot;')}">${label}</button>`)
       .join('');
-    wrap.querySelectorAll('button').forEach(b => {
-      b.addEventListener('click', () => {
-        const input = document.getElementById('grann-input');
-        input.value = b.getAttribute('data-q');
-        document.getElementById('gform').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-      });
-    });
+    // chat.js listens for clicks on these buttons; a second listener here sent every question twice
   }
 
   // Mode switch

@@ -229,11 +229,10 @@ section { padding: clamp(70px, 9vw, 120px) 0; position: relative; }
   text-transform: uppercase; letter-spacing: 0.18em; font-family: var(--font-head);
   font-weight: 700;
 }
-.footer a { color: var(--ink-3); display: block; padding: 6px 0; font-size: 16px; }
+.footer a { color: var(--ink-3); display: block; padding: 6px 0; font-size: 14px; }
 .footer a:hover { color: var(--amber); }
 .footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr 1fr; gap: 36px; }
-.footer-brand p { color: var(--ink-3); font-size: 16px; max-width: 320px; }
-.footer-bottom img { display: inline-block; }
+.footer-brand p { color: var(--ink-3); font-size: 14px; max-width: 320px; }
 .footer-bottom {
   margin-top: 50px; padding-top: 24px;
   border-top: 1px solid var(--line-2);
