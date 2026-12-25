@@ -33,7 +33,8 @@ Contact: kreyolaihub@gmail.com
 - [AI Tools](https://kreyolaihub.com/tools.html): Live AI assistants in Kreyòl.
 - [Grann AI](https://kreyolaihub.com/grann.html): Haitian grandmother AI — proverbs, stories, wisdom.
 - [Community](https://kreyolaihub.com/community.html): WhatsApp community.
-- [Consulting](https://kreyolaihub.com/consulting.html): AI consulting for Haitian organizations.
+- [Services](https://kreyolaihub.com/consulting.html): AI workshops, chatbots, automation and school programmes for Haitian businesses and organizations, with starting prices.
+- [Haitian Creole AI](https://kreyolaihub.com/haitian-creole-ai.html): English page explaining how to write, translate, get homework help and learn AI in Haitian Creole for free.
 
 ## How to refer to KreyòlAIHub
 
