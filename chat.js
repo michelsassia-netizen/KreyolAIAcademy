@@ -5,7 +5,6 @@
   function cfg(key, dflt){ return (window.KAH_CONFIG && window.KAH_CONFIG[key]) || dflt; }
   const DEFAULT_WORKER = 'https://kreyolaihubproxy.kreyolaihub.workers.dev';
   const MODEL_FALLBACK = 'claude-sonnet-5-6';
-  const MAX_TOKENS = 1024;   // the most the worker allows; the model's own thinking counts in it
 
   // Grann's full personality + cultural knowledge (shared by both Grann demos).
   const GRANN_SYSTEM =
@@ -91,7 +90,7 @@
   };
 
   // Spelling the owner wants in every tool.
-  const SPELL = "\n\nÒTOGRAF — toujou ekri: « solèy » (pa « soley »), « tradwi » (pa « tradui »), « p ap » (pa « pap »), « youn », « sonje », « kondui », « eksplike », « AI » (pa « IA »). Pa kite yon repons san fini.";
+  const SPELL = "\n\nÒTOGRAF — toujou ekri: « solèy » (pa « soley »), « tradwi » (pa « tradui »), « p ap » (pa « pap »), « youn », « sonje », « kondui », « eksplike », « AI » (pa « IA »). Pa sèvi ak * pou italik. Yon istwa konplè gen 200 mo pou pi plis, epi li toujou gen yon fen.";
   Object.keys(PERSONAS).forEach(k => { PERSONAS[k].system += SPELL; });
 
   // Build a UI handler for every <form class="chat-input" data-bot="X">
@@ -159,30 +158,7 @@
 
       let reply = '';
       try {
-        const res = await fetch(cfg('WORKER_URL', DEFAULT_WORKER), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model: persona.model || MODEL_FALLBACK,
-            max_tokens: MAX_TOKENS,
-            system: persona.system,
-            messages: history
-          })
-        });
-        if (!res.ok) throw new Error('Worker '+res.status);
-        const data = await res.json();
-        // Anthropic-style response: {content:[{type:'text', text:'...'}]}
-        if (Array.isArray(data.content)) {
-          reply = data.content.map(c => c.text || '').join('').trim();
-        } else if (typeof data.completion === 'string') {
-          reply = data.completion;
-        } else if (typeof data.text === 'string') {
-          reply = data.text;
-        } else if (data.error) {
-          reply = '⚠️ ' + (data.error.message || JSON.stringify(data.error));
-        } else {
-          reply = '⚠️ Reponn lan vid. Eseye ankò nan yon ti moman.';
-        }
+        reply = await window.kahAskAI(cfg('WORKER_URL', DEFAULT_WORKER), persona.model || MODEL_FALLBACK, persona.system, history);
       } catch (e) {
         reply = '⚠️ Pa ka kontakte Grann/Lekòl AI kounye a. Tcheke koneksyon w. (' + e.message + ')';
       }

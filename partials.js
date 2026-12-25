@@ -48,6 +48,7 @@
       const heading = /^\s*#{1,6}\s+/.test(raw);
       let line = raw.replace(/^\s*#{1,6}\s+/, '').replace(/^(\s*)[-*]\s+/, '$1• ');
       if (/^\s*(-{3,}|\*{3,})\s*$/.test(raw)) line = '';
+      line = line.replace(/(^|[^*\w])\*([^\s*][^*]*)\*(?![*\w])/g, '$1$2');
       if (heading) line = '**' + line.replace(/\*\*/g, '') + '**';
       line.split(/(\*\*[^*]+\*\*)/).forEach(part=>{
         if (/^\*\*[^*]+\*\*$/.test(part)) {
@@ -58,6 +59,25 @@
       });
       if (i < lines.length - 1) el.appendChild(document.createElement('br'));
     });
+  };
+
+  // Ask the AI. The worker stops an answer at 1024 tokens, so a longer one is asked to go on (twice at most).
+  window.kahAskAI = async function(url, model, system, messages){
+    const msgs = messages.slice();
+    let text = '';
+    for (let i = 0; i < 3; i++) {
+      const res = await fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ model: model, max_tokens: 1024, system: system, messages: msgs }) });
+      if (!res.ok) { if (text) break; throw new Error('HTTP ' + res.status); }
+      const data = await res.json();
+      const part = Array.isArray(data.content) ? data.content.map(c => c.text || '').join('') : '';
+      text += part;
+      if (data.stop_reason !== 'max_tokens' || !part.trim()) break;
+      msgs.push({ role:'assistant', content: part.trimEnd() });
+      msgs.push({ role:'user', content: 'Your last message was cut by a length limit. Continue it from the exact character where it stopped, starting with a space if a new word begins. Repeat nothing and do not mention this.' });
+      text = text.trimEnd();
+    }
+    return text.trim();
   };
 
   function activePage(){

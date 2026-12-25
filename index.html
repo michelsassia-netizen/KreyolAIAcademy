@@ -1781,15 +1781,7 @@
     out.innerHTML = '<span class="pg-skel"><b></b><b></b><b></b><b></b></span>';
     var finish = function(){ if (panel) panel.classList.remove('is-streaming'); setState('ready'); run.disabled = false; run.textContent = label; };
     try {
-      var res = await fetch(WORKER, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: DEMO_MODEL, max_tokens: 1024, system: TASKS[task] + KREYOL, messages: [{ role:'user', content: input }] })
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      var data = await res.json();
-      var reply = Array.isArray(data.content) ? data.content.map(function(c){ return c.text || ''; }).join('').trim()
-                : (data.text || data.completion || '');
+      var reply = await window.kahAskAI(WORKER, DEMO_MODEL, TASKS[task] + KREYOL, [{ role:'user', content: input }]);
       if (!reply) reply = FAIL[lang()] || FAIL.kw;
       reply = reply.replace(/^\s*#{1,6}\s+/gm, '').replace(/\*\*/g, '').replace(/^(\s*)[-*]\s+/gm, '$1• ');
       // small beat so the skeleton reads as "generating", then stream in
