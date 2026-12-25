@@ -37,3 +37,5 @@ RL_PER_DAY      = "10"      # requests per visitor per day
 RL_GLOBAL_PER_DAY = "100"   # total requests across everyone per day (spend safeguard)
 STRICT_PROMPTS  = "false"   # set "true" after the frontend fully uses promptId, to refuse raw prompts
 # ALERT_WEBHOOK = "https://hooks.slack.com/..."  # optional: get pinged near the daily cap
+
+# redeploy trigger
