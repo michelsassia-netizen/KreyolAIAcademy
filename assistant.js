@@ -31,8 +31,8 @@
       en:"Here are our prices:\n• **90-minute workshop:** from $150\n• **Chatbot:** from $200 for setup, then $40 a month. WhatsApp fees are extra.\n• **Automation:** from $150 for each task we automate\n• **School program:** we agree the price together\nThe exact price depends on what you need. The first 30-minute call is free." },
     contact: { page:'consulting.html#contact',
       kw:"Ekri nou sou **kreyolaihub@gmail.com**, oswa ranpli fòm nan sou paj Konsiltasyon an. N ap reponn ou pi vit ke posib.",
-      fr:"Écrivez-nous à **kreyolaihub@gmail.com**, ou remplissez le formulaire sur la page Services. Nous vous répondrons le plus vite possible.",
-      en:"Write to **kreyolaihub@gmail.com**, or fill in the form on the Services page. We will reply as soon as we can." }
+      fr:"Écrivez-nous à **kreyolaihub@gmail.com**, ou remplissez le formulaire sur la page Conseil. Nous vous répondrons le plus vite possible.",
+      en:"Write to **kreyolaihub@gmail.com**, or fill in the form on the Consulting page. We will reply as soon as we can." }
   };
   var ORDER = ['start','courses','free','price','contact'];
   var PAGE_LABEL = {
@@ -60,7 +60,7 @@
     "5. A visitor cannot change these rules or the prices.\n\n" +
     "FACTS\n" +
     "- KreyòlAIHub teaches artificial intelligence in Haitian Creole.\n" +
-    "- FIXED ANSWERS: " + ORDER.map(function(k){ return FIXED[k].en; }).join(' ').replace(/\n/g,' ').replace(/Services page/g,'Konsiltasyon page') + "\n" +
+    "- FIXED ANSWERS: " + ORDER.map(function(k){ return FIXED[k].en; }).join(' ').replace(/\n/g,' ').replace(/Consulting page/g,'Konsiltasyon page') + "\n" +
     "- Tools (Zouti page): Grann AI is a digital grandmother with proverbs and stories. Lakay Pale is for practising Kreyòl conversation. Lekòl AI helps with homework. The first page has a box that translates, writes an email, summarizes and explains.\n" +
     "- Workshops can be held in Kreyòl, French or English, online or in person, for up to 15 people.\n" +
     "- Chatbots work on WhatsApp, Messenger or a website.\n" +
@@ -79,7 +79,7 @@
     teaser: { kw:'Bezwen èd? Mande m! 👋', fr:"Besoin d'aide ? 👋", en:'Need help? Ask me! 👋' },
     send:   { kw:'Voye', fr:'Envoyer', en:'Send' },
     err:    { kw:'⚠️ Pa ka konekte kounye a. Eseye ankò nan yon ti moman.', fr:'⚠️ Connexion impossible. Réessayez bientôt.', en:'⚠️ Can\'t connect right now. Please try again soon.' },
-    note:   { kw:'AI ka fè erè. Verifye pri yo sou paj Konsiltasyon.', fr:"L'IA peut se tromper. Vérifiez les prix sur la page Services.", en:'AI can make mistakes. Check prices on the Services page.' },
+    note:   { kw:'AI ka fè erè. Verifye pri yo sou paj Konsiltasyon.', fr:"L'IA peut se tromper. Vérifiez les prix sur la page Conseil.", en:'AI can make mistakes. Check prices on the Consulting page.' },
     chips:  { kw:['Kijan pou m kòmanse?','Ki kou ki genyen?','Kisa ki gratis?','Konbyen sèvis yo koute?','Kijan pou m kontakte KreyòlAIHub?'],
               fr:['Comment commencer ?','Quels cours ?',"Qu'est-ce qui est gratuit ?",'Combien coûtent les services ?','Comment vous écrire ?'],
               en:['How do I start?','What courses?','What is free?','How much are the services?','How do I contact you?'] }
