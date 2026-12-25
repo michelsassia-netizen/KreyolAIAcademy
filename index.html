@@ -1703,8 +1703,7 @@
 (function(){
   function cfg(k,d){ return (window.KAH_CONFIG && window.KAH_CONFIG[k]) || d; }
   var WORKER = cfg('WORKER_URL', 'https://kreyolaihubproxy.kreyolaihub.workers.dev');
-  var MODEL  = cfg('MODEL', 'claude-haiku-4-5-20251001');
-  var DEMO_MODEL = 'claude-sonnet-5';   // same model as Grann, Lakay Pale and Lekòl AI: better Kreyòl
+  var DEMO_MODEL = cfg('KREYOL_MODEL', 'claude-sonnet-5-6');   // same model as Grann, Lakay Pale and Lekòl AI: better Kreyòl
   var TASKS = {
     translate: "You are a precise translator. Translate the user's text into natural, fluent Haitian Creole (Kreyòl Ayisyen). Output only the translation, nothing else.",
     email:     "You are a writing assistant. From the user's notes, write one clear, professional email in the same language as the notes (default Haitian Creole). Include a subject line. Keep it concise.",
@@ -1783,7 +1782,7 @@
       var res = await fetch(WORKER, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: DEMO_MODEL, max_tokens: 1000, system: TASKS[task] + KREYOL, messages: [{ role:'user', content: input }] })
+        body: JSON.stringify({ model: DEMO_MODEL, max_tokens: 1024, system: TASKS[task] + KREYOL, messages: [{ role:'user', content: input }] })
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var data = await res.json();
