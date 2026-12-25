@@ -4,18 +4,20 @@
   const PAGES = [
     { id: 'academy',    href: 'academy.html',              kw: 'Aprann',    fr: 'Apprendre',     en: 'Learn' },
     { id: 'tools',      href: 'tools.html',                kw: 'Zouti',     fr: 'Outils',        en: 'Tools' },
-    { id: 'research',   href: 'ai-in-haiti.html#articles', kw: 'Gid',       fr: 'Guides',        en: 'Guides' },
-    { id: 'orgs',       href: 'consulting.html',           kw: 'Antrepriz', fr: 'Organisations', en: 'For Orgs' },
+    { id: 'guide',      href: 'ai-in-haiti.html#articles', kw: 'Gid',       fr: 'Guides',        en: 'Guides' },
+    { id: 'consulting', href: 'consulting.html',           kw: 'Sèvis',     fr: 'Services',      en: 'Services' },
   ];
   const I18N = {
     cta_start:    { kw: 'Kòmanse',     fr: 'Commencer',  en: 'Get Started' },
   };
   const langs = ['kw','fr','en'];
   function curLang(){
-    return localStorage.getItem('kah_lang') || 'kw';
+    return window.KAH_PAGE_LANG || localStorage.getItem('kah_lang') || 'kw';
   }
   function setLang(l){
     localStorage.setItem('kah_lang', l);
+    // A page written in one language only: the choice opens the home page instead
+    if (window.KAH_PAGE_LANG) { if (l !== window.KAH_PAGE_LANG) location.href = 'index.html'; return; }
     applyLang();
   }
   function applyLang(){
@@ -70,6 +72,8 @@
     const links = PAGES.map(p=>{
       return `<a href="${p.href}" class="${p.id===active?'active':''}" data-kw="${p.kw}" data-fr="${p.fr}" data-en="${p.en}">${p[l]}</a>`;
     }).join('');
+    // Light / dark choice, only on pages built with premium.css
+    const themeBtn = document.body.classList.contains('kx') ? `<button type="button" class="k-theme" onclick="kahToggleTheme()" aria-label="Limyè / Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg><span data-kw="Klè oswa fonse" data-fr="Clair ou sombre" data-en="Light or dark">Klè oswa fonse</span></button>` : '';
     const html = `
       <div class="flag-stripe"></div>
       <nav class="nav">
@@ -85,6 +89,7 @@
               <button data-lang="fr" onclick="kahSetLang('fr')">FR</button>
               <button data-lang="en" onclick="kahSetLang('en')">EN</button>
             </div>
+            ${themeBtn}
             <a href="index.html#demo" class="btn btn-primary" data-kw="Eseye AI Gratis" data-fr="Essayer l'IA — Gratuit" data-en="Test AI Free">Test AI Free</a>
             <button class="mobile-toggle" aria-label="Menu" onclick="kahToggleMenu()">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -93,12 +98,18 @@
         </div>
         <div id="mobile-menu" style="display:none; padding: 8px var(--pad-x) 18px; border-top: 1px solid var(--line-2);">
           ${PAGES.map(p=>`<a href="${p.href}" style="display:block; padding:10px 0; font-weight:600;" data-kw="${p.kw}" data-fr="${p.fr}" data-en="${p.en}">${p[l]}</a>`).join('')}
+          ${themeBtn}
           <a href="index.html#demo" class="btn btn-primary" style="margin-top:10px;" data-kw="Eseye AI Gratis" data-fr="Essayer l'IA — Gratuit" data-en="Test AI Free">Test AI Free</a>
         </div>
       </nav>`;
     const mount = document.getElementById('nav-mount');
     if (mount) mount.innerHTML = html;
   }
+  window.kahToggleTheme = function(){
+    const d = document.documentElement, light = d.dataset.theme !== 'light';
+    if (light) d.dataset.theme = 'light'; else delete d.dataset.theme;
+    try { localStorage.setItem('kah_theme', light ? 'light' : 'dark'); } catch(e){}
+  };
   window.kahToggleMenu = function(){
     const m = document.getElementById('mobile-menu');
     if (!m) return;
@@ -147,6 +158,7 @@
               <h4 data-kw="${cols.learn.kw}" data-fr="${cols.learn.fr}" data-en="${cols.learn.en}">${cols.learn[l]}</h4>
               <a href="aprann-ai-an-kreyol.html" data-kw="Aprann AI an Kreyòl" data-fr="Apprendre l'IA en créole" data-en="Learn AI in Haitian Creole">Aprann AI an Kreyòl</a>
               <a href="ai-in-haiti.html" data-kw="AI an Ayiti" data-fr="IA en Haïti" data-en="AI in Haiti">AI an Ayiti</a>
+              <a href="haitian-creole-ai.html" lang="en">Haitian Creole AI</a>
               <a href="academy.html" data-kw="Akademi" data-fr="Académie" data-en="Academy">Academy</a>
               <a href="academy.html" data-kw="30 Leson AI" data-fr="30 Leçons IA" data-en="30 AI Lessons">30 Leson AI</a>
             </div>
@@ -160,7 +172,7 @@
               <h4 data-kw="${cols.community.kw}" data-fr="${cols.community.fr}" data-en="${cols.community.en}">${cols.community[l]}</h4>
               <a href="community.html" data-kw="Antre" data-fr="Rejoindre" data-en="Join">Join</a>
               <a href="${WA}">WhatsApp</a>
-              <a href="consulting.html" data-kw="Konsiltasyon" data-fr="Conseil" data-en="Consulting">Consulting</a>
+              <a href="consulting.html" data-kw="Sèvis" data-fr="Services" data-en="Services">Sèvis</a>
             </div>
             <div>
               <h4 data-kw="${cols.company.kw}" data-fr="${cols.company.fr}" data-en="${cols.company.en}">${cols.company[l]}</h4>
