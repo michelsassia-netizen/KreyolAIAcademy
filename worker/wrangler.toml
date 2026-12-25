@@ -1,35 +1,35 @@
 # Cloudflare Worker config for the KreyòlAIHub AI proxy.
 #
-# Deploy:
-#   cd worker
-#   npm i -g wrangler && wrangler login
-#   wrangler kv namespace create RL          # creates the rate-limit store
-#   # paste the printed id into [[kv_namespaces]] below, then:
-#   wrangler deploy
-#   wrangler secret put ANTHROPIC_API_KEY    # paste your sk-ant-... key
-#   wrangler secret put OPENAI_API_KEY       # optional: voice transcription
-#
-# Then make sure site/config.js → WORKER_URL points at the printed *.workers.dev URL.
+# Deployed by Cloudflare Workers Builds from GitHub (root directory: worker).
+# Secrets (ANTHROPIC_API_KEY, OPENAI_API_KEY) stay in Cloudflare. NEVER write them here:
+# this repository is public.
 name = "kreyolaihub2"
 main = "worker.js"
 compatibility_date = "2024-11-01"
+workers_dev = true
+keep_vars = true   # keep plain variables set in the dashboard (secrets are always kept)
 
-# ── Rate-limit / spending-cap store ──────────────────────────────────────────
-# Create it once with:  wrangler kv namespace create RL
-# then paste the returned id below. Until this is set the Worker still runs, but
-# rate limiting is weak (per-isolate only) — create it for real protection.
-[[kv_namespaces]]
-binding = "RL"
-id = "PASTE_KV_NAMESPACE_ID_HERE"
+[observability]
+enabled = true
 
-# ── Tunable limits (optional; safe defaults are built into the code) ──────────
-# Edit here, or in Worker → Settings → Variables, to adjust without code changes.
+# ── Usage counter (Durable Object, works on the free plan) ───────────────────
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"
+
+# Creates the counter on the first deploy. Do not edit or remove this entry afterwards.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]
+
+# ── Limits: change a number here to adjust ───────────────────────────────────
 [vars]
 ALLOWED_ORIGINS = "https://kreyolaihub.com,https://www.kreyolaihub.com,https://michelsassia-netizen.github.io"
 ALLOWED_MODELS  = "claude-sonnet-5-6,claude-haiku-4-5,claude-haiku-4-5-20251001"
 DEFAULT_MODEL   = "claude-sonnet-5-6"
-RL_PER_MIN      = "15"      # requests per visitor per minute
-RL_PER_DAY      = "300"     # requests per visitor per day
-RL_GLOBAL_PER_DAY = "5000"  # total requests across everyone per day (spend safeguard)
-STRICT_PROMPTS  = "false"   # set "true" after the frontend fully uses promptId, to refuse raw prompts
-# ALERT_WEBHOOK = "https://hooks.slack.com/..."  # optional: get pinged near the daily cap
+RL_PER_MIN            = "10"   # AI requests per visitor per minute
+RL_PER_DAY            = "60"   # AI requests per visitor per day
+RL_SITE_CHAT_PER_DAY  = "500"  # chat requests per day for the whole site (spend cap)
+RL_SITE_VOICE_PER_DAY = "100"  # voice recordings per day for the whole site (spend cap)
+STRICT_PROMPTS  = "false"      # keep "false": the home page demo and welcome assistant send their own instructions
+# Optional usage alerts: add ALERT_WEBHOOK as a secret in Cloudflare, not here.

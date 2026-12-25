@@ -15,21 +15,22 @@
  *   3. Model lock              — the client cannot pick the model. Anything not on
  *                                ALLOWED_MODELS is forced back to DEFAULT_MODEL.
  *   4. Hard caps               — max_tokens, message count and total input length.
- *   5. Rate limiting + budget  — per-IP/minute, per-IP/day and a GLOBAL daily cap
- *                                (a spending safeguard). Uses the KV binding "RL".
+ *   5. Rate limiting + budget  — per visitor/minute, per visitor/day, and a daily cap
+ *                                for the whole site. Counted by a Durable Object, so
+ *                                simultaneous requests can never slip past a limit.
+ *                                If the counter is unavailable, the AI is refused:
+ *                                no counting means no spending.
  *   6. Monitoring              — structured usage logs + optional ALERT_WEBHOOK.
  *
- * ── Cloudflare setup (one time) ──────────────────────────────────────────────
- *   Secrets (Worker → Settings → Variables & Secrets → Encrypted):
- *     ANTHROPIC_API_KEY   sk-ant-...     (required for chat)
- *     OPENAI_API_KEY      sk-...         (optional, for /transcribe)
- *   KV namespace bound as RL (see wrangler.toml) — enables rate limiting.
- *   Optional plain-text vars tune the limits (see DEFAULTS below).
- *
- *   wrangler kv namespace create RL     # then paste the id into wrangler.toml
- *   wrangler deploy
- *   wrangler secret put ANTHROPIC_API_KEY
+ * ── Cloudflare setup ─────────────────────────────────────────────────────────
+ *   Cloudflare Workers Builds deploys this folder from GitHub (root directory: worker).
+ *   wrangler.toml creates the Durable Object on the first deploy.
+ *   Secrets stay in Cloudflare (Worker → Settings → Variables and Secrets) and are
+ *   never touched by a deploy:
+ *     ANTHROPIC_API_KEY   (required for chat)
+ *     OPENAI_API_KEY      (optional, for /transcribe)
  */
+import { DurableObject } from 'cloudflare:workers';
 
 // ── Tunable defaults (override with plain-text vars in the Cloudflare dashboard) ──
 const DEFAULTS = {
@@ -46,9 +47,10 @@ const DEFAULTS = {
   MAX_SYSTEM_CHARS: 8000, // cap on a raw client-supplied system prompt (legacy path)
   MAX_JSON_BYTES: 131072, // 128 KB request body
   MAX_AUDIO_BYTES: 20971520, // 20 MB audio upload
-  RL_PER_MIN: 15,         // requests per IP per minute
-  RL_PER_DAY: 300,        // requests per IP per day
-  RL_GLOBAL_PER_DAY: 5000,// total requests across ALL users per day (spend cap)
+  RL_PER_MIN: 10,         // AI requests per visitor per minute
+  RL_PER_DAY: 60,         // AI requests per visitor per day
+  RL_SITE_CHAT_PER_DAY: 500,  // chat requests per day, whole site (spend cap)
+  RL_SITE_VOICE_PER_DAY: 100, // voice recordings per day, whole site (spend cap)
 };
 
 function cfgList(env, key) {
@@ -163,63 +165,83 @@ function json(obj, status, cors) {
   return new Response(JSON.stringify(obj), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 }
 
-// cheap non-reversible id for logs (avoid storing raw IPs)
-function shortHash(s) {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return (h >>> 0).toString(36);
-}
+// ── Rate limiting (Durable Object) ──────────────────────────────────────────────
+// One object counts for the whole site. check() never awaits, so requests are handled
+// strictly one after another: a limit of 500 lets through exactly 500.
+export class RateLimiter extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS counts (k TEXT PRIMARY KEY, day TEXT NOT NULL, n INTEGER NOT NULL)');
+  }
 
-// ── Rate limiting (KV, with a per-isolate memory fallback) ──────────────────────
-const memStore = new Map(); // key → { v, exp }
-const memKV = {
-  async get(k) { const e = memStore.get(k); if (!e) return null; if (e.exp < Date.now()) { memStore.delete(k); return null; } return String(e.v); },
-  async put(k, v, opts) { memStore.set(k, { v, exp: Date.now() + ((opts && opts.expirationTtl ? opts.expirationTtl : 60) * 1000) }); },
-};
-async function bump(store, key, ttl) {
-  const cur = parseInt((await store.get(key)) || '0', 10) || 0;
-  const next = cur + 1;
-  await store.put(key, String(next), { expirationTtl: ttl });
-  return next;
-}
-// Returns null if OK, or an error {status,message} if a limit is hit.
-async function rateLimit(request, env) {
-  const store = env.RL || memKV;
-  if (!env.RL) console.warn('KAH: KV "RL" not bound — using weak per-isolate rate limiting. Create the RL namespace for real protection.');
-  const ip = request.headers.get('CF-Connecting-IP') || 'noip';
-  const now = Date.now();
-  const minB = Math.floor(now / 60000);
-  const dayB = new Date(now).toISOString().slice(0, 10);
-  const perMin = cfgNum(env, 'RL_PER_MIN');
-  const perDay = cfgNum(env, 'RL_PER_DAY');
-  const globalDay = cfgNum(env, 'RL_GLOBAL_PER_DAY');
-  try {
-    const gKey = `g:${dayB}`;
-    const gCount = parseInt((await store.get(gKey)) || '0', 10) || 0;
-    if (gCount >= globalDay) { await maybeAlert(env, 'global', gCount, globalDay); return { status: 503, message: 'The AI is very busy right now. Please try again later.' }; }
-
-    const mKey = `m:${ip}:${minB}`;
-    const mCount = await bump(store, mKey, 120);
-    if (mCount > perMin) return { status: 429, message: 'Too many requests. Please slow down and try again in a minute.' };
-
-    const dKey = `d:${ip}:${dayB}`;
-    const dCount = await bump(store, dKey, 86400);
-    if (dCount > perDay) return { status: 429, message: 'Daily limit reached for this device. Please try again tomorrow.' };
-
-    return null;
-  } catch (e) {
-    console.warn('KAH: rate-limit store error (failing open):', e && e.message);
-    return null; // never hard-break legitimate traffic on an infra hiccup
+  // Counts one request, or refuses it. Refused requests are not counted.
+  check(visitor, kind, limits) {
+    const now = new Date().toISOString();
+    const day = now.slice(0, 10);
+    if (this.day !== day) {
+      this.sql.exec('DELETE FROM counts WHERE day <> ?', day); // keep today only
+      this.day = day;
+    }
+    const rules = [
+      ['minute', `m:${now.slice(0, 16)}:${visitor}`, limits.perMinute],
+      ['visitor', `d:${visitor}`, limits.perDay],
+      ['site', `s:${kind}`, limits.sitePerDay],
+    ];
+    for (const [scope, key, max] of rules) {
+      const row = this.sql.exec('SELECT n FROM counts WHERE k = ?', key).toArray()[0];
+      if (row && row.n >= max) return { ok: false, scope };
+    }
+    let site = 0;
+    for (const [, key] of rules) {
+      site = this.sql.exec(
+        'INSERT INTO counts (k, day, n) VALUES (?, ?, 1) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n', key, day,
+      ).one().n;
+    }
+    return { ok: true, site };
   }
 }
-async function bumpGlobal(env) {
-  const store = env.RL || memKV;
-  const dayB = new Date().toISOString().slice(0, 10);
+
+// A one-way code for the visitor that changes every day; the IP address is never stored.
+async function visitorId(request, env) {
+  let ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (ip.includes(':')) { // IPv6: count the network, not each of its many addresses
+    const [head, tail] = ip.split('::');
+    const h = head ? head.split(':') : [];
+    const t = tail ? tail.split(':') : [];
+    const full = tail === undefined ? h : [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill('0'), ...t];
+    ip = full.slice(0, 4).join(':');
+  }
+  const day = new Date().toISOString().slice(0, 10);
+  const bytes = new TextEncoder().encode(`${day}|${ip}|${env.ANTHROPIC_API_KEY || ''}`);
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(hash)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+const LIMIT_MESSAGES = {
+  minute: 'Too many requests. Please slow down and try again in a minute.',
+  visitor: 'Daily limit reached. Please try again tomorrow.',
+  site: 'The free AI service is full for today. Please try again tomorrow.',
+};
+
+// Call right before spending money. Returns an error response, or null to go ahead.
+async function checkLimits(env, ctx, cors, kind, visitor) {
+  const sitePerDay = cfgNum(env, kind === 'voice' ? 'RL_SITE_VOICE_PER_DAY' : 'RL_SITE_CHAT_PER_DAY');
+  let result;
   try {
-    const n = await bump(store, `g:${dayB}`, 86400);
-    const globalDay = cfgNum(env, 'RL_GLOBAL_PER_DAY');
-    if (n === Math.floor(globalDay * 0.8)) await maybeAlert(env, 'global-80%', n, globalDay);
-  } catch { /* ignore */ }
+    const counter = env.RATE_LIMITER.get(env.RATE_LIMITER.idFromName('site'));
+    result = await counter.check(visitor, kind, {
+      perMinute: cfgNum(env, 'RL_PER_MIN'), perDay: cfgNum(env, 'RL_PER_DAY'), sitePerDay,
+    });
+  } catch (e) {
+    console.error('KAH: rate limiter unavailable, refusing the request:', e && e.message);
+    return json({ error: { message: 'The AI is temporarily unavailable. Please try again.' } }, 503, cors);
+  }
+  if (!result.ok) return json({ error: { message: LIMIT_MESSAGES[result.scope] } }, 429, cors);
+  if (result.site === Math.ceil(sitePerDay * 0.8) || result.site === sitePerDay) {
+    ctx.waitUntil(maybeAlert(env, kind, result.site, sitePerDay));
+  }
+  return null;
 }
 async function maybeAlert(env, kind, count, limit) {
   if (!env.ALERT_WEBHOOK) return;
@@ -232,7 +254,7 @@ async function maybeAlert(env, kind, count, limit) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const allowedOrigins = cfgList(env, 'ALLOWED_ORIGINS');
     const reqOrigin = request.headers.get('Origin') || '';
     const cors = corsHeaders(reqOrigin, allowedOrigins);
@@ -245,26 +267,42 @@ export default {
       return json({ error: { message: 'Forbidden: requests are only accepted from kreyolaihub.com.' } }, 403, cors);
     }
 
-    // 2) Rate limiting / spend cap.
-    const limited = await rateLimit(request, env);
-    if (limited) return json({ error: { message: limited.message } }, limited.status, cors);
-
     const path = new URL(request.url).pathname;
-    if (path.endsWith('/transcribe')) return handleTranscribe(request, env, cors);
-    return handleChat(request, env, cors);
+    if (path.endsWith('/transcribe')) return handleTranscribe(request, env, ctx, cors);
+    return handleChat(request, env, ctx, cors);
   },
 };
 
+// Reads a body without ever holding more than `max` bytes. Returns null if it is too big.
+async function readLimited(request, max) {
+  if (Number(request.headers.get('Content-Length') || 0) > max) return null;
+  if (!request.body) return new Uint8Array(0);
+  const reader = request.body.getReader();
+  const parts = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) { await reader.cancel(); return null; }
+    parts.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const part of parts) { all.set(part, at); at += part.byteLength; }
+  return all;
+}
+
 // ── Claude chat ──────────────────────────────────────────────────────────────
-async function handleChat(request, env, cors) {
+async function handleChat(request, env, ctx, cors) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: { message: 'Server not configured.' } }, 500, cors);
 
-  const cl = Number(request.headers.get('content-length') || 0);
-  if (cl && cl > cfgNum(env, 'MAX_JSON_BYTES')) return json({ error: { message: 'Request too large.' } }, 413, cors);
+  const raw = await readLimited(request, cfgNum(env, 'MAX_JSON_BYTES'));
+  if (!raw) return json({ error: { message: 'Request too large.' } }, 413, cors);
 
   let body;
-  try { body = await request.json(); }
-  catch { return json({ error: { message: 'Invalid JSON body.' } }, 400, cors); }
+  try { body = JSON.parse(new TextDecoder().decode(raw)); } catch { body = null; }
+  if (!body || typeof body !== 'object') return json({ error: { message: 'Invalid JSON body.' } }, 400, cors);
 
   // Resolve the system prompt SERVER-SIDE.
   let system;
@@ -292,22 +330,27 @@ async function handleChat(request, env, cors) {
   let messages = Array.isArray(body.messages) ? body.messages : [];
   if (messages.length > cfgNum(env, 'MAX_MESSAGES')) messages = messages.slice(-cfgNum(env, 'MAX_MESSAGES'));
   messages = messages
-    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
+    .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
     .map(m => ({ role: m.role, content: m.content }));
-  if (!messages.length) return json({ error: { message: 'No messages.' } }, 400, cors);
-
-  const totalChars = (system ? system.length : 0) + messages.reduce((n, m) => n + m.content.length, 0);
-  if (totalChars > cfgNum(env, 'MAX_INPUT_CHARS')) return json({ error: { message: 'Input too long.' } }, 413, cors);
+  // Long conversations: forget the oldest turns, and always start with the visitor.
+  const maxChars = cfgNum(env, 'MAX_INPUT_CHARS');
+  let totalChars = (system ? system.length : 0) + messages.reduce((n, m) => n + m.content.length, 0);
+  while (messages.length > 1 && (totalChars > maxChars || messages[0].role !== 'user')) {
+    totalChars -= messages.shift().content.length;
+  }
+  if (!messages.length || messages[0].role !== 'user') return json({ error: { message: 'No messages.' } }, 400, cors);
+  if (totalChars > maxChars) return json({ error: { message: 'Input too long.' } }, 413, cors);
 
   const payload = {
     model,
-    max_tokens: Math.min(Number(body.max_tokens) || 600, cfgNum(env, 'MAX_TOKENS')),
+    max_tokens: Math.min(Math.max(Math.floor(Number(body.max_tokens)) || 600, 1), cfgNum(env, 'MAX_TOKENS')),
     messages,
   };
   if (system) payload.system = system;
 
-  await bumpGlobal(env); // count the spend before the upstream call
-  const ip = request.headers.get('CF-Connecting-IP') || 'noip';
+  const visitor = await visitorId(request, env);
+  const limited = await checkLimits(env, ctx, cors, 'chat', visitor);
+  if (limited) return limited;
 
   try {
     const upstream = await fetch('https://api.anthropic.com/v1/messages', {
@@ -323,7 +366,7 @@ async function handleChat(request, env, cors) {
     // Monitoring (no secrets, no raw IP, no message content).
     let usage = '';
     try { const j = JSON.parse(text); if (j.usage) usage = `${j.usage.input_tokens || '?'}/${j.usage.output_tokens || '?'}`; } catch {}
-    console.log(JSON.stringify({ t: new Date().toISOString(), route: 'chat', model, promptId: pid || 'raw', ip: shortHash(ip), status: upstream.status, tokens: usage }));
+    console.log(JSON.stringify({ t: new Date().toISOString(), route: 'chat', model, promptId: pid || 'raw', visitor: visitor.slice(0, 8), status: upstream.status, tokens: usage }));
 
     if (!upstream.ok) return json({ error: { message: 'The AI is temporarily unavailable. Please try again.' } }, upstream.status === 429 ? 429 : 502, cors);
     return new Response(text, { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } });
@@ -334,22 +377,23 @@ async function handleChat(request, env, cors) {
 }
 
 // ── Speech-to-text (Whisper) ─────────────────────────────────────────────────
-async function handleTranscribe(request, env, cors) {
+async function handleTranscribe(request, env, ctx, cors) {
   if (!env.OPENAI_API_KEY) return json({ error: { message: 'Transcription not configured.' } }, 500, cors);
 
-  const cl = Number(request.headers.get('content-length') || 0);
-  if (cl && cl > cfgNum(env, 'MAX_AUDIO_BYTES')) return json({ error: { message: 'Audio file too large.' } }, 413, cors);
+  const maxAudio = cfgNum(env, 'MAX_AUDIO_BYTES');
+  const raw = await readLimited(request, maxAudio + 10240); // + room for the form around the file
+  if (!raw) return json({ error: { message: 'Audio file too large.' } }, 413, cors);
 
   const base = (env.STT_BASE || 'https://api.openai.com/v1').replace(/\/$/, '');
   const model = env.STT_MODEL || 'whisper-1';
 
   let inForm;
-  try { inForm = await request.formData(); }
+  try { inForm = await new Response(raw, { headers: { 'Content-Type': request.headers.get('Content-Type') || '' } }).formData(); }
   catch { return json({ error: { message: 'Expected multipart/form-data with a "file".' } }, 400, cors); }
 
   const file = inForm.get('file');
-  if (!file) return json({ error: { message: 'Missing audio "file".' } }, 400, cors);
-  if (file.size && file.size > cfgNum(env, 'MAX_AUDIO_BYTES')) return json({ error: { message: 'Audio file too large.' } }, 413, cors);
+  if (!file || typeof file === 'string') return json({ error: { message: 'Missing audio "file".' } }, 400, cors);
+  if (file.size && file.size > maxAudio) return json({ error: { message: 'Audio file too large.' } }, 413, cors);
 
   const out = new FormData();
   out.append('file', file, 'audio.webm');
@@ -359,6 +403,9 @@ async function handleTranscribe(request, env, cors) {
   if (lang) out.append('language', String(lang).slice(0, 10));
   const prompt = inForm.get('prompt');
   if (prompt) out.append('prompt', String(prompt).slice(0, 500));
+
+  const limited = await checkLimits(env, ctx, cors, 'voice', await visitorId(request, env));
+  if (limited) return limited;
 
   try {
     const upstream = await fetch(base + '/audio/transcriptions', {
