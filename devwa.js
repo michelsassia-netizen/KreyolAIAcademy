@@ -70,7 +70,7 @@ window.KAH_DEVWA = {
   23:{kw:["Pratike fòmil la: Wòl + Objektif + Kontèks = Rezilta pafè","Ekri 3 prompt pou 3 domèn: edikasyon, biznis, kreyativite","Pataje pi bon rezilta w nan kòmantè a"],
      fr:["Pratiquez la formule : Rôle + Objectif + Contexte = Résultat parfait","Écrivez 3 prompts pour 3 domaines : éducation, business, créativité","Partagez votre meilleur résultat en commentaire"],
      en:["Practice the formula: Role + Goal + Context = perfect result","Write 3 prompts for 3 areas: education, business, creativity","Share your best result in the comments"]},
-  24:{kw:["Mande ChatGPT pou rezime yon dokiman oswa atik long (5+ paj)","Mande l pou tradui yon tèks Kreyòl an Angle ak Fransè","Konpare kalite tradiksyon an ak yon tradiksyon manyèl — diferans?"],
+  24:{kw:["Mande ChatGPT pou rezime yon dokiman oswa atik long (5+ paj)","Mande l pou tradwi yon tèks Kreyòl an Angle ak Fransè","Konpare kalite tradiksyon an ak yon tradiksyon manyèl — diferans?"],
      fr:["Demandez à ChatGPT de résumer un document ou un article long (5+ pages)","Demandez-lui de traduire un texte créole en anglais et en français","Comparez la qualité de la traduction à une traduction manuelle — la différence ?"],
      en:["Ask ChatGPT to summarize a long document or article (5+ pages)","Ask it to translate a Kreyòl text into English and French","Compare the translation quality to a manual one — the difference?"]},
   25:{kw:["Deside jodi a: Freelance, Ajans, oswa Pwodwi Dijital?","Ekri yon plan 30 jou pou premye sèvis oswa pwodwi ou","Pataje desizyon w nan kòmantè a — kominote a sipòte w!"],

@@ -141,3 +141,12 @@ button.k-card{cursor:pointer}
 .s-hero{overflow-x:clip}
 .s-hero .k-glow{left:74%;width:min(760px,100%);background:radial-gradient(closest-side,rgba(37,99,235,.3),transparent)}
 @media(max-width:480px){.k-tab{font-size:15px;letter-spacing:-.01em}.s-hero .k-glow{left:50%;top:330px!important}}
+/* ── Prompt pack ── */
+.p-top{padding-top:72px!important}.p-head{display:flex;align-items:center;gap:16px}.p-head .k-ico{margin:0}.p-sec .k-grid{margin-top:26px}
+.p-card .p-text{margin:12px 0 22px;color:#E3E6ED}.p-card .k-btn{margin-top:auto;align-self:flex-start}
+@media print{
+  .p-sec{break-inside:avoid}
+  .kx .nav,.kx .footer,.s-cta,.p-copy,#kah-consent,.k-end{display:none!important}
+  body.kx,.k-card{background:#fff!important;color:#111!important}.kx :is(h1,h2,h3),.kx p,.p-card .p-text{color:#111!important}
+  .kx .k-sec,.p-top{padding-top:18px!important}.kx h1{font-size:28px}.kx h2{font-size:20px}.k-3{grid-template-columns:1fr 1fr 1fr}.k-card{border-color:#bbb;padding:14px;break-inside:avoid;font-size:12px}.p-card .p-text{font-size:12px;margin:6px 0 0}.k-ico{display:none}
+}

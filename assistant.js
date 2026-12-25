@@ -24,7 +24,7 @@
     "ZOUTI AI (paj 'Zouti' / tools.html, ak paj Grann): \n" +
     "  • Grann AI — yon granmè Ayisyen ki bay sajès, pwovèb, istwa Krik-Krak (paj grann.html).\n" +
     "  • Lekòl AI — èd ak devwa, eksplikasyon an Kreyòl.\n" +
-    "  • AI Playground sou paj dakèy la — eseye AI dirèkteman (tradui, ekri imèl, rezime).\n" +
+    "  • AI Playground sou paj dakèy la — eseye AI dirèkteman (tradwi, ekri imèl, rezime).\n" +
     "KOMINOTE (paj 'Kominote' / community.html): rantre nan gwoup WhatsApp la pou aprann ak lòt Ayisyen; pou yon kesyon prive, ekri kreyolaihub@gmail.com.\n" +
     "KONSILTASYON (paj 'Konsiltasyon' / consulting.html): fòmasyon ak sèvis AI pou biznis ak òganizasyon.\n\n" +
     "KIJAN POU KÒMANSE: di yo klike sou 'Akademi' anwo a (oswa bouton 'Kòmanse Gratis'), kreye yon kont gratis, epi chwazi yon kou. " +
