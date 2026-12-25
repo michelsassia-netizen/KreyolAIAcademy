@@ -214,8 +214,11 @@
   }
   .disabled-chat .big { font-size: 20px; color: var(--ink); margin-bottom: 8px; }
 
+  .chat-panel { scroll-margin-top: 90px; }
   @media (max-width: 900px) {
     .tool-row { grid-template-columns: 1fr; }
+    /* phones: go straight to the chat, not to a decorative picture */
+    .tool-meta .photo { display: none; }
     .soon-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 500px) {

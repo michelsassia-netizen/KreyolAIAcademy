@@ -98,6 +98,9 @@
         </div>
         <div id="mobile-menu" style="display:none; padding: 8px var(--pad-x) 18px; border-top: 1px solid var(--line-2);">
           ${PAGES.map(p=>`<a href="${p.href}" style="display:block; padding:10px 0; font-weight:600;" data-kw="${p.kw}" data-fr="${p.fr}" data-en="${p.en}">${p[l]}</a>`).join('')}
+          <a href="tools.html#lakay-chat" style="display:block; padding:10px 0; font-weight:600;">Lakay Pale</a>
+          <a href="grann.html" style="display:block; padding:10px 0; font-weight:600;">Grann AI</a>
+          <a href="tools.html#lekol-chat" style="display:block; padding:10px 0; font-weight:600;">Lekòl AI</a>
           ${themeBtn}
           <a href="index.html#demo" class="btn btn-primary" style="margin-top:10px;" data-kw="Eseye AI Gratis" data-fr="Essayer l'IA — Gratuit" data-en="Test AI Free">Test AI Free</a>
         </div>

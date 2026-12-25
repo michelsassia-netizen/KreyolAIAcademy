@@ -67,8 +67,11 @@ a.k-card:hover,button.k-card:hover{border-color:var(--link)}button.k-card{cursor
 .k-field{display:flex;flex-direction:column;gap:8px}.k-field label{font-weight:600;font-size:16px;color:var(--text)}.k-field textarea{min-height:136px;resize:vertical}
 .k-msg{margin:0;font-size:16px;font-weight:600;color:var(--text)}.k-msg.ok::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#22C55E;margin-right:8px}.k-msg.bad::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px}
 
-/* This look has its own calls to action: no floating buttons over the text */
-.kx :is(.wa-float,.kah-as-launch,.kah-as-teaser){display:none!important}
+/* The assistant bubble stays; the WhatsApp float and the speech teaser do not cover text */
+.k-meet{margin:28px 0 0}.kx .k-meet p{margin:0 0 10px;font-weight:600;color:var(--text)}.k-meet div{display:flex;flex-wrap:wrap;gap:8px}.k-meet a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;box-sizing:border-box;border-radius:12px;border:1px solid var(--link);color:var(--text);font-weight:600;font-size:16px;text-decoration:none}.k-meet a:hover{background:var(--tint)}
+.kx .footer-bottom{padding-bottom:64px}
+@media(max-width:700px){.k-meet{margin-top:18px}.k-meet div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.k-meet a{justify-content:center;padding:0 4px;font-size:15px}}
+.kx :is(.wa-float,.kah-as-teaser){display:none!important}
 
 /* ── Home ── */
 .k-hero{position:relative;overflow:hidden;background:var(--bg)}
