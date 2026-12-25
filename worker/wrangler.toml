@@ -3,11 +3,33 @@
 # Deploy:
 #   cd worker
 #   npm i -g wrangler && wrangler login
+#   wrangler kv namespace create RL          # creates the rate-limit store
+#   # paste the printed id into [[kv_namespaces]] below, then:
 #   wrangler deploy
-#   wrangler secret put ANTHROPIC_API_KEY      # paste your sk-ant-... key
-#   wrangler secret put OPENAI_API_KEY         # optional: voice transcription
+#   wrangler secret put ANTHROPIC_API_KEY    # paste your sk-ant-... key
+#   wrangler secret put OPENAI_API_KEY       # optional: voice transcription
 #
-# Then copy the printed *.workers.dev URL into site/config.js → WORKER_URL.
+# Then make sure site/config.js → WORKER_URL points at the printed *.workers.dev URL.
 name = "kreyolaihub2"
 main = "worker.js"
 compatibility_date = "2024-11-01"
+
+# ── Rate-limit / spending-cap store ──────────────────────────────────────────
+# Create it once with:  wrangler kv namespace create RL
+# then paste the returned id below. Until this is set the Worker still runs, but
+# rate limiting is weak (per-isolate only) — create it for real protection.
+[[kv_namespaces]]
+binding = "RL"
+id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+# ── Tunable limits (optional; safe defaults are built into the code) ──────────
+# Edit here, or in Worker → Settings → Variables, to adjust without code changes.
+[vars]
+ALLOWED_ORIGINS = "https://kreyolaihub.com,https://www.kreyolaihub.com,https://michelsassia-netizen.github.io"
+ALLOWED_MODELS  = "claude-sonnet-5-6,claude-haiku-4-5,claude-haiku-4-5-20251001"
+DEFAULT_MODEL   = "claude-sonnet-5-6"
+RL_PER_MIN      = "15"      # requests per visitor per minute
+RL_PER_DAY      = "300"     # requests per visitor per day
+RL_GLOBAL_PER_DAY = "5000"  # total requests across everyone per day (spend safeguard)
+STRICT_PROMPTS  = "false"   # set "true" after the frontend fully uses promptId, to refuse raw prompts
+# ALERT_WEBHOOK = "https://hooks.slack.com/..."  # optional: get pinged near the daily cap

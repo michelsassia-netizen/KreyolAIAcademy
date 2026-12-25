@@ -62,12 +62,19 @@
   };
 
   // Ask the AI. The worker stops an answer at 1024 tokens, so a longer one is asked to go on (twice at most).
-  window.kahAskAI = async function(url, model, system, messages){
+  // `instr` may be a plain system string (legacy tools) OR an object { promptId, systemSuffix }.
+  // A promptId tells the worker to use its own server-held instructions (the worker never trusts a
+  // browser-supplied persona prompt), which is how Grann, Lakay and Lekòl are protected.
+  window.kahAskAI = async function(url, model, instr, messages){
     const msgs = messages.slice();
     let text = '';
+    const base = (instr && typeof instr === 'object')
+      ? (instr.promptId ? { promptId: instr.promptId } : { system: instr.system || '' })
+      : { system: instr || '' };
+    if (instr && typeof instr === 'object' && instr.systemSuffix) base.systemSuffix = instr.systemSuffix;
     for (let i = 0; i < 3; i++) {
       const res = await fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json' },
-        body: JSON.stringify({ model: model, max_tokens: 1024, system: system, messages: msgs }) });
+        body: JSON.stringify(Object.assign({ model: model, max_tokens: 1024, messages: msgs }, base)) });
       if (!res.ok) { if (text) break; throw new Error('HTTP ' + res.status); }
       const data = await res.json();
       const part = Array.isArray(data.content) ? data.content.map(c => c.text || '').join('') : '';
