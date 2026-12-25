@@ -1,0 +1,29 @@
+name: Deploy Worker
+
+# Deploys the Cloudflare Worker (the AI proxy in /worker) automatically.
+# Runs when the worker code changes on this branch, or when triggered by hand.
+# Requires one repository secret: CLOUDFLARE_API_TOKEN (a Cloudflare "Edit
+# Workers" token). It never touches the website or the Anthropic API key.
+
+on:
+  push:
+    branches:
+      - claude/phase0-worker-security
+    paths:
+      - 'worker/**'
+      - '.github/workflows/deploy-worker.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          workingDirectory: worker
+          command: deploy

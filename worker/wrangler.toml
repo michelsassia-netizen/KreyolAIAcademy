@@ -18,9 +18,13 @@ compatibility_date = "2024-11-01"
 # Create it once with:  wrangler kv namespace create RL
 # then paste the returned id below. Until this is set the Worker still runs, but
 # rate limiting is weak (per-isolate only) — create it for real protection.
-[[kv_namespaces]]
-binding = "RL"
-id = "PASTE_KV_NAMESPACE_ID_HERE"
+# NOTE: rate-limit storage is temporarily OFF so the first deploy needs no ID.
+# The Worker runs safely without it (weak backup limiter + the Anthropic spend
+# cap). To turn ON real rate limiting later: create the RL namespace, paste its
+# id below, and uncomment these three lines, then redeploy.
+# [[kv_namespaces]]
+# binding = "RL"
+# id = "PASTE_KV_NAMESPACE_ID_HERE"
 
 # ── Tunable limits (optional; safe defaults are built into the code) ──────────
 # Edit here, or in Worker → Settings → Variables, to adjust without code changes.
