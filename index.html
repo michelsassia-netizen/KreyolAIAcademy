@@ -403,52 +403,20 @@
   .tm-card .role { font-size: 13px; color: var(--ink-4); }
 
   /* ===== Newsletter ===== */
-  .newsletter {
-    background: linear-gradient(135deg, var(--amber), #d8870f);
-    color: var(--bg);
-    position: relative;
-    overflow: hidden;
-  }
-  .newsletter::before {
-    content:""; position: absolute; inset: 0;
-    background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
-    pointer-events: none;
-  }
-  .newsletter > * { position: relative; }
-  .newsletter-inner {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
-  }
-  .newsletter h2 { color: var(--bg); }
-  .newsletter p { color: rgba(10,9,8,0.78); font-size: 16px; }
-  .newsletter .eyebrow { color: var(--bg) !important; }
-  .newsletter .eyebrow::before { background: var(--bg) !important; }
-  .newsletter form { display: flex; gap: 10px; margin-top: 22px; }
-  .newsletter input {
-    flex: 1; padding: 14px 20px; border-radius: var(--r-pill); border: 0;
-    background: var(--bg); color: var(--ink); font-size: 15px; font-family: 'Noto Sans';
-    box-shadow: var(--shadow-sm);
-  }
-  .newsletter input::placeholder { color: var(--ink-3); }
-  .newsletter input:focus { outline: 2px solid var(--bg); }
-  .newsletter .pic {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-    font-family: 'Poppins'; font-weight: 800;
-  }
-  .newsletter .pic > div {
-    background: rgba(10,9,8,0.10);
-    border-radius: 16px;
-    aspect-ratio: 1; display: inline-flex; align-items: center; justify-content: center;
-    font-size: 28px; color: var(--bg);
-    border: 1px solid rgba(10,9,8,0.18);
-  }
-  .newsletter .pic > div.big { background: var(--bg); color: var(--amber); font-size: 42px; border: 0; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
-  .newsletter form button.btn-primary { background: var(--bg); color: var(--amber); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
-  .newsletter form button.btn-primary:hover { background: #1a1815; transform: translateY(-1px); }
+  .mail-box { max-width: 1080px; margin: 0 auto; padding: 0 var(--pad-x) clamp(50px, 7vw, 80px); }
+  .mail-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px 48px; align-items: center; padding: clamp(22px, 4vw, 36px); border-radius: var(--r-lg); background: var(--bg-2); border: 1px solid rgba(77,139,255,0.35); }
+  .mail-in h2 { font-size: clamp(22px, 3vw, 30px); margin: 0; line-height: 1.25; }
+  .mail-in p { margin: 10px 0 0; color: var(--ink-2); font-size: 17px; }
+  .mail-in form { display: flex; gap: 10px; }
+  .mail-in input { flex: 1; min-width: 0; min-height: 52px; box-sizing: border-box; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(208,224,255,0.4); background: var(--bg); color: var(--ink); font: 400 17px var(--font-body); }
+  .mail-in input::placeholder { color: rgba(234,241,253,0.7); }
+  .mail-in button { min-height: 52px; white-space: nowrap; justify-content: center; }
+  .mail-in .mail-small { font-size: 15px; } .mail-in .mail-small a { color: #9db9ff; text-decoration: underline; }
+  @media (max-width: 760px) { .mail-in { grid-template-columns: 1fr; } .mail-in form { flex-direction: column; } .mail-in input { flex: none; width: 100%; } }
 
   @media (max-width: 1000px) {
-    .hero-grid, .pillars-grid, .academy-pv .week-grid, .tools-grid, .testimonials-grid, .demo-strip, .newsletter-inner, .who-grid { grid-template-columns: 1fr 1fr; }
-    .hero-grid, .demo-strip, .newsletter-inner { grid-template-columns: 1fr; }
+    .hero-grid, .pillars-grid, .academy-pv .week-grid, .tools-grid, .testimonials-grid, .demo-strip, .who-grid { grid-template-columns: 1fr 1fr; }
+    .hero-grid, .demo-strip { grid-template-columns: 1fr; }
     .hero-visual { max-width: 420px; margin: 30px auto 0; }
   }
   @media (max-width: 640px) {
@@ -1277,6 +1245,22 @@
   </div>
 </section>
 
+<!-- ===================== EMAIL BOX ===================== -->
+<section class="mail-box" id="newsletter" style="padding-top:0"><div class="mail-in">
+  <div>
+    <h2 data-kw="15 prompt AI gratis, an Kreyòl" data-fr="15 prompts IA gratuits, en créole" data-en="15 free AI prompts, in Kreyòl">15 prompt AI gratis, an Kreyòl</h2>
+    <p data-kw="Pou travay, lekòl, papye ak biznis. Kite imèl ou epi yo louvri touswit." data-fr="Pour le travail, l’école, les papiers et les affaires. Laissez votre email et ils s’ouvrent tout de suite." data-en="For work, school, papers and business. Leave your email and they open right away.">Pou travay, lekòl, papye ak biznis. Kite imèl ou epi yo louvri touswit.</p>
+  </div>
+  <div>
+    <form id="news-form">
+      <input id="news-email" type="email" autocomplete="email" placeholder="ou@email.com" aria-label="Email" required>
+      <button class="btn btn-primary" type="submit" data-kw="Louvri yo" data-fr="Les ouvrir" data-en="Open them">Louvri yo</button>
+    </form>
+    <p class="mail-small" data-kw="N ap ekri w tou lè gen yon atelye oswa yon nouvo zouti. Ou ka sòti nan lis la nenpòt lè. <a href='privacy.html'>Vi prive</a>" data-fr="Nous vous écrirons aussi quand il y a un atelier ou un nouvel outil. Vous pouvez quitter la liste à tout moment. <a href='privacy.html'>Confidentialité</a>" data-en="We will also write when there is a workshop or a new tool. You can leave the list any time. <a href='privacy.html'>Privacy</a>">N ap ekri w tou lè gen yon atelye oswa yon nouvo zouti. Ou ka sòti nan lis la nenpòt lè. <a href='privacy.html'>Vi prive</a></p>
+  </div>
+</div></section>
+
+
 <!-- ===================== TRUST STRIP ===================== -->
 <div class="trust">
   <div class="container trust-row">
@@ -1624,27 +1608,6 @@
   </div>
 </section>
 
-<!-- ===================== NEWSLETTER (LEAD MAGNET) ===================== -->
-<section class="newsletter" id="newsletter">
-  <div class="container newsletter-inner">
-    <div>
-      <div class="eyebrow" style="color: var(--navy-deep);" data-kw="Resous gratis" data-fr="Ressource gratuite" data-en="Free resource">Resous gratis</div>
-      <h2 style="margin-top: 14px;" data-kw="Jwenn Pakè Prompt AI an Kreyòl la — gratis." data-fr="Recevez le pack de prompts IA en créole — gratuit." data-en="Get the free Kreyòl AI Prompt Pack.">Jwenn Pakè Prompt AI an Kreyòl la — gratis.</h2>
-      <p data-kw="Antre nan lis Kreyòl AI a pou mizajou chak semèn ak yon pakè prompt ki pare pou itilize an Kreyòl Ayisyen." data-fr="Rejoignez la liste Kreyòl AI pour des mises à jour hebdomadaires et un pack de prompts prêts à l'emploi en créole haïtien." data-en="Join the Kreyòl AI list for weekly updates and a free pack of ready-to-use prompts in Haitian Creole.">Antre nan lis Kreyòl AI a pou mizajou chak semèn ak yon pakè prompt ki pare pou itilize an Kreyòl Ayisyen.</p>
-      <form id="news-form">
-        <input id="news-email" type="email" placeholder="ou@email.com" required="">
-        <button class="btn btn-primary" type="submit" data-kw="Jwenn Pakè AI Gratis la" data-fr="Obtenir le pack IA gratuit" data-en="Get the Free AI Pack">Jwenn Pakè AI Gratis la</button>
-      </form>
-      <div id="news-msg" style="display:none; margin-top:14px; padding:12px 16px; border-radius:12px; background:rgba(10,9,8,0.14); color:var(--bg); font-family:'Poppins'; font-weight:700; font-size:14px;" data-kw="✓ Mèsi! Nou resevwa imèl ou. N ap voye pakè a ba ou." data-fr="✓ Merci ! Nous avons reçu votre email. Nous vous enverrons le pack." data-en="✓ Thanks! We got your email. We will send you the pack.">✓ Mèsi! Nou resevwa imèl ou. N ap voye pakè a ba ou.</div>
-    </div>
-    <div class="pic" aria-hidden="true">
-      <div><img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'></div><div class="big">AI</div><div>🚀</div>
-      <div>📚</div><div>💼</div><div>🤖</div>
-      <div>🎨</div><div>🎙️</div><div>$</div>
-    </div>
-  </div>
-</section>
-
 <!-- ===================== FINAL CONVERSION ===================== -->
 <section style="padding: clamp(70px,9vw,110px) 0; text-align:center; border-top:1px solid var(--line-2);">
   <div class="narrow">
@@ -1926,32 +1889,21 @@
 </script>
 
 <script>
-  // Newsletter (Kreyòl AI Prompt Pack) signup → your Formspree inbox.
+  // Email box: the address goes to the Formspree inbox, then the 15 prompts open.
   (function(){
-    var f = document.getElementById('news-form');
-    if (!f) return;
-    f.addEventListener('submit', function(e){
-      e.preventDefault();
-      var el = document.getElementById('news-email');
-      var email = el ? el.value.trim() : '';
-      if (!email) { if (el) el.focus(); return; }
-      var endpoint = (window.KAH_CONFIG && window.KAH_CONFIG.FORMSPREE_URL) || '';
-      var msg = document.getElementById('news-msg');
-      var btn = f.querySelector('button[type=submit]');
-      if (btn) btn.disabled = true;
-      function done(ok){
-        if (btn) btn.disabled = false;
-        if (ok){ if (msg) msg.style.display = 'block'; f.reset(); location.href = 'pake-prompt.html'; }
-        else { alert('Oops — mesaj la pa pati. Eseye ankò.'); }
-      }
-      if (!endpoint) { done(true); return; }
-      fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, source: 'newsletter', _subject: 'Nouvo enskripsyon Newsletter — KreyòlAIHub' })
-      }).then(function(r){ done(r.ok); }).catch(function(){ done(false); });
+    var f = document.getElementById('news-form'), el = document.getElementById('news-email'), btn = f.querySelector('button');
+    f.addEventListener('submit', async function(e){
+      e.preventDefault(); btn.disabled = true;
+      var sent = false;
+      try {
+        var r = await fetch(window.KAH_CONFIG.FORMSPREE_URL, { method:'POST', headers:{ 'Accept':'application/json', 'Content-Type':'application/json' },
+          body: JSON.stringify({ email: el.value.trim(), source: 'prompt pack', _subject: 'Nouvo imèl: 15 prompt (KreyòlAIHub)' }) });
+        sent = r.ok;
+      } catch (x){}
+      btn.disabled = false;
+      if (sent) location.href = 'pake-prompt.html';
+      else alert({ kw:'Imèl la pa pati. Eseye ankò.', fr:'L’envoi a échoué. Réessayez.', en:'It did not send. Please try again.' }[(window.kahLang && window.kahLang()) || 'kw']);
     });
   })();
 </script>
-
 </body></html>
