@@ -1703,13 +1703,12 @@
 (function(){
   function cfg(k,d){ return (window.KAH_CONFIG && window.KAH_CONFIG[k]) || d; }
   var WORKER = cfg('WORKER_URL', 'https://kreyolaihubproxy.kreyolaihub.workers.dev');
-  var MODEL  = cfg('MODEL', 'claude-haiku-4-5-20251001');
-  var DEMO_MODEL = 'claude-sonnet-5';   // same model as Grann, Lakay Pale and Lekòl AI: better Kreyòl
+  var DEMO_MODEL = cfg('KREYOL_MODEL', 'claude-sonnet-5-6');   // same model as Grann, Lakay Pale and Lekòl AI: better Kreyòl
   var TASKS = {
     translate: "You are a precise translator. Translate the user's text into natural, fluent Haitian Creole (Kreyòl Ayisyen). Output only the translation, nothing else.",
     email:     "You are a writing assistant. From the user's notes, write one clear, professional email in the same language as the notes (default Haitian Creole). Include a subject line. Keep it concise.",
     summarize: "Summarize the user's text into 3–5 short, clear bullet points in Haitian Creole (Kreyòl Ayisyen).",
-    explain:   "Explain the user's topic simply and warmly in Haitian Creole (Kreyòl Ayisyen), as if to a curious beginner. Use short sentences."
+    explain:   "Explain the user's topic simply and warmly in Haitian Creole (Kreyòl Ayisyen), as if to a curious beginner. Use short sentences. At most 120 words, no greeting and no question at the end."
   };
   // How to write good Kreyòl. Added to every demo task that answers in Kreyòl.
   var KREYOL = "\n\nKREYÒL RULES (follow strictly):\n" +
@@ -1718,6 +1717,8 @@
     "- Put no preposition before a day: 'samdi', 'lendi maten', never 'sou samdi'.\n" +
     "- Put la, a, an, lan or nan after the noun: 'boutik la', 'kay la', 'machin nan'. Plural is 'yo'.\n" +
     "- Use te, ap and pral for tense: 'li te vini', 'l ap vini', 'li pral vini'.\n" +
+    "- Write 'tradwi' (never 'tradui'), 'AI' (never 'IA'), 'p ap' (never 'pap'), 'youn', 'solèy', 'kondui', 'eksplike'.\n" +
+    "- Plain text only: no #, no **, no tables. For a list, start each line with '• '.\n" +
     "- Keep names, numbers, dates, amounts of money, phone numbers and links exactly as given.\n" +
     "EXAMPLES:\n" +
     "'The shop opens at nine on Saturday.' = 'Boutik la louvri a nevè samdi.'\n" +
@@ -1780,16 +1781,9 @@
     out.innerHTML = '<span class="pg-skel"><b></b><b></b><b></b><b></b></span>';
     var finish = function(){ if (panel) panel.classList.remove('is-streaming'); setState('ready'); run.disabled = false; run.textContent = label; };
     try {
-      var res = await fetch(WORKER, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: DEMO_MODEL, max_tokens: 1000, system: TASKS[task] + KREYOL, messages: [{ role:'user', content: input }] })
-      });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      var data = await res.json();
-      var reply = Array.isArray(data.content) ? data.content.map(function(c){ return c.text || ''; }).join('').trim()
-                : (data.text || data.completion || '');
+      var reply = await window.kahAskAI(WORKER, DEMO_MODEL, TASKS[task] + KREYOL, [{ role:'user', content: input }]);
       if (!reply) reply = FAIL[lang()] || FAIL.kw;
+      reply = reply.replace(/^\s*#{1,6}\s+/gm, '').replace(/\*\*/g, '').replace(/^(\s*)[-*]\s+/gm, '$1• ');
       // small beat so the skeleton reads as "generating", then stream in
       setTimeout(function(){ typewriter(reply, finish); }, 280);
     } catch (e){

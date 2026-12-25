@@ -1,11 +1,10 @@
 // Shared chat client for KreyòlAIHub demos.
-// Talks to the Cloudflare Worker proxy that fronts Claude Haiku 4.5.
+// Talks to the Cloudflare Worker proxy that fronts Claude.
 (function(){
   // site/config.js is the single source of truth (read at call time).
   function cfg(key, dflt){ return (window.KAH_CONFIG && window.KAH_CONFIG[key]) || dflt; }
   const DEFAULT_WORKER = 'https://kreyolaihubproxy.kreyolaihub.workers.dev';
-  const MODEL_FALLBACK = 'claude-haiku-4-5-20251001';
-  const MAX_TOKENS = 800;
+  const MODEL_FALLBACK = 'claude-sonnet-5-6';
 
   // Grann's full personality + cultural knowledge (shared by both Grann demos).
   const GRANN_SYSTEM =
@@ -42,7 +41,7 @@
     "ESPRI OU: Ou pote sajès, kouraj ak fyète Ayisyen. Ou fè chak pitit santi yo lakay, renmen, e fyè pou kilti yo. Ayiti se yon trezò, e ou se gadyen istwa li.";
 
   // Grann, Lakay & Lekòl need accurate, nuanced Kreyòl, so they use a stronger model for quality.
-  const KREYOL_MODEL = 'claude-sonnet-5';
+  const KREYOL_MODEL = cfg('KREYOL_MODEL', 'claude-sonnet-5-6');   // set in config.js
 
   const PERSONAS = {
     grann: {
@@ -89,6 +88,10 @@
       lang: "ht"
     }
   };
+
+  // Spelling the owner wants in every tool.
+  const SPELL = "\n\nÒTOGRAF — toujou ekri: « solèy » (pa « soley »), « tradwi » (pa « tradui »), « p ap » (pa « pap »), « youn », « sonje », « kondui », « eksplike », « AI » (pa « IA »). Pa sèvi ak * pou italik. Yon istwa konplè gen 200 mo pou pi plis, epi li toujou gen yon fen.";
+  Object.keys(PERSONAS).forEach(k => { PERSONAS[k].system += SPELL; });
 
   // Build a UI handler for every <form class="chat-input" data-bot="X">
   document.addEventListener('DOMContentLoaded', () => {
@@ -155,36 +158,14 @@
 
       let reply = '';
       try {
-        const res = await fetch(cfg('WORKER_URL', DEFAULT_WORKER), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model: persona.model || cfg('MODEL', MODEL_FALLBACK),
-            max_tokens: MAX_TOKENS,
-            system: persona.system,
-            messages: history
-          })
-        });
-        if (!res.ok) throw new Error('Worker '+res.status);
-        const data = await res.json();
-        // Anthropic-style response: {content:[{type:'text', text:'...'}]}
-        if (Array.isArray(data.content)) {
-          reply = data.content.map(c => c.text || '').join('').trim();
-        } else if (typeof data.completion === 'string') {
-          reply = data.completion;
-        } else if (typeof data.text === 'string') {
-          reply = data.text;
-        } else if (data.error) {
-          reply = '⚠️ ' + (data.error.message || JSON.stringify(data.error));
-        } else {
-          reply = '⚠️ Reponn lan vid. Eseye ankò nan yon ti moman.';
-        }
+        reply = await window.kahAskAI(cfg('WORKER_URL', DEFAULT_WORKER), persona.model || MODEL_FALLBACK, persona.system, history);
       } catch (e) {
         reply = '⚠️ Pa ka kontakte Grann/Lekòl AI kounye a. Tcheke koneksyon w. (' + e.message + ')';
       }
       typing.remove();
-      append('ai', reply);
-      history.push({ role: 'assistant', content: reply });
+      const ok = reply && reply.indexOf('⚠️') !== 0;
+      append('ai', reply || '⚠️ Repons lan pa rive. Eseye ankò nan yon ti moman.');
+      if (ok) history.push({ role: 'assistant', content: reply }); else history.pop();
       input.disabled = false;
       button.disabled = false;
       input.focus();
