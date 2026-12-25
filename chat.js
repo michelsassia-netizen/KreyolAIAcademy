@@ -3,7 +3,7 @@
 (function(){
   // site/config.js is the single source of truth (read at call time).
   function cfg(key, dflt){ return (window.KAH_CONFIG && window.KAH_CONFIG[key]) || dflt; }
-  const DEFAULT_WORKER = 'https://kreyolaihubproxy.kreyolaihub.workers.dev';
+  const DEFAULT_WORKER = 'https://kreyolaihub2.kreyolaihub.workers.dev';
   const MODEL_FALLBACK = 'claude-sonnet-5-6';
 
   // Grann's full personality + cultural knowledge (shared by both Grann demos).
