@@ -1787,7 +1787,8 @@
       // small beat so the skeleton reads as "generating", then stream in
       setTimeout(function(){ typewriter(reply, finish); }, 280);
     } catch (e){
-      setTimeout(function(){ typewriter(FAIL[lang()] || FAIL.kw, finish); }, 420);
+      var lim = window.kahLimitMessage && window.kahLimitMessage(e.status);
+      setTimeout(function(){ typewriter(lim || FAIL[lang()] || FAIL.kw, finish); }, 420);
     }
   }
 

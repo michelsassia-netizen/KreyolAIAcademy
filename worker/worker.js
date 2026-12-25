@@ -47,8 +47,8 @@ const DEFAULTS = {
   MAX_JSON_BYTES: 131072, // 128 KB request body
   MAX_AUDIO_BYTES: 20971520, // 20 MB audio upload
   RL_PER_MIN: 15,         // requests per IP per minute
-  RL_PER_DAY: 300,        // requests per IP per day
-  RL_GLOBAL_PER_DAY: 5000,// total requests across ALL users per day (spend cap)
+  RL_PER_DAY: 10,         // requests per IP per day
+  RL_GLOBAL_PER_DAY: 100, // total requests across ALL users per day (spend cap)
 };
 
 function cfgList(env, key) {

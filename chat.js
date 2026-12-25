@@ -82,14 +82,16 @@
       button.disabled = true;
       const typing = append('ai', '', { typing: true });
 
-      let reply = '';
+      let reply = '', limited = false;
       try {
         reply = await window.kahAskAI(cfg('WORKER_URL', DEFAULT_WORKER), persona.model || MODEL_FALLBACK, { promptId: persona.promptId }, history);
       } catch (e) {
-        reply = '⚠️ Pa ka kontakte Grann/Lekòl AI kounye a. Tcheke koneksyon w. (' + e.message + ')';
+        const lim = window.kahLimitMessage && window.kahLimitMessage(e.status);
+        if (lim) { reply = lim; limited = true; }
+        else reply = '⚠️ Pa ka kontakte Grann/Lekòl AI kounye a. Tcheke koneksyon w. (' + e.message + ')';
       }
       typing.remove();
-      const ok = reply && reply.indexOf('⚠️') !== 0;
+      const ok = !limited && reply && reply.indexOf('⚠️') !== 0;
       append('ai', reply || '⚠️ Repons lan pa rive. Eseye ankò nan yon ti moman.');
       if (ok) history.push({ role: 'assistant', content: reply }); else history.pop();
       input.disabled = false;

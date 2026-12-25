@@ -199,19 +199,19 @@
       if(ASKS_PRICE.test(text)) return sendFixed(text,'price');
       busy=true;
       add('u',text); history.push({role:'user',content:text});
-      var typing=add('a','',{typing:true}), reply='', failed=false;
+      var typing=add('a','',{typing:true}), reply='', failed=false, limitMsg='';
       // Match the page language: the site is showing KW / FR / EN — reply in that language.
       var sys = SYSTEM + "\n\nThe website is shown in " + langName() + ". Reply in " + langName() + " unless the visitor clearly writes in another language.";
       try{
         // 1024 is the most the worker allows. The model's own thinking counts in it.
         var res=await fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({model:MODEL,max_tokens:1024,system:sys,messages:history})});
-        if(!res.ok) throw new Error('w'+res.status);
+        if(!res.ok){ if(window.kahLimitMessage) limitMsg=window.kahLimitMessage(res.status); throw new Error('w'+res.status); }
         var data=await res.json();
         if(Array.isArray(data.content)) reply=data.content.map(function(c){return c.text||'';}).join('').trim();
       }catch(e){}
       typing.remove(); busy=false;
-      if(!reply){ add('a',t(T.err)); history.pop(); return; }
+      if(!reply){ add('a', limitMsg || t(T.err)); history.pop(); return; }
       if(wrongMoney(reply)) return showFixed('price');
       add('a',reply); history.push({role:'assistant',content:reply});
     }

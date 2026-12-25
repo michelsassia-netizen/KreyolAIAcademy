@@ -75,7 +75,7 @@
     for (let i = 0; i < 3; i++) {
       const res = await fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json' },
         body: JSON.stringify(Object.assign({ model: model, max_tokens: 1024, messages: msgs }, base)) });
-      if (!res.ok) { if (text) break; throw new Error('HTTP ' + res.status); }
+      if (!res.ok) { if (text) break; const err = new Error('HTTP ' + res.status); err.status = res.status; throw err; }
       const data = await res.json();
       const part = Array.isArray(data.content) ? data.content.map(c => c.text || '').join('') : '';
       text += part;
@@ -85,6 +85,25 @@
       text = text.trimEnd();
     }
     return text.trim();
+  };
+
+  // Friendly, trilingual message shown when a usage limit is reached (429) or the
+  // daily budget is full (503). Returns '' for any other status.
+  window.kahLimitMessage = function(status){
+    const l = (window.kahLang && window.kahLang()) || 'kw';
+    const M = {
+      limit: { // 429 — per-minute or per-day visitor limit
+        kw: "⏳ Ou rive nan limit mesaj ou pou kounye a. Tanpri eseye ankò pita.",
+        fr: "⏳ Vous avez atteint votre limite de messages pour le moment. Réessayez un peu plus tard.",
+        en: "⏳ You've reached your message limit for now. Please try again later." },
+      busy: { // 503 — global daily budget reached
+        kw: "🙏 AI a okipe anpil kounye a. Tanpri eseye ankò pita.",
+        fr: "🙏 L'IA est très sollicitée en ce moment. Réessayez un peu plus tard.",
+        en: "🙏 The AI is very busy right now. Please try again later." }
+    };
+    if (status === 429) return M.limit[l] || M.limit.en;
+    if (status === 503) return M.busy[l] || M.busy.en;
+    return '';
   };
 
   function activePage(){
