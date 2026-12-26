@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ht"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Tools in Haitian Creole — Grann AI, Lekòl, Lakay Pale | KreyòlAIHub</title>
 <meta name="description" content="Zouti AI ki pale Kreyòl Ayisyen. Try live AI assistants in Haitian Creole: Grann AI (Haitian wisdom & proverbs), Lekòl AI (homework tutor), and Lakay Pale (Kreyòl conversation practice).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://kreyolaihub.com/tools.html">
-<meta name="keywords" content="AI Kreyòl, AI an Kreyòl, aprann AI, AI Ayiti, AI Haiti, learn AI Haitian Creole, Haitian Creole AI, Kreyòl Ayisyen AI, artificial intelligence Haiti, KreyòlAIHub, Grann AI">
+<meta name="keywords" content="AI Kreyòl, AI an Kreyòl, zouti AI Ayiti, Haitian Creole AI, Grann AI, Lakay Pale, Lekòl AI, KreyòlAIHub">
 <meta name="author" content="KreyòlAIHub">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -18,212 +18,21 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://kreyolaihub.com/tools.html">
 <meta property="og:title" content="AI Tools in Haitian Creole — Grann AI, Lekòl, Lakay Pale | KreyòlAIHub">
-<meta property="og:description" content="Zouti AI ki pale Kreyòl Ayisyen. Try live AI assistants in Haitian Creole: Grann AI (Haitian wisdom & proverbs), Lekòl AI (homework tutor), and Lakay Pale (Kreyòl conversation practice).">
+<meta property="og:description" content="Zouti AI ki pale Kreyòl Ayisyen. Try live AI assistants in Haitian Creole: Grann AI, Lekòl AI, and Lakay Pale.">
 <meta property="og:image" content="https://kreyolaihub.com/assets/og-card-2026.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KreyòlAIHub — AI an Kreyòl. San limit.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Tools in Haitian Creole — Grann AI, Lekòl, Lakay Pale | KreyòlAIHub">
-<meta name="twitter:description" content="Zouti AI ki pale Kreyòl Ayisyen. Try live AI assistants in Haitian Creole: Grann AI (Haitian wisdom & proverbs), Lekòl AI (homework tutor), and Lakay Pale (Kreyòl conversation practice).">
+<meta name="twitter:title" content="AI Tools in Haitian Creole | KreyòlAIHub">
+<meta name="twitter:description" content="Try live AI assistants in Haitian Creole: Grann AI, Lekòl AI, and Lakay Pale.">
 <meta name="twitter:image" content="https://kreyolaihub.com/assets/og-card-2026.png">
 <link rel="stylesheet" href="styles.css">
 <style>
-  .tools-hero {
-    background: transparent;
-    padding: 80px 0 60px;
-    text-align: center;
-    border-bottom: 1px solid var(--line-2);
-    position: relative; overflow: hidden;
-  }
-  .tools-hero::before {
-    content:""; position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse 800px 300px at 50% 0%, rgba(255,181,71,0.10), transparent 70%);
-    pointer-events: none;
-  }
-  .tools-hero > * { position: relative; }
-  .tools-hero p { color: var(--ink-3); font-size: 18px; max-width: 640px; margin: 20px auto 0; line-height: 1.6; }
-  .tools-hero .hero-photo {
-    margin: 36px auto 0; max-width: 1000px;
-    border-radius: var(--r-lg);
-    overflow: hidden; border: 1px solid var(--line);
-    aspect-ratio: 21/9; position: relative;
-  }
-  .tools-hero .hero-photo image-slot {
-    display: block; width: 100%; height: 100%;
-    border: 0;
-    background: linear-gradient(135deg, rgba(255,181,71,0.08), rgba(52,224,140,0.05));
-  }
-  .tool-meta .photo {
-    margin-top: 24px; border-radius: var(--r-lg); overflow: hidden;
-    aspect-ratio: 4/3; border: 1px solid var(--line);
-  }
-  .tool-meta .photo image-slot {
-    display: block; width: 100%; height: 100%; border: 0;
-    background: linear-gradient(135deg, rgba(255,181,71,0.06), rgba(52,224,140,0.04));
-  }
-
-  .tool-section {
-    padding: 90px 0;
-    border-bottom: 1px solid var(--line-2);
-  }
-  .tool-section:nth-child(even) { background: var(--bg-2); }
-
-  .tool-row {
-    display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start;
-  }
-  .tool-meta .icon-lg {
-    width: 80px; height: 80px; border-radius: 22px;
-    background: var(--surface); border: 1px solid var(--line);
-    display: inline-flex; align-items: center; justify-content: center; font-size: 40px;
-    box-shadow: var(--shadow-md);
-    margin-bottom: 24px;
-    backdrop-filter: blur(20px);
-  }
-  .tool-meta h2 { font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 14px; }
-  .tool-meta p { color: var(--ink-3); font-size: 16px; max-width: 460px; line-height: 1.65; }
-  .tool-meta .tag-row { margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .badge-live { background: rgba(52,224,140,0.15); color: var(--green); padding: 4px 12px; border-radius: 999px; font-family: 'Poppins'; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid rgba(52,224,140,0.25); }
-  .badge-soon { background: var(--surface-2); color: var(--ink-4); padding: 4px 12px; border-radius: 999px; font-family: 'Poppins'; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--line); }
-  .ext-link {
-    display: inline-flex; align-items: center; gap: 10px;
-    margin-top: 24px;
-    color: var(--amber); font-family: 'Poppins'; font-weight: 600; font-size: 15px;
-    border-bottom: 1px solid var(--amber); padding-bottom: 4px;
-    transition: gap .2s;
-  }
-  .ext-link:hover { gap: 14px; }
-
-  /* Chat panel */
-  .chat-panel {
-    background: var(--bg-2); border-radius: var(--r-lg); border: 1px solid var(--line);
-    box-shadow: var(--shadow-lg);
-    display: flex; flex-direction: column;
-    min-height: 480px; overflow: hidden;
-    backdrop-filter: blur(20px);
-    position: relative;
-  }
-  .chat-panel::before {
-    content:""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(to right, transparent, var(--amber), transparent);
-    opacity: 0.4; z-index: 5;
-  }
-  .chat-header {
-    padding: 18px 22px; border-bottom: 1px solid var(--line-2);
-    display: flex; align-items: center; gap: 14px; background: var(--surface);
-  }
-  .chat-header .av {
-    width: 38px; height: 38px; border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 20px;
-  }
-  .chat-header .meta { flex: 1; }
-  .chat-header .name { font-family: 'Poppins'; font-weight: 700; color: var(--ink); font-size: 15px; }
-  .chat-header .sub { font-size: 12px; color: var(--ink-4); display: flex; gap: 8px; align-items: center; letter-spacing: 0.04em; }
-  .chat-header .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
-  .chat-body {
-    flex: 1; padding: 24px; overflow-y: auto;
-    display: flex; flex-direction: column; gap: 14px;
-    background: var(--bg);
-    max-height: 480px;
-  }
-  .msg { display: flex; gap: 10px; align-items: flex-start; }
-  .msg.user { flex-direction: row-reverse; }
-  .msg .bubble {
-    max-width: 80%; padding: 12px 16px; border-radius: 16px;
-    font-size: 14.5px; line-height: 1.55; color: var(--ink);
-  }
-  .msg.user .bubble {
-    background: var(--amber); color: var(--bg);
-    border-bottom-right-radius: 4px;
-    font-weight: 500;
-  }
-  .msg.ai .bubble {
-    background: var(--surface); border: 1px solid var(--line);
-    border-bottom-left-radius: 4px;
-  }
-  .msg .av {
-    width: 30px; height: 30px; border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 16px; flex-shrink: 0;
-  }
-  .typing .bubble {
-    display: inline-flex; align-items: center; gap: 4px;
-  }
-  .typing .dot {
-    width: 6px; height: 6px; border-radius: 50%; background: var(--amber);
-    animation: typing 1.2s infinite;
-  }
-  .typing .dot:nth-child(2) { animation-delay: 0.15s; }
-  .typing .dot:nth-child(3) { animation-delay: 0.3s; }
-  @keyframes typing { 0%,60%,100%{transform:translateY(0); opacity: 0.4;} 30%{transform:translateY(-4px); opacity:1;} }
-
-  .chat-input {
-    border-top: 1px solid var(--line-2); padding: 16px;
-    display: flex; gap: 10px; background: var(--bg-2);
-  }
-  .chat-input input {
-    flex: 1; padding: 12px 18px; border-radius: var(--r-pill);
-    border: 1px solid var(--line); font-size: 14.5px;
-    font-family: 'Noto Sans'; color: var(--ink);
-    background: var(--surface);
-  }
-  .chat-input input::placeholder { color: var(--ink-4); }
-  .chat-input input:focus { outline: none; border-color: var(--amber); background: var(--surface-2); }
-  .chat-input button {
-    background: var(--amber); color: var(--bg); border: 0;
-    border-radius: var(--r-pill); padding: 0 24px; font-family: 'Poppins'; font-weight: 700; font-size: 14px;
-    cursor: pointer; transition: background .15s;
-  }
-  .chat-input button:hover { background: var(--amber-3); }
-  .chat-input button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  .chat-quick {
-    padding: 12px 16px 0; display: flex; gap: 8px; flex-wrap: wrap;
-    background: var(--bg-2);
-  }
-  .chat-quick button {
-    background: var(--surface); border: 1px solid var(--line); color: var(--ink-2);
-    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-family: 'Poppins'; font-weight: 500;
-    cursor: pointer; transition: all .15s;
-  }
-  .chat-quick button:hover { background: var(--amber); color: var(--bg); border-color: var(--amber); }
-
-  /* Coming-soon card */
-  .soon-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
-  .soon-card {
-    background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r-lg);
-    padding: 28px 24px;
-    backdrop-filter: blur(20px);
-  }
-  .soon-card .emoji { font-size: 32px; filter: grayscale(0.3); opacity: 0.85; }
-  .soon-card h3 { font-size: 19px; margin: 14px 0 8px; color: var(--ink-2); }
-  .soon-card p { font-size: 13px; color: var(--ink-4); margin: 0 0 14px; line-height: 1.55; }
-  .soon-card .when {
-    font-family: 'Poppins'; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--amber);
-  }
-
-  /* Disabled chat preview */
-  .disabled-chat {
-    background: var(--surface); border-radius: var(--r-lg); border: 1px dashed var(--line);
-    padding: 56px 36px; text-align: center;
-    color: var(--ink-3); font-family: 'Poppins'; font-weight: 500;
-    backdrop-filter: blur(20px);
-  }
-  .disabled-chat .big { font-size: 20px; color: var(--ink); margin-bottom: 8px; }
-
-  @media (max-width: 900px) {
-    .tool-row { grid-template-columns: 1fr; }
-    .soon-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 500px) {
-    .soon-grid { grid-template-columns: 1fr; }
-  }
+  .tools-hero{text-align:center; padding:clamp(54px,8vw,96px) 0 clamp(8px,2vw,20px); position:relative; overflow:hidden}
+  .tools-hero::before{content:""; position:absolute; inset:0; background:radial-gradient(ellipse 820px 320px at 50% -10%, rgba(8,102,245,.16), transparent 70%); pointer-events:none}
+  .tools-hero > *{position:relative}
+  .tools-hero h1{margin-top:16px; font-size:clamp(34px,6vw,58px)}
+  .tools-hero h1 .accent{color:var(--cyan)}
+  .tools-hero p{color:var(--ink-3); font-size:18px; max-width:620px; margin:16px auto 0; line-height:1.6}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme-aishare.css">
 </head>
 <body data-page="tools">
 
@@ -231,140 +40,43 @@
 
 <header class="tools-hero">
   <div class="container">
-    <div class="eyebrow" style="justify-content:center;" data-kw="Zouti AI" data-fr="Outils IA" data-en="AI Tools">Zouti AI</div>
-    <h1 style="margin-top: 18px;" data-kw="AI ki <span style='color: var(--red);'>vrèman</span> pale Kreyòl." data-fr="Une IA qui parle <span style='color: var(--red);'>vraiment</span> créole." data-en="AI that <span style='color: var(--red);'>actually</span> speaks Kreyòl.">AI ki <span style="color: var(--red);">vrèman</span> pale Kreyòl.</h1>
-    <p data-kw="Twa zouti disponib jodi a. Tout gratis pou eseye, tout mache ak Claude." data-fr="Trois outils disponibles aujourd'hui. Tous gratuits à essayer, propulsés par Claude." data-en="Three tools live today. All free to try, all powered by Claude.">Twa zouti disponib jodi a. Tout gratis pou eseye, tout mache ak Claude.</p>
-    <div class="hero-photo">
-      <image-slot id="tools-hero" shape="rect" src="assets/ph/tools-hero.svg" placeholder="Drop a wide hero image — AI tools in Haitian hands, screen + skyline montage"></image-slot>
-    </div>
+    <div class="eyebrow" style="justify-content:center" data-kw="Zouti AI" data-fr="Outils AI" data-en="AI Tools">Zouti AI</div>
+    <h1 data-kw="AI ki <span class='accent'>vrèman</span> pale Kreyòl." data-fr="Une AI qui parle <span class='accent'>vraiment</span> créole." data-en="AI that <span class='accent'>actually</span> speaks Kreyòl.">AI ki <span class="accent">vrèman</span> pale Kreyòl.</h1>
+    <p data-kw="Twa asistan disponib jodi a. Tout gratis pou eseye, tout mache ak Claude. Chwazi youn epi kòmanse pale." data-fr="Trois assistants disponibles aujourd'hui. Tous gratuits à essayer, propulsés par Claude. Choisissez-en un et commencez à parler." data-en="Three assistants live today. All free to try, all powered by Claude. Pick one and start talking.">Twa asistan disponib jodi a. Tout gratis pou eseye, tout mache ak Claude. Chwazi youn epi kòmanse pale.</p>
   </div>
 </header>
 
-<!-- ===================== LAKAY PALE ===================== -->
-<section class="tool-section" id="lakay">
-  <div class="container tool-row">
-    <div class="tool-meta">
-      <div class="icon-lg" style="background: rgba(255,77,94,0.15); border-color: rgba(255,77,94,0.25);">🗣️</div>
-      <h2>Lakay Pale</h2>
-      <p data-kw="Pratike konvèsasyon ak yon AI ki reponn an Kreyòl Ayisyen. Eseye ekspresyon, jagon, menm jouman — Lakay Pale swiv." data-fr="Pratiquez la conversation avec une IA qui répond en créole haïtien. Essayez expressions, argot, même insultes — Lakay Pale suit." data-en="Conversation practice with an AI that speaks Haitian Creole back. Try idioms, slang, even insults — Lakay Pale keeps up.">Pratike konvèsasyon ak yon AI ki reponn an Kreyòl Ayisyen. Eseye ekspresyon, jagon, menm jouman — Lakay Pale swiv.</p>
-      <div class="tag-row">
-        <span class="badge-live" data-kw="● Disponib" data-fr="● En ligne" data-en="● Live">● Disponib</span>
-        <span class="tag" style="background: rgba(255,77,94,0.12); color: var(--red);" data-kw="Pratik Kreyòl" data-fr="Pratique du créole" data-en="Kreyòl practice">Pratik Kreyòl</span>
-      </div>
-      <div class="photo">
-        <image-slot id="tool-lakay" shape="rect" src="assets/ph/lakay.svg" placeholder="Two friends practicing Kreyòl over phones"></image-slot>
-      </div>
+<section class="section" style="padding-top:clamp(30px,5vw,48px)">
+  <div class="container">
+    <div class="ameet-grid" style="margin-top:0">
+      <article class="ameet-card" style="--c:#FFC83D;--btxt:#2a1e00">
+        <img class="ameet-av photo" src="assets/grann-avatar.webp" alt="Grann AI" loading="lazy" decoding="async">
+        <h3>Grann AI</h3>
+        <div class="ameet-role" data-kw="Sajès &amp; kilti" data-fr="Sagesse &amp; culture" data-en="Wisdom &amp; culture">Sajès &amp; kilti</div>
+        <p class="ameet-purpose" data-kw="Dekouvri istwa, pwovèb ak tradisyon Ayisyen avèk yon grann ki toujou pare pou pataje sajès li." data-fr="Découvrez des histoires, des proverbes et des traditions haïtiennes avec une grand-mère toujours prête à partager sa sagesse." data-en="Discover Haitian stories, proverbs and traditions with a grandmother always ready to share her wisdom.">Dekouvri istwa, pwovèb ak tradisyon Ayisyen avèk yon grann ki toujou pare pou pataje sajès li.</p>
+        <a class="cta" href="grann.html" data-kw="Pale ak Grann →" data-fr="Parler à Grann →" data-en="Talk to Grann →">Pale ak Grann →</a>
+      </article>
+      <article class="ameet-card" style="--c:#0866F5;--btxt:#ffffff">
+        <img class="ameet-av logo" src="assets/lakay-pale.webp" alt="Lakay Pale" loading="lazy" decoding="async">
+        <h3>Lakay Pale</h3>
+        <div class="ameet-role" data-kw="Pratike Kreyòl" data-fr="Pratiquer le créole" data-en="Practise Kreyòl">Pratike Kreyòl</div>
+        <p class="ameet-purpose" data-kw="Pale Kreyòl, poze kesyon epi pratike konvèsasyon natirèl nan lang pa w." data-fr="Parlez créole, posez des questions et pratiquez une conversation naturelle dans votre langue." data-en="Speak Kreyòl, ask questions and practise natural conversation in your own language.">Pale Kreyòl, poze kesyon epi pratike konvèsasyon natirèl nan lang pa w.</p>
+        <a class="cta" href="lakay.html" data-kw="Ann pale →" data-fr="Parlons →" data-en="Let's talk →">Ann pale →</a>
+      </article>
+      <article class="ameet-card" style="--c:#23C7E8;--btxt:#06131f">
+        <img class="ameet-av logo" src="assets/lekol-ai.webp" alt="Lekòl AI" loading="lazy" decoding="async">
+        <h3>Lekòl AI</h3>
+        <div class="ameet-role" data-kw="Devwa &amp; lekòl" data-fr="Devoirs &amp; école" data-en="Homework &amp; school">Devwa &amp; lekòl</div>
+        <p class="ameet-purpose" data-kw="Aprann pi fasil avèk yon asistan ki eksplike leson yo etap pa etap, an Kreyòl." data-fr="Apprenez plus facilement avec un assistant qui explique les leçons étape par étape, en créole." data-en="Learn more easily with an assistant that explains lessons step by step, in Kreyòl.">Aprann pi fasil avèk yon asistan ki eksplike leson yo etap pa etap, an Kreyòl.</p>
+        <a class="cta" href="lekol.html" data-kw="Kòmanse aprann →" data-fr="Commencer à apprendre →" data-en="Start learning →">Kòmanse aprann →</a>
+      </article>
     </div>
-    <div class="chat-panel" id="lakay-chat">
-      <div class="chat-header">
-        <div class="av" style="background: rgba(255,77,94,0.18); border-radius: 50%; width: 40px; height: 40px;">🗣️</div>
-        <div class="meta">
-          <div class="name">Lakay Pale</div>
-          <div class="sub"><span class="dot"></span><span data-kw="Anliy · pale Kreyòl natirèl" data-fr="En ligne · créole naturel" data-en="Online · natural Kreyòl">Anliy · pale Kreyòl natirèl</span></div>
-        </div>
-      </div>
-      <div class="chat-body" data-empty="true">
-        <div class="msg ai"><span class="av" style="background: rgba(255,77,94,0.18);">🗣️</span><div class="bubble">Sak pase! <img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> Mwen se Lakay Pale. Pale avè m an Kreyòl sou nenpòt bagay — n ap pratike ansanm. Sa k ap pase jodi a?</div></div>
-      </div>
-      <div class="chat-quick">
-        <button data-q="Sak pase? Kijan jounen w ye?">Salye m</button>
-        <button data-q="Aprann mwen kèk ekspresyon Kreyòl chak jou.">Ekspresyon</button>
-        <button data-q="Ann pale sou manje Ayisyen.">Pale sou manje</button>
-      </div>
-      <form class="chat-input" data-bot="lakay">
-        <input type="text" placeholder="Pale ak Lakay nan Kreyòl…" data-kw-placeholder="Pale ak Lakay nan Kreyòl…" data-fr-placeholder="Parlez à Lakay en créole…" data-en-placeholder="Chat with Lakay in Kreyòl…" required="">
-        <button type="submit" data-kw="Voye" data-fr="Envoyer" data-en="Send">Voye</button>
-      </form>
-    </div>
+    <p style="text-align:center; color:var(--ink-4); font-size:13px; margin-top:28px; line-height:1.55; max-width:640px; margin-left:auto; margin-right:auto" data-kw="⚠️ AI ka fè erè. Verifye enfòmasyon enpòtan sou edikasyon, sante, finans, imigrasyon oswa sekirite ak yon pwofesyonèl kalifye." data-fr="⚠️ L'AI peut se tromper. Vérifiez les informations importantes (éducation, santé, finances, immigration, sécurité) auprès d'un professionnel qualifié." data-en="⚠️ AI can make mistakes. Verify important information about education, health, finance, immigration, or safety with a qualified professional.">⚠️ AI ka fè erè. Verifye enfòmasyon enpòtan sou edikasyon, sante, finans, imigrasyon oswa sekirite ak yon pwofesyonèl kalifye.</p>
   </div>
 </section>
-
-<!-- ===================== GRANN AI ===================== -->
-<section class="tool-section" id="grann">
-  <div class="container tool-row">
-    <div class="tool-meta">
-      <div class="icon-lg" style="background: rgba(255,181,71,0.18); border-color: rgba(255,181,71,0.3); box-shadow: var(--glow-amber);">👵🏾</div>
-      <h2>Grann AI</h2>
-      <p data-kw="Granmè dijital Ayisyen w lan — pwovèb, istwa Krik-Krak, aprantisaj Kreyòl pou timoun. Cho, saj, toujou disponib." data-fr="Votre grand-mère haïtienne numérique — proverbes, histoires Krik-Krak, créole pour les enfants. Chaleureuse, sage, toujours disponible." data-en="Your digital Haitian grandmother — proverbs, Krik-Krak stories, kids' Kreyòl learning. Warm, wise, always available.">Granmè dijital Ayisyen w lan — pwovèb, istwa Krik-Krak, aprantisaj Kreyòl pou timoun. Cho, saj, toujou disponib.</p>
-      <div class="tag-row">
-        <span class="badge-live" data-kw="● Disponib" data-fr="● En ligne" data-en="● Live">● Disponib</span>
-        <span class="tag" style="background: rgba(244,195,0,0.18); color: #a17a00;" data-kw="Pou fanmi" data-fr="Pour les familles" data-en="For families">Pou fanmi</span>
-      </div>
-      <a class="ext-link" href="grann.html" data-kw="Ouvri Grann konplè" data-fr="Ouvrir Grann en plein écran" data-en="Open the full Grann experience">Ouvri Grann konplè</a>
-      <div class="photo">
-        <image-slot id="tool-grann" shape="rect" src="assets/ph/grann-tool.svg" placeholder="A Haitian grandmother on a porch — warm tones"></image-slot>
-      </div>
-    </div>
-    <div class="chat-panel" id="grann-chat">
-      <div class="chat-header">
-        <div class="av" style="background: rgba(255,181,71,0.20); border-radius: 50%; width: 40px; height: 40px;">👵🏾</div>
-        <div class="meta">
-          <div class="name">Grann AI</div>
-          <div class="sub"><span class="dot"></span><span data-kw="Anliy · reponn an Kreyòl" data-fr="En ligne · répond en créole" data-en="Online · responds in Kreyòl">Anliy · reponn an Kreyòl</span></div>
-        </div>
-      </div>
-      <div class="chat-body" data-empty="true">
-        <div class="msg ai"><span class="av" style="background: rgba(255,181,71,0.18);">👵🏾</span><div class="bubble">Bonjou pitit mwen! Mwen se Grann ou. Èske ou ta renmen tande yon istwa, aprann yon pwovèb, oswa pratike Kreyòl ou? Ki sa k pi enterese w?</div></div>
-      </div>
-      <div class="chat-quick">
-        <button data-q="Rakonte m yon istwa Krik-Krak.">Krik-Krak istwa</button>
-        <button data-q="Anseye m yon pwovèb Ayisyen.">Pwovèb</button>
-        <button data-q="Aprann pitit mwen konte an Kreyòl.">Konte 1–10</button>
-      </div>
-      <form class="chat-input" data-bot="grann">
-        <input type="text" placeholder="Ekri yon mesaj pou Grann…" data-kw-placeholder="Ekri yon mesaj pou Grann…" data-fr-placeholder="Écrivez un message à Grann…" data-en-placeholder="Write a message to Grann…" required="">
-        <button type="submit" data-kw="Voye" data-fr="Envoyer" data-en="Send">Voye</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== LEKÒL AI ===================== -->
-<section class="tool-section" id="lekol">
-  <div class="container tool-row">
-    <div class="tool-meta">
-      <div class="icon-lg" style="background: rgba(91,135,255,0.15); border-color: rgba(91,135,255,0.25);">📚</div>
-      <h2>Lekòl AI</h2>
-      <p data-kw="Yon pwofesè pasyan pou elèv. Matematik, syans, jeyografi, fransè — chak matyè eksplike etap pa etap, an Kreyòl, ak egzanp Ayisyen." data-fr="Un tuteur patient pour les élèves. Maths, sciences, géographie, français — chaque matière expliquée étape par étape, en créole, avec des exemples haïtiens." data-en="A patient tutor for students. Math, science, geography, French — every subject explained step-by-step, in Kreyòl, with Haitian examples.">Yon pwofesè pasyan pou elèv. Matematik, syans, jeyografi, fransè — chak matyè eksplike etap pa etap, an Kreyòl, ak egzanp Ayisyen.</p>
-      <div class="tag-row">
-        <span class="badge-live" data-kw="● Disponib" data-fr="● En ligne" data-en="● Live">● Disponib</span>
-        <span class="tag" style="background: rgba(0,166,81,0.12); color: var(--green);" data-kw="Pou elèv" data-fr="Pour les élèves" data-en="For students">Pou elèv</span>
-      </div>
-      <div class="photo">
-        <image-slot id="tool-lekol" shape="rect" src="assets/ph/lekol.svg" placeholder="Student working at a desk with a book and tablet"></image-slot>
-      </div>
-    </div>
-    <div class="chat-panel" id="lekol-chat">
-      <div class="chat-header">
-        <div class="av" style="background: rgba(91,135,255,0.18); border-radius: 50%; width: 40px; height: 40px;">📚</div>
-        <div class="meta">
-          <div class="name"><span data-kw="Lekòl AI · Pwofesè dijital" data-fr="Lekòl AI · Tuteur numérique" data-en="Lekòl AI · Digital tutor">Lekòl AI · Pwofesè dijital</span></div>
-          <div class="sub"><span class="dot"></span><span data-kw="Anliy · KW/FR/EN" data-fr="En ligne · KW/FR/EN" data-en="Online · KW/FR/EN">Anliy · KW/FR/EN</span></div>
-        </div>
-      </div>
-      <div class="chat-body" data-empty="true">
-        <div class="msg ai"><span class="av" style="background: rgba(91,135,255,0.18);">📚</span><div class="bubble">Bonjou! Mwen pare pou ede ou. Bay mwen yon kestyon devwa, oswa yon konsèp ou pa konprann — m ap eksplike etap pa etap.</div></div>
-      </div>
-      <div class="chat-quick">
-        <button data-q="Eksplike fotosentèz an Kreyòl.">Fotosentèz</button>
-        <button data-q="Ki diferans ant adisyon ak miltiplikasyon?">Matematik baz</button>
-        <button data-q="Rezime istwa Ayiti yo ann eskolè.">Istwa Ayiti</button>
-      </div>
-      <form class="chat-input" data-bot="lekol">
-        <input type="text" placeholder="Ekri yon kestyon devwa…" data-kw-placeholder="Ekri yon kestyon devwa…" data-fr-placeholder="Écrivez une question de devoir…" data-en-placeholder="Type a homework question…" required="">
-        <button type="submit" data-kw="Voye" data-fr="Envoyer" data-en="Send">Voye</button>
-      </form>
-    </div>
-  </div>
-</section>
-
 
 <div id="footer-mount"></div>
 
 <script src="config.js"></script>
 <script src="partials.js"></script>
-<script src="chat.js"></script>
-<script src="image-slot.js"></script>
-
-
 </body></html>

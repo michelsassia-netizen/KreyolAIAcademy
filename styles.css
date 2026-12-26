@@ -370,3 +370,19 @@ html.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html.reveal-ready [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* ---------- meet assistants (premium cards) — shared ---------- */
+.brand-stmt{margin-top:16px;font-family:var(--font-head);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.ameet-grid{display:grid;gap:22px;grid-template-columns:1fr;margin-top:clamp(30px,5vw,48px)}
+@media(min-width:820px){.ameet-grid{grid-template-columns:repeat(3,1fr)}}
+.ameet-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(180deg,#0E1E40,#0A1428);border:1px solid rgba(137,170,214,.18);border-radius:24px;padding:34px 28px;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.ameet-card:hover{transform:translateY(-6px);box-shadow:0 28px 64px rgba(0,0,0,.5)}
+.ameet-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--c)}
+.ameet-av{width:104px;height:104px;border-radius:50%;border:3px solid var(--c);margin-bottom:20px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.ameet-av.photo{object-fit:cover}
+.ameet-av.logo{object-fit:contain;background:#F7F5EF;padding:13px}
+.ameet-card h3{font-size:24px;color:#fff;letter-spacing:-.02em}
+.ameet-role{font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-top:6px}
+.ameet-purpose{color:#aebfda;font-size:15.5px;line-height:1.6;margin:14px 0 26px}
+.ameet-card .cta{margin-top:auto;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-head);font-weight:700;font-size:15px;min-height:50px;padding:0 20px;border-radius:14px;background:var(--c);color:var(--btxt);transition:transform .15s,box-shadow .15s}
+.ameet-card .cta:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(0,0,0,.4)}

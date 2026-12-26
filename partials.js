@@ -149,6 +149,7 @@
                 <img src="assets/logo-lockup.png" class="footer-logo" width="320" height="108" alt="KreyòlAIHub — AI an Kreyòl. San limit." />
               </a>
               <p data-kw="${tl.kw}" data-fr="${tl.fr}" data-en="${tl.en}">${tl[l]}</p>
+              <p data-kw="Lang nou. Teknoloji nou. Avni nou." data-fr="Notre langue. Notre technologie. Notre avenir." data-en="Our language. Our technology. Our future." style="font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-top:10px;">Lang nou. Teknoloji nou. Avni nou.</p>
               <div style="display:flex; gap:10px; margin-top: 18px;">
                 <a href="${WA}" aria-label="WhatsApp gwoup" style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);display:inline-flex;align-items:center;justify-content:center;">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.4 14.2c-.2.6-1.2 1.2-1.7 1.3-.4.1-1 .1-1.6-.1-.4-.1-.8-.3-1.4-.5-2.5-1.1-4.1-3.6-4.2-3.8-.1-.2-1-1.3-1-2.5s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5l-.3.4-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>

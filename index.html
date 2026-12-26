@@ -306,6 +306,22 @@
   .vstrip .vi{display:flex; gap:10px; align-items:flex-start; font-family:var(--font-d); font-weight:600; font-size:14px; color:#c3d2ea; line-height:1.4}
   .vstrip .vd{color:var(--gold); flex:none; font-size:.8em; margin-top:3px}
 
+  /* ---------- meet assistants (premium cards) ---------- */
+  .brand-stmt{margin-top:16px; font-family:var(--font-d); font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold)}
+  .ameet-grid{display:grid; gap:22px; grid-template-columns:1fr; margin-top:clamp(30px,5vw,48px)}
+  @media(min-width:820px){ .ameet-grid{grid-template-columns:repeat(3,1fr)} }
+  .ameet-card{position:relative; display:flex; flex-direction:column; align-items:flex-start; background:linear-gradient(180deg,#0E1E40,#0A1428); border:1px solid rgba(137,170,214,.18); border-radius:24px; padding:34px 28px; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease}
+  .ameet-card:hover{transform:translateY(-6px); box-shadow:0 28px 64px rgba(0,0,0,.5)}
+  .ameet-card::before{content:""; position:absolute; top:0; left:0; right:0; height:3px; background:var(--c)}
+  .ameet-av{width:104px; height:104px; border-radius:50%; border:3px solid var(--c); margin-bottom:20px; box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .ameet-av.photo{object-fit:cover}
+  .ameet-av.logo{object-fit:contain; background:#F7F5EF; padding:13px}
+  .ameet-card h3{font-size:24px; color:#fff; letter-spacing:-.02em}
+  .ameet-role{font-family:var(--font-d); font-weight:700; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin-top:6px}
+  .ameet-purpose{color:#aebfda; font-size:15.5px; line-height:1.6; margin:14px 0 26px}
+  .ameet-card .cta{margin-top:auto; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:9px; font-family:var(--font-d); font-weight:700; font-size:15px; min-height:50px; padding:0 20px; border-radius:14px; background:var(--c); color:var(--btxt); transition:transform .15s, box-shadow .15s}
+  .ameet-card .cta:hover{transform:translateY(-1px); box-shadow:0 12px 30px rgba(0,0,0,.4)}
+
   @media (prefers-reduced-motion:reduce){ *{transition:none!important; scroll-behavior:auto} }
 </style>
 </head>
@@ -356,7 +372,7 @@
     <div class="hero-grid">
       <div>
         <span class="eyebrow" data-kw="Platfòm entèlijans atifisyèl an Kreyòl Ayisyen" data-fr="La plateforme d'intelligence artificielle en créole haïtien" data-en="The artificial-intelligence platform in Haitian Creole">Platfòm entèlijans atifisyèl an Kreyòl Ayisyen</span>
-        <h1 data-kw="AI an Kreyòl.<br><span class='g'>San limit.</span>" data-fr="L'AI en créole.<br><span class='g'>Sans limite.</span>" data-en="AI in Kreyòl.<br><span class='g'>Without limits.</span>">AI an Kreyòl.<br><span class="g">San limit.</span></h1>
+        <h1 data-kw="AI an Kreyòl.<br><span class='g'>Posiblite san limit.</span>" data-fr="L'AI en créole.<br><span class='g'>Des possibilités sans limite.</span>" data-en="AI in Kreyòl.<br><span class='g'>Limitless possibilities.</span>">AI an Kreyòl.<br><span class="g">Posiblite san limit.</span></h1>
         <p class="lead" data-kw="Aprann, kreye, travay epi devlope ide avèk entèlijans atifisyèl ki pale lang ou." data-fr="Apprenez, créez, travaillez et développez vos idées avec une intelligence artificielle qui parle votre langue." data-en="Learn, create, work and develop your ideas with artificial intelligence that speaks your language.">Aprann, kreye, travay epi devlope ide avèk entèlijans atifisyèl ki pale lang ou.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#hero-chat" data-kw="Eseye AI a kounye a" data-fr="Essayez l'AI maintenant" data-en="Try the AI now">Eseye AI a kounye a</a>
@@ -426,23 +442,33 @@
 <!-- ======================= 3. THREE ASSISTANTS (midnight) ======================= -->
 <section class="surface s-deep section" id="assistants">
   <div class="wrap">
-    <div class="head">
-      <span class="eyebrow" data-kw="Twa asistan · Yon fanmi" data-fr="Trois assistants · Une famille" data-en="Three assistants · One family">Twa asistan · Yon fanmi</span>
-      <h2 data-kw="AI ki gen yon vizaj Ayisyen" data-fr="Une AI au visage haïtien" data-en="AI with a Haitian face">AI ki gen yon vizaj Ayisyen</h2>
-      <p class="lead" data-kw="Chak asistan gen pwòp pèsonalite, koulè ak travay li." data-fr="Chaque assistant a sa propre personnalité, sa couleur et son rôle." data-en="Each assistant has its own personality, color and role.">Chak asistan gen pwòp pèsonalite, koulè ak travay li.</p>
+    <div class="head" style="max-width:700px;margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow" data-kw="Asistan AI KreyòlAIHub" data-fr="Assistants AI KreyòlAIHub" data-en="KreyòlAIHub AI Assistants">Asistan AI KreyòlAIHub</span>
+      <h2 data-kw="AI ki pale lang ou, ki konprann ou." data-fr="Une AI qui parle votre langue, qui vous comprend." data-en="AI that speaks your language and understands you.">AI ki pale lang ou, ki konprann ou.</h2>
+      <p class="lead" data-kw="Chak asistan gen pwòp espesyalite pa li. Dekouvri kiyès ki ka ede w aprann, pale Kreyòl oswa eksplore kilti Ayisyen an." data-fr="Chaque assistant a sa propre spécialité. Découvrez lequel peut vous aider à apprendre, parler créole ou explorer la culture haïtienne." data-en="Each assistant has its own specialty. Discover which one can help you learn, speak Kreyòl, or explore Haitian culture.">Chak asistan gen pwòp espesyalite pa li. Dekouvri kiyès ki ka ede w aprann, pale Kreyòl oswa eksplore kilti Ayisyen an.</p>
+      <p class="brand-stmt" data-kw="Lang nou. Teknoloji nou. Avni nou." data-fr="Notre langue. Notre technologie. Notre avenir." data-en="Our language. Our technology. Our future.">Lang nou. Teknoloji nou. Avni nou.</p>
     </div>
-    <div class="asst-grid">
-      <article class="asst lk">
-        <div class="pic"><img class="ava" src="assets/lakay-pale.webp" alt="Lakay Pale" loading="lazy" decoding="async"></div>
-        <div class="meta"><h3>Lakay Pale</h3><div class="role" data-kw="Pratike Kreyòl" data-fr="Pratiquer le créole" data-en="Practise Kreyòl">Pratike Kreyòl</div><p data-kw="Yon zanmi AI cho pou w pale Kreyòl natirèl chak jou, san jèn." data-fr="Un ami AI chaleureux pour parler créole naturellement chaque jour, sans gêne." data-en="A warm AI friend to speak natural Kreyòl every day, without embarrassment.">Yon zanmi AI cho pou w pale Kreyòl natirèl chak jou, san jèn.</p><a class="btn btn-ghost btn-sm try" href="lakay.html" data-kw="Pale ak Lakay →" data-fr="Parler avec Lakay →" data-en="Talk to Lakay →">Pale ak Lakay →</a></div>
+    <div class="ameet-grid">
+      <article class="ameet-card" style="--c:#FFC83D;--btxt:#2a1e00">
+        <img class="ameet-av photo" src="assets/grann-avatar.webp" alt="Grann AI" loading="lazy" decoding="async">
+        <h3>Grann AI</h3>
+        <div class="ameet-role" data-kw="Sajès &amp; kilti" data-fr="Sagesse &amp; culture" data-en="Wisdom &amp; culture">Sajès &amp; kilti</div>
+        <p class="ameet-purpose" data-kw="Dekouvri istwa, pwovèb ak tradisyon Ayisyen avèk yon grann ki toujou pare pou pataje sajès li." data-fr="Découvrez des histoires, des proverbes et des traditions haïtiennes avec une grand-mère toujours prête à partager sa sagesse." data-en="Discover Haitian stories, proverbs and traditions with a grandmother always ready to share her wisdom.">Dekouvri istwa, pwovèb ak tradisyon Ayisyen avèk yon grann ki toujou pare pou pataje sajès li.</p>
+        <a class="cta" href="grann.html" data-kw="Pale ak Grann →" data-fr="Parler à Grann →" data-en="Talk to Grann →">Pale ak Grann →</a>
       </article>
-      <article class="asst gr">
-        <div class="pic"><img class="ava" src="assets/grann-avatar.webp" alt="Grann AI — yon granmè Ayisyen" loading="lazy" decoding="async"></div>
-        <div class="meta"><h3>Grann AI</h3><div class="role" data-kw="Sajès &amp; kilti" data-fr="Sagesse &amp; culture" data-en="Wisdom &amp; culture">Sajès &amp; kilti</div><p data-kw="Pwovèb, istwa Krik-Krak, ak lanmou yon granmè ki konnen tout bagay." data-fr="Des proverbes, des contes Krik-Krak, et l'amour d'une grand-mère qui sait tout." data-en="Proverbs, Krik-Krak tales, and the love of a grandmother who knows everything.">Pwovèb, istwa Krik-Krak, ak lanmou yon granmè ki konnen tout bagay.</p><a class="btn btn-ghost btn-sm try" href="grann.html" data-kw="Pale ak Grann →" data-fr="Parler avec Grann →" data-en="Talk to Grann →">Pale ak Grann →</a></div>
+      <article class="ameet-card" style="--c:#0866F5;--btxt:#ffffff">
+        <img class="ameet-av logo" src="assets/lakay-pale.webp" alt="Lakay Pale" loading="lazy" decoding="async">
+        <h3>Lakay Pale</h3>
+        <div class="ameet-role" data-kw="Pratike Kreyòl" data-fr="Pratiquer le créole" data-en="Practise Kreyòl">Pratike Kreyòl</div>
+        <p class="ameet-purpose" data-kw="Pale Kreyòl, poze kesyon epi pratike konvèsasyon natirèl nan lang pa w." data-fr="Parlez créole, posez des questions et pratiquez une conversation naturelle dans votre langue." data-en="Speak Kreyòl, ask questions and practise natural conversation in your own language.">Pale Kreyòl, poze kesyon epi pratike konvèsasyon natirèl nan lang pa w.</p>
+        <a class="cta" href="lakay.html" data-kw="Ann pale →" data-fr="Parlons →" data-en="Let's talk →">Ann pale →</a>
       </article>
-      <article class="asst le">
-        <div class="pic"><img class="ava" src="assets/lekol-ai.webp" alt="Lekòl AI" loading="lazy" decoding="async"></div>
-        <div class="meta"><h3>Lekòl AI</h3><div class="role" data-kw="Devwa &amp; lekòl" data-fr="Devoirs &amp; école" data-en="Homework &amp; school">Devwa &amp; lekòl</div><p data-kw="Yon pwofesè pasyan ki eksplike tout sije etap pa etap, an Kreyòl." data-fr="Un professeur patient qui explique chaque sujet étape par étape, en créole." data-en="A patient teacher who explains every subject step by step, in Kreyòl.">Yon pwofesè pasyan ki eksplike tout sije etap pa etap, an Kreyòl.</p><a class="btn btn-ghost btn-sm try" href="lekol.html" data-kw="Pale ak Lekòl →" data-fr="Parler avec Lekòl →" data-en="Talk to Lekòl →">Pale ak Lekòl →</a></div>
+      <article class="ameet-card" style="--c:#23C7E8;--btxt:#06131f">
+        <img class="ameet-av logo" src="assets/lekol-ai.webp" alt="Lekòl AI" loading="lazy" decoding="async">
+        <h3>Lekòl AI</h3>
+        <div class="ameet-role" data-kw="Devwa &amp; lekòl" data-fr="Devoirs &amp; école" data-en="Homework &amp; school">Devwa &amp; lekòl</div>
+        <p class="ameet-purpose" data-kw="Aprann pi fasil avèk yon asistan ki eksplike leson yo etap pa etap, an Kreyòl." data-fr="Apprenez plus facilement avec un assistant qui explique les leçons étape par étape, en créole." data-en="Learn more easily with an assistant that explains lessons step by step, in Kreyòl.">Aprann pi fasil avèk yon asistan ki eksplike leson yo etap pa etap, an Kreyòl.</p>
+        <a class="cta" href="lekol.html" data-kw="Kòmanse aprann →" data-fr="Commencer à apprendre →" data-en="Start learning →">Kòmanse aprann →</a>
       </article>
     </div>
   </div>
@@ -569,7 +595,8 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" style="margin-bottom:12px"><img src="assets/logo-mark.png" width="38" height="38" alt=""><b><span class="k">Kreyòl</span><span class="ai">AI</span>Hub</b></a>
-        <p style="font-size:14px; max-width:34ch; color:#9fb2d2" data-kw="AI an Kreyòl. San limit. Platfòm entèlijans atifisyèl an Kreyòl Ayisyen." data-fr="L'AI en créole. Sans limite. La plateforme d'intelligence artificielle en créole haïtien." data-en="AI in Kreyòl. Without limits. The artificial-intelligence platform in Haitian Creole.">AI an Kreyòl. San limit. Platfòm entèlijans atifisyèl an Kreyòl Ayisyen.</p>
+        <p style="font-size:14px; max-width:34ch; color:#9fb2d2" data-kw="AI an Kreyòl. Posiblite san limit. Platfòm entèlijans atifisyèl an Kreyòl Ayisyen." data-fr="L'AI en créole. Des possibilités sans limite. La plateforme d'intelligence artificielle en créole haïtien." data-en="AI in Kreyòl. Limitless possibilities. The artificial-intelligence platform in Haitian Creole.">AI an Kreyòl. Posiblite san limit. Platfòm entèlijans atifisyèl an Kreyòl Ayisyen.</p>
+        <p style="font-family:var(--font-d); font-weight:600; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); margin-top:10px" data-kw="Lang nou. Teknoloji nou. Avni nou." data-fr="Notre langue. Notre technologie. Notre avenir." data-en="Our language. Our technology. Our future.">Lang nou. Teknoloji nou. Avni nou.</p>
         <div class="soc">
           <a href="https://chat.whatsapp.com/D7mw1aElRMgGAezQRhU2Ni" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.4 14.2c-.2.6-1.2 1.2-1.7 1.3-.4.1-1 .1-1.6-.1-.4-.1-.8-.3-1.4-.5-2.5-1.1-4.1-3.6-4.2-3.8-.1-.2-1-1.3-1-2.5s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5l-.3.4-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg></a>
           <a href="https://www.instagram.com/kreyolaihub/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
