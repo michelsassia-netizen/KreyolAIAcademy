@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 /* ============ KreyòlAIHub — navy · electric-blue · gold (dark) ============ */
 :root {
   /* Surfaces — deep navy-black to match the brand + blue imagery */
@@ -386,3 +386,46 @@ html.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
 .ameet-purpose{color:#aebfda;font-size:15.5px;line-height:1.6;margin:14px 0 26px}
 .ameet-card .cta{margin-top:auto;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font-head);font-weight:700;font-size:15px;min-height:50px;padding:0 20px;border-radius:14px;background:var(--c);color:var(--btxt);transition:transform .15s,box-shadow .15s}
 .ameet-card .cta:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+
+/* ============================================================
+   KreyòlAIHub 2.0 — Cream editorial theme (site-wide rollout).
+   Appended last so it re-themes shared components to the approved
+   warm-ivory + forest-green + gold + electric-blue luxury look.
+   ============================================================ */
+:root{
+  --bg:#F7F5EF; --bg-2:#FCFBF6; --bg-3:#EEEBDD;
+  --surface:#FBFAF3; --surface-2:#F5F3E9; --surface-3:#EEEBDD;
+  --line:rgba(21,18,13,.15); --line-2:rgba(21,18,13,.08); --hairline:rgba(21,18,13,.24);
+  --ink:#15120D; --ink-2:rgba(21,18,13,.74); --ink-3:rgba(21,18,13,.56); --ink-4:rgba(21,18,13,.42);
+  --amber:#C9A227; --amber-2:#C9A227; --amber-3:#d8b43e; --gold:#FFC83D; --yellow:#C9A227; --cream:#15120D;
+  --red:#C0472A; --red-2:#CE1126; --green:#2E7D54; --green-2:#1E5A3C;
+  --navy:#2E7D54; --blue:#2E7D54; --blue-2:#3C9A68; --cyan:#0866F5; --navy-deep:#1E5A3C;
+  --glow-amber:0 10px 30px rgba(21,18,13,.08); --glow-blue:0 10px 30px rgba(46,125,84,.14);
+  --glow-green:0 10px 30px rgba(46,125,84,.14); --glow-red:0 10px 30px rgba(21,18,13,.08);
+  --shadow-sm:0 1px 2px rgba(21,18,13,.08);
+  --shadow-md:0 12px 30px rgba(21,18,13,.10), 0 2px 6px rgba(21,18,13,.06);
+  --shadow-lg:0 30px 70px rgba(21,18,13,.12), 0 10px 24px rgba(21,18,13,.08);
+  --font-head:'Archivo','Space Grotesk',sans-serif; --font-display:'Archivo','Space Grotesk',sans-serif;
+}
+body{ background:#F7F5EF !important; background-image:none !important; color:var(--ink); }
+h1,h2,h3,h4,h5{ color:var(--ink); }
+a{ color:var(--blue); }
+::selection{ background:var(--green); color:#fff; }
+.nav{ background:rgba(247,245,239,.9) !important; border-bottom:2px solid var(--ink); backdrop-filter:blur(10px); }
+.btn-primary,.btn.primary{ background:var(--ink) !important; color:#F7F5EF !important; border-color:var(--ink) !important; }
+.btn-primary:hover{ background:#000 !important; }
+/* assistant "meet" cards */
+.ameet-card{ background:var(--bg-2) !important; border:2px solid var(--ink) !important; box-shadow:none !important; }
+.ameet-card:hover{ transform:translateY(-3px) !important; box-shadow:8px 8px 0 var(--c) !important; }
+.ameet-card h3{ color:var(--ink) !important; } .ameet-purpose{ color:var(--ink-2) !important; }
+.ameet-role{ color:var(--c) !important; } .ameet-card .cta{ background:var(--ink) !important; color:#F7F5EF !important; box-shadow:none !important; }
+.ameet-av.logo{ background:#fff !important; }
+.ameet-grid .ameet-card:nth-child(1){ --c:#2E7D54 !important; --btxt:#fff !important; }
+.ameet-grid .ameet-card:nth-child(2){ --c:#C06B2A !important; --btxt:#fff !important; }
+.ameet-grid .ameet-card:nth-child(3){ --c:#274B7A !important; --btxt:#fff !important; }
+/* academy surfaces */
+.course-card,.day-card,.dash-cert,.gate-card,.quiz-card,.lesson-card,.sb-card,.dash-hero{ background:#FCFBF6 !important; }
+.course-card{ border:1.5px solid var(--ink) !important; }
+.cc-title,.cc-sub,.dash-hi,.day-title{ color:var(--ink) !important; }
+.cc-cta{ background:var(--ink) !important; color:#F7F5EF !important; }
+.sb-bar{ background:rgba(21,18,13,.12) !important; } .sb-bar>div{ background:var(--green) !important; box-shadow:none !important; }
