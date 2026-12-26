@@ -6,6 +6,7 @@
     { id: 'tools',      href: 'tools.html',      kw: 'Zouti AI', fr: 'Outils AI',  en: 'AI Tools' },
     { id: 'orgs',       href: 'consulting.html', kw: 'Biznis',   fr: 'Entreprise', en: 'Business' },
     { id: 'community',  href: 'community.html',  kw: 'Kominote', fr: 'Communauté', en: 'Community' },
+    { id: 'blog',       href: 'blog.html',       kw: 'Blog',     fr: 'Blog',       en: 'Blog' },
   ];
   const I18N = {
     cta_start:    { kw: 'Kòmanse',     fr: 'Commencer',  en: 'Get Started' },
@@ -134,7 +135,7 @@
       en: 'KreyòlAIHub helps Haitians learn, build, and grow with AI.'
     };
     const cols = {
-      learn:     { kw: 'Aprann', fr: 'Apprendre', en: 'Learn' },
+      learn:     { kw: 'Akademi', fr: 'Académie', en: 'Academy' },
       build:     { kw: 'Bati', fr: 'Construire', en: 'Build' },
       community: { kw: 'Kominote', fr: 'Communauté', en: 'Community' },
       company:   { kw: 'Konpayi', fr: 'Société', en: 'Company' },
@@ -167,6 +168,7 @@
               <h4 data-kw="${cols.learn.kw}" data-fr="${cols.learn.fr}" data-en="${cols.learn.en}">${cols.learn[l]}</h4>
               <a href="aprann-ai-an-kreyol.html" data-kw="Aprann AI an Kreyòl" data-fr="Apprendre l'IA en créole" data-en="Learn AI in Haitian Creole">Aprann AI an Kreyòl</a>
               <a href="ai-in-haiti.html" data-kw="AI an Ayiti" data-fr="IA en Haïti" data-en="AI in Haiti">AI an Ayiti</a>
+              <a href="blog.html">Blog</a>
               <a href="academy.html" data-kw="Akademi" data-fr="Académie" data-en="Academy">Academy</a>
               <a href="academy.html" data-kw="30 Jou pou Aprann AI" data-fr="30 Jours pour Apprendre l'AI" data-en="30 Days to Learn AI">30 Jou pou Aprann AI</a>
             </div>
