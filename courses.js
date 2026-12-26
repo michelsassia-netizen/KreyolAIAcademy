@@ -12,7 +12,7 @@ window.KAH_COURSES = [
   {
     id: 'ai-fondasyon',
     category: 'ai',
-    title:    { kw:'30 Leson AI',            fr:'30 Leçons IA',            en:'30 AI Lessons' },
+    title:    { kw:'30 Jou pou Aprann AI',            fr:"30 Jours pour Apprendre l'AI",            en:'30 Days to Learn AI' },
     subtitle: { kw:'Fondasyon AI an Kreyòl Ayisyen', fr:"Fondations de l'IA en créole haïtien", en:'AI foundations in Haitian Creole' },
     lessons:  30,
     cover:    'assets/ph/sec-1.svg',

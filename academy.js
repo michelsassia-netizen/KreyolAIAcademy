@@ -387,7 +387,7 @@
     const l = lang();
     document.getElementById('cert-date').textContent = `${d.getDate()} ${months[l][d.getMonth()]} ${d.getFullYear()}`;
     // Course-specific title + body (trilingual via data-* so language switching keeps it correct)
-    const cTitle = course ? course.title : {kw:'30 Leson AI',fr:'30 Leçons IA',en:'30 AI Lessons'};
+    const cTitle = course ? course.title : {kw:'30 Jou pou Aprann AI',fr:"30 Jours pour Apprendre l'AI",en:'30 Days to Learn AI'};
     const total = (LESSONS && LESSONS.length) || 30;
     const eye = document.getElementById('cert-eyebrow');
     if (eye){ ['kw','fr','en'].forEach(k=>eye.setAttribute('data-'+k, 'KreyòlAIHub Academy · '+(cTitle[k]||cTitle.kw))); eye.textContent = 'KreyòlAIHub Academy · '+(cTitle[l]||cTitle.kw); }
