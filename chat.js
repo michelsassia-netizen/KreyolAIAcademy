@@ -3,6 +3,9 @@
 (function(){
   // site/config.js is the single source of truth (read at call time).
   function cfg(key, dflt){ return (window.KAH_CONFIG && window.KAH_CONFIG[key]) || dflt; }
+  // Current UI language (KW/FR/EN) — lets the chat chrome match the language toggle.
+  function lang(){ return (window.kahLang && window.kahLang()) || 'kw'; }
+  function L(o){ return o[lang()] || o.kw; }
   const DEFAULT_WORKER = 'https://kreyolaihub2.kreyolaihub.workers.dev';
   const MODEL_FALLBACK = 'claude-sonnet-5-6';
 
@@ -109,7 +112,9 @@
     const input = form.querySelector('input[type="text"]');
     const button = form.querySelector('button[type="submit"]');
     const quick  = panel.querySelector('.chat-quick') || document.getElementById('gquick');
-    input.setAttribute('placeholder', persona.placeholder || input.placeholder);
+    // Keep HTML placeholders tagged with data-*-placeholder (partials.js swaps them per language);
+    // only fall back to the persona's placeholder when the input isn't translation-tagged.
+    if (!input.hasAttribute('data-kw-placeholder')) input.setAttribute('placeholder', persona.placeholder || input.placeholder);
 
     const history = []; // {role:'user'|'assistant', content:'...'}
 
@@ -160,11 +165,11 @@
       try {
         reply = await window.kahAskAI(cfg('WORKER_URL', DEFAULT_WORKER), persona.model || MODEL_FALLBACK, persona.system, history);
       } catch (e) {
-        reply = '⚠️ Pa ka kontakte Grann/Lekòl AI kounye a. Tcheke koneksyon w. (' + e.message + ')';
+        reply = L({kw:'⚠️ Pa ka konekte kounye a. Tcheke koneksyon w.',fr:'⚠️ Connexion impossible pour le moment. Vérifiez votre connexion.',en:"⚠️ Can't connect right now. Please check your connection."}) + ' (' + e.message + ')';
       }
       typing.remove();
       const ok = reply && reply.indexOf('⚠️') !== 0;
-      append('ai', reply || '⚠️ Repons lan pa rive. Eseye ankò nan yon ti moman.');
+      append('ai', reply || L({kw:'⚠️ Repons lan pa rive. Eseye ankò nan yon ti moman.',fr:"⚠️ La réponse n'est pas arrivée. Réessayez dans un instant.",en:"⚠️ The reply didn't arrive. Please try again in a moment."}));
       if (ok) history.push({ role: 'assistant', content: reply }); else history.pop();
       input.disabled = false;
       button.disabled = false;
