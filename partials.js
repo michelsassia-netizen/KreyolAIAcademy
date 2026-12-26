@@ -2,10 +2,10 @@
 (function(){
   const WA = 'https://chat.whatsapp.com/D7mw1aElRMgGAezQRhU2Ni';
   const PAGES = [
-    { id: 'academy',    href: 'academy.html',              kw: 'Aprann',    fr: 'Apprendre',     en: 'Learn' },
-    { id: 'tools',      href: 'tools.html',                kw: 'Zouti',     fr: 'Outils',        en: 'Tools' },
-    { id: 'research',   href: 'ai-in-haiti.html#articles', kw: 'Gid',       fr: 'Guides',        en: 'Guides' },
-    { id: 'orgs',       href: 'consulting.html',           kw: 'Antrepriz', fr: 'Organisations', en: 'For Orgs' },
+    { id: 'academy',    href: 'academy.html',    kw: 'Aprann',   fr: 'Apprendre',  en: 'Learn' },
+    { id: 'tools',      href: 'tools.html',      kw: 'Zouti AI', fr: 'Outils AI',  en: 'AI Tools' },
+    { id: 'orgs',       href: 'consulting.html', kw: 'Biznis',   fr: 'Entreprise', en: 'Business' },
+    { id: 'community',  href: 'community.html',  kw: 'Kominote', fr: 'Communauté', en: 'Community' },
   ];
   const I18N = {
     cta_start:    { kw: 'Kòmanse',     fr: 'Commencer',  en: 'Get Started' },
@@ -96,7 +96,7 @@
         <div class="nav-row">
           <a href="index.html" class="nav-brand" aria-label="KreyòlAIHub — AI an Kreyòl">
             <img src="assets/logo-mark.png" class="nav-logo" width="34" height="34" alt="KreyòlAIHub logo" />
-            <span>Kreyòl<span style="color: var(--amber);">AI</span>Hub</span>
+            <span><span style="color: var(--blue);">Kreyòl</span><span style="color: var(--amber);">AI</span>Hub</span>
           </a>
           <div class="nav-links">${links}</div>
           <div class="nav-right">
@@ -105,7 +105,7 @@
               <button data-lang="fr" onclick="kahSetLang('fr')">FR</button>
               <button data-lang="en" onclick="kahSetLang('en')">EN</button>
             </div>
-            <a href="index.html#demo" class="btn btn-primary" data-kw="Eseye AI Gratis" data-fr="Essayer l'IA — Gratuit" data-en="Test AI Free">Test AI Free</a>
+            <a href="index.html#hero-chat" class="btn btn-primary" data-kw="Eseye Gratis" data-fr="Essayer gratuitement" data-en="Try Free">Eseye Gratis</a>
             <button class="mobile-toggle" aria-label="Menu" onclick="kahToggleMenu()">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
@@ -113,7 +113,7 @@
         </div>
         <div id="mobile-menu" style="display:none; padding: 8px var(--pad-x) 18px; border-top: 1px solid var(--line-2);">
           ${PAGES.map(p=>`<a href="${p.href}" style="display:block; padding:10px 0; font-weight:600;" data-kw="${p.kw}" data-fr="${p.fr}" data-en="${p.en}">${p[l]}</a>`).join('')}
-          <a href="index.html#demo" class="btn btn-primary" style="margin-top:10px;" data-kw="Eseye AI Gratis" data-fr="Essayer l'IA — Gratuit" data-en="Test AI Free">Test AI Free</a>
+          <a href="index.html#hero-chat" class="btn btn-primary" style="margin-top:10px;" data-kw="Eseye Gratis" data-fr="Essayer gratuitement" data-en="Try Free">Eseye Gratis</a>
         </div>
       </nav>`;
     const mount = document.getElementById('nav-mount');
@@ -168,7 +168,7 @@
               <a href="aprann-ai-an-kreyol.html" data-kw="Aprann AI an Kreyòl" data-fr="Apprendre l'IA en créole" data-en="Learn AI in Haitian Creole">Aprann AI an Kreyòl</a>
               <a href="ai-in-haiti.html" data-kw="AI an Ayiti" data-fr="IA en Haïti" data-en="AI in Haiti">AI an Ayiti</a>
               <a href="academy.html" data-kw="Akademi" data-fr="Académie" data-en="Academy">Academy</a>
-              <a href="academy.html" data-kw="30 Leson AI" data-fr="30 Leçons IA" data-en="30 AI Lessons">30 Leson AI</a>
+              <a href="academy.html" data-kw="30 Jou pou Aprann AI" data-fr="30 Jours pour Apprendre l'AI" data-en="30 Days to Learn AI">30 Jou pou Aprann AI</a>
             </div>
             <div>
               <h4 data-kw="${cols.build.kw}" data-fr="${cols.build.fr}" data-en="${cols.build.en}">${cols.build[l]}</h4>

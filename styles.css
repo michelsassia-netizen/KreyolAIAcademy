@@ -1,10 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 /* ============ KreyòlAIHub — navy · electric-blue · gold (dark) ============ */
 :root {
   /* Surfaces — deep navy-black to match the brand + blue imagery */
-  --bg:       #070b15;
-  --bg-2:     #0b1322;
-  --bg-3:     #131d31;
+  --bg:       #050B18;
+  --bg-2:     #0B1526;
+  --bg-3:     #101A2C;
   --surface:  rgba(208, 224, 255, 0.045);
   --surface-2:rgba(208, 224, 255, 0.075);
   --surface-3:rgba(208, 224, 255, 0.12);
@@ -19,19 +19,20 @@
   --ink-4:    rgba(234, 241, 253, 0.36);
 
   /* Brand — gold accent + electric blue, Haitian flag for stripe */
-  --amber:    #ffc62e;   /* brand gold (primary accent) */
-  --amber-2:  #F4C300;
+  --amber:    #FFC83D;   /* brand gold (secondary accent) */
+  --amber-2:  #FFC83D;
   --amber-3:  #ffd766;
-  --gold:     #ffc62e;
-  --yellow:   #ffc62e;   /* alias used across pages */
+  --gold:     #FFC83D;
+  --yellow:   #FFC83D;   /* alias used across pages */
   --cream:    #eaf1fd;   /* alias used across pages */
   --red:      #ff5566;
   --red-2:    #CE1126;
   --green:    #2fd98a;
   --green-2:  #00A651;
-  --navy:     #4d8bff;   /* electric brand blue (used as 2nd accent) */
-  --blue:     #4d8bff;
-  --blue-2:   #2f6bff;
+  --navy:     #0866F5;   /* electric brand blue (primary accent) */
+  --blue:     #0866F5;
+  --blue-2:   #0a72ff;
+  --cyan:     #23C7E8;
   --navy-deep:#002D62;   /* official flag navy */
 
   /* Glow */
@@ -54,9 +55,9 @@
   --pad-x: clamp(20px, 4vw, 64px);
 
   /* Type */
-  --font-head: 'Poppins', sans-serif;
-  --font-body: 'Noto Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Fraunces', 'Poppins', serif;
+  --font-head: 'Space Grotesk', 'Poppins', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Poppins', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
@@ -96,7 +97,7 @@ h2 { font-size: clamp(28px, 4vw, 50px); font-weight: 800; letter-spacing: -0.03e
 h3 { font-size: clamp(22px, 2.6vw, 32px); }
 h4 { font-size: 20px; font-weight: 600; }
 p  { margin: 0 0 14px; color: var(--ink-2); }
-a  { color: var(--amber); text-decoration: none; }
+a  { color: var(--blue); text-decoration: none; }
 img { max-width: 100%; display: block; }
 button { font: inherit; cursor: pointer; }
 ::selection { background: var(--amber); color: var(--bg); }
@@ -116,7 +117,7 @@ section { padding: clamp(70px, 9vw, 120px) 0; position: relative; }
 /* ---- Nav ---- */
 .nav {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(10, 9, 8, 0.7);
+  background: rgba(5, 11, 24, 0.72);
   backdrop-filter: saturate(140%) blur(20px);
   -webkit-backdrop-filter: saturate(140%) blur(20px);
   border-bottom: 1px solid var(--line-2);
@@ -153,7 +154,7 @@ section { padding: clamp(70px, 9vw, 120px) 0; position: relative; }
   transition: color .15s, background .15s;
 }
 .nav-links a:hover { color: var(--ink); background: var(--surface); }
-.nav-links a.active { color: var(--bg); background: var(--amber); }
+.nav-links a.active { color: #fff; background: var(--blue); }
 .nav-right { display: flex; align-items: center; gap: 12px; }
 .lang-switch {
   display: inline-flex; padding: 2px; border-radius: var(--r-pill);
@@ -167,22 +168,22 @@ section { padding: clamp(70px, 9vw, 120px) 0; position: relative; }
   transition: color .15s, background .15s;
 }
 .lang-switch button:hover { color: var(--ink); }
-.lang-switch button.active { background: var(--amber); color: var(--bg); }
+.lang-switch button.active { background: var(--blue); color: #fff; }
 
 /* ---- Buttons ---- */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 12px 22px; border-radius: var(--r-pill);
-  font-family: var(--font-head); font-weight: 600; font-size: 14.5px;
+  padding: 12px 22px; border-radius: 14px;
+  font-family: var(--font-head); font-weight: 700; font-size: 14.5px;
   border: 0; cursor: pointer;
   transition: transform .15s, box-shadow .15s, background .15s, color .15s;
   letter-spacing: -0.01em;
 }
 .btn-primary {
-  background: var(--amber); color: var(--bg);
-  box-shadow: var(--glow-amber);
+  background: var(--blue); color: #fff;
+  box-shadow: 0 10px 26px rgba(8,102,245,.32);
 }
-.btn-primary:hover { transform: translateY(-1px); background: var(--amber-3); }
+.btn-primary:hover { transform: translateY(-1px); background: var(--blue-2); box-shadow: 0 14px 36px rgba(8,102,245,.44); }
 .btn-secondary {
   background: var(--ink); color: var(--bg);
 }
@@ -242,12 +243,12 @@ section { padding: clamp(70px, 9vw, 120px) 0; position: relative; }
 
 /* ---- Eyebrows / pills ---- */
 .eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--font-mono); font-weight: 500;
-  font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--amber);
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-head); font-weight: 600;
+  font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--cyan);
 }
-.eyebrow::before { content:""; width: 18px; height: 1px; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.eyebrow::before { content:"\25C6"; width: auto; height: auto; background: none; box-shadow: none; color: var(--gold); font-size: 0.78em; }
 .tag {
   display: inline-block; padding: 4px 12px; border-radius: var(--r-pill);
   font-family: var(--font-mono);

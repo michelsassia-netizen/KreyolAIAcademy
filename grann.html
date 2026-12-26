@@ -34,15 +34,15 @@
 <style>
   /* ── AISHARE electric-blue palette (Grann keeps its Fraunces character) ── */
   :root {
-    --yellow:#2f6bff; --gold:#2f6bff; --amber:#2f6bff; --amber-3:#5b8cff; --cream:#dbe6ff;
-    --blue:#2f6bff; --navy:#2f6bff;
-    --bg:#04060e; --bg-2:#070c1a;
+    --yellow:#FFC83D; --gold:#FFC83D; --amber:#FFC83D; --amber-3:#ffd766; --cream:#E7EEFA;
+    --blue:#0866F5; --navy:#0866F5; --cyan:#23C7E8;
+    --bg:#050B18; --bg-2:#0B1526;
   }
   /* ── Grann page overrides ── */
   body {
-    background: linear-gradient(180deg, #04060e 0%, #070c1a 100%);
+    background: linear-gradient(180deg, #050B18 0%, #0B1526 100%);
     min-height: 100vh;
-    color: #dbe6ff;
+    color: #E7EEFA;
     background-attachment: fixed;
     background-image:
       radial-gradient(ellipse 900px 500px at 20% 0%, rgba(47,107,255,0.12), transparent 55%),
@@ -60,12 +60,12 @@
   .nav-brand { color: var(--yellow) !important; }
   .nav-links a { color: rgba(219,230,255,0.75); }
   .nav-links a:hover { color: var(--yellow); background: rgba(47,107,255,0.10); }
-  .nav-links a.active { background: var(--yellow); color: #04060e; }
+  .nav-links a.active { background: var(--blue); color: #fff; }
   .lang-switch { background: rgba(47,107,255,0.10); border-color: rgba(47,107,255,0.2); }
   .lang-switch button { color: rgba(219,230,255,0.75); }
-  .lang-switch button.active { background: var(--yellow); color: #04060e; }
-  .nav-right .btn-primary { background: var(--yellow); color: #04060e; }
-  .nav-right .btn-primary:hover { background: #4d83ff; }
+  .lang-switch button.active { background: var(--blue); color: #fff; }
+  .nav-right .btn-primary { background: var(--blue); color: #fff; }
+  .nav-right .btn-primary:hover { background: var(--blue-2); }
   .flag-stripe { display: none; }
 
   /* ── Hero ── */
