@@ -6,7 +6,7 @@
 <meta name="description" content="Yon kominote Ayisyen k ap bati avni ak AI. Join a Haitian community learning and building with AI — WhatsApp group, workshops and projects, in Kreyòl.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="canonical" href="https://kreyolaihub.com/community.html">
 <meta name="keywords" content="AI Kreyòl, AI an Kreyòl, aprann AI, AI Ayiti, AI Haiti, learn AI Haitian Creole, Haitian Creole AI, Kreyòl Ayisyen AI, artificial intelligence Haiti, KreyòlAIHub, Grann AI">
 <meta name="author" content="KreyòlAIHub">
@@ -29,199 +29,317 @@
 <meta name="twitter:image" content="https://kreyolaihub.com/assets/og-card-2026.png">
 <link rel="stylesheet" href="styles.css">
 <style>
-  .comm-wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 44px); }
-  .comm-section { padding: clamp(48px, 7vw, 88px) 0; border-bottom: 1px solid var(--line-2); }
-  .comm-eyebrow { font-family: 'Poppins'; font-weight: 800; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--amber); }
-  .comm-h2 { font-family: 'Poppins'; font-weight: 800; font-size: clamp(26px, 3.6vw, 40px); letter-spacing: -0.02em; margin: 10px 0 8px; }
-  .comm-lead { color: var(--ink-3); font-size: 16px; max-width: 640px; line-height: 1.65; }
-
-  /* Hero */
-  .comm-hero { position: relative; overflow: hidden; text-align: center; padding: clamp(60px,9vw,120px) 0 clamp(48px,7vw,80px); border-bottom: 1px solid var(--line-2); }
-  .comm-hero::before { content:""; position:absolute; inset:0; pointer-events:none;
-    background: radial-gradient(ellipse 900px 360px at 50% 0%, rgba(88,101,242,0.16), transparent 65%),
-               radial-gradient(ellipse 700px 320px at 50% 10%, rgba(255,181,71,0.10), transparent 60%); }
-  .comm-hero > * { position: relative; }
-  .comm-hero h1 { font-family: 'Poppins'; font-weight: 900; font-size: clamp(34px, 6vw, 64px); letter-spacing: -0.03em; line-height: 1.05; max-width: 16ch; margin: 14px auto 0; }
-  .comm-hero .tagline { font-family: 'Poppins'; font-weight: 700; font-size: clamp(16px,2.2vw,22px); color: var(--amber); margin: 18px 0 10px; letter-spacing: .01em; }
-  .comm-hero p.sub { color: var(--ink-3); max-width: 620px; margin: 8px auto 0; font-size: 17px; line-height: 1.7; }
-  .comm-cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
-
-  .btn-whatsapp { background: #25D366; color: #06210f; border: 0; }
-  .btn-whatsapp:hover { background: #1fb959; }
-  .btn-disc-ghost { background: rgba(88,101,242,0.12); color: #aab2ff; border: 1px solid rgba(88,101,242,0.4); }
-
-  /* Stats */
-  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px; text-align: center; backdrop-filter: blur(20px); }
-  .stat-num { font-family: 'Poppins'; font-weight: 900; font-size: clamp(30px,4vw,44px); letter-spacing: -0.02em;
-    background: linear-gradient(135deg, var(--amber), #ff8a3d); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .stat-label { color: var(--ink-3); font-size: 13.5px; margin-top: 6px; line-height: 1.45; }
-
-  /* Feature grid (What's happening) */
-  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .feat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; transition: border-color .2s, transform .2s; }
-  .feat-card:hover { border-color: var(--hairline); transform: translateY(-3px); }
-  .feat-ico { width: 52px; height: 52px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 26px; background: rgba(255,181,71,0.14); margin-bottom: 16px; }
-  .feat-card h3 { font-family: 'Poppins'; font-weight: 700; font-size: 17px; margin-bottom: 8px; }
-  .feat-card p { color: var(--ink-3); font-size: 14.5px; line-height: 1.6; }
-
-  /* Community hub */
-  .disc-wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: start; }
-  .disc-card { background: linear-gradient(160deg, rgba(88,101,242,0.12), var(--surface)); border: 1px solid rgba(88,101,242,0.28); border-radius: 22px; padding: 30px; }
-  .disc-card h3 { font-family: 'Poppins'; font-weight: 800; font-size: 22px; margin-bottom: 8px; }
-  .chan-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
-  .chan-cat { font-family: 'Poppins'; font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); margin-top: 8px; }
-  .chan { color: var(--ink-2); font-size: 14px; font-family: 'Noto Sans'; }
-  .chan b { color: #aab2ff; }
-  .disc-placeholder { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 30px; text-align: center; }
-  .disc-placeholder .big { font-size: 46px; }
-
-  /* Testimonials */
-  .test-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-  .test-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 30px; }
-  .test-card .quote { font-size: 17px; line-height: 1.7; color: var(--ink); font-style: italic; }
-  .test-card .who { margin-top: 18px; display: flex; align-items: center; gap: 12px; }
-  .test-card .ava { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--amber), #ff8a3d); display: grid; place-items: center; font-family: 'Poppins'; font-weight: 800; color: var(--bg); }
-  .test-card .name { font-family: 'Poppins'; font-weight: 700; font-size: 14.5px; }
-  .test-card .loc { color: var(--ink-4); font-size: 13px; }
-
-  /* Events */
-  .event-list { display: grid; gap: 14px; }
-  .event-row { display: flex; align-items: center; gap: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
-  .event-date { flex: 0 0 auto; width: 64px; text-align: center; }
-  .event-date .d { font-family: 'Poppins'; font-weight: 900; font-size: 24px; color: var(--amber); line-height: 1; }
-  .event-date .m { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-4); margin-top: 4px; }
-  .event-body { flex: 1; }
-  .event-body .t { font-family: 'Poppins'; font-weight: 700; font-size: 16px; }
-  .event-body .meta { color: var(--ink-3); font-size: 13.5px; margin-top: 2px; }
-
-  /* Guidelines */
-  .rules-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
-  .rule { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-align: center; }
-  .rule .ico { font-size: 28px; }
-  .rule .t { font-family: 'Poppins'; font-weight: 700; font-size: 15px; margin-top: 10px; }
-
-  /* Final CTA */
-  .join-final { text-align: center; }
-  .join-final h2 { font-family: 'Poppins'; font-weight: 900; font-size: clamp(28px,4vw,46px); letter-spacing: -0.02em; }
-  .join-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin: 30px auto 0; max-width: 760px; }
-  .join-opt { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; text-align: center; }
-  .join-opt .ico { font-size: 34px; }
-  .join-opt h3 { font-family: 'Poppins'; font-weight: 700; font-size: 17px; margin: 10px 0 4px; }
-  .join-opt p { color: var(--ink-3); font-size: 13.5px; margin-bottom: 16px; }
-  .join-opt .badge { display:inline-block; font-size: 11px; font-weight: 700; font-family:'Poppins'; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
-  .badge-main { background: rgba(37,211,102,0.15); color: #25D366; }
-  .badge-reco { background: rgba(88,101,242,0.16); color: #aab2ff; }
-  .badge-soft { background: var(--surface-2); color: var(--ink-4); }
-  .btn-block { display: block; width: 100%; }
-
-  @media (max-width: 860px) {
-    .stat-grid, .rules-grid { grid-template-columns: repeat(2, 1fr); }
-    .feat-grid, .test-grid, .join-grid { grid-template-columns: 1fr; }
-    .disc-wrap { grid-template-columns: 1fr; }
+  /* ===== KreyòlAIHub 2.0 — Community page: cream/green/gold theme (scoped) ===== */
+  /* Global tokens re-mapped to the approved luxury palette so the shared nav/footer render cream.
+     Scoped section styles live under .k2 to avoid touching other pages. */
+  :root{
+    --bg:#F7F5EF; --bg-2:#FCFBF6; --bg-3:#EEEBDD;
+    --surface:#FBFAF3; --surface-2:#F5F3E9; --surface-3:#EEEBDD;
+    --line:rgba(21,18,13,.15); --line-2:rgba(21,18,13,.08); --hairline:rgba(21,18,13,.24);
+    --ink:#15120D; --ink-2:rgba(21,18,13,.74); --ink-3:rgba(21,18,13,.56); --ink-4:rgba(21,18,13,.42);
+    --amber:#C9A227; --gold:#FFC83D; --yellow:#C9A227; --cream:#15120D;
+    --green:#2E7D54; --green-2:#1E5A3C; --blue:#2E7D54; --navy:#2E7D54; --blue-2:#3C9A68; --cyan:#0866F5;
+    --font-head:'Archivo',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif; --font-display:'Archivo',system-ui,sans-serif;
   }
+  body{ background:#F7F5EF !important; background-image:none !important; color:var(--ink) !important; }
+  a{ color:inherit; }
+  .nav{ background:rgba(247,245,239,.9) !important; border-bottom:2px solid var(--ink) !important; backdrop-filter:blur(10px); }
+  .btn-primary,.btn.primary{ background:var(--ink) !important; color:#F7F5EF !important; border-color:var(--ink) !important; box-shadow:none !important; }
+  ::selection{ background:var(--green); color:#fff; }
+
+  /* ---- page shell ---- */
+  .k2{ --paper:#FCFBF6; --clay:#C06B2A; --wa:#25D366; }
+  .k2 *{ box-sizing:border-box; }
+  .k2 img{ max-width:100%; display:block; }
+  .k2 h1,.k2 h2,.k2 h3{ font-family:var(--font-head); font-weight:900; line-height:1; letter-spacing:-.03em; margin:0; color:var(--ink); }
+  .k2 .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+  .k2 .eyebrow{ font-family:var(--font-body); font-weight:700; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--green); display:inline-flex; align-items:center; gap:10px; }
+  .k2 .eyebrow::before{ content:"◆"; color:var(--gold); font-size:10px; }
+  .k2 .btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; font-family:var(--font-head); font-weight:700; font-size:15px; min-height:54px; padding:0 26px; border-radius:999px; border:2px solid transparent; cursor:pointer; text-decoration:none; transition:.18s; }
+  .k2 .btn-ink{ background:var(--ink); color:#F7F5EF; } .k2 .btn-ink:hover{ background:#000; }
+  .k2 .btn-wa{ background:var(--wa); color:#fff; } .k2 .btn-wa:hover{ filter:brightness(.95); }
+  .k2 .btn-out{ background:transparent; color:var(--ink); border-color:var(--ink); } .k2 .btn-out:hover{ background:var(--ink); color:#F7F5EF; }
+  .k2 .btn-sm{ min-height:46px; font-size:14px; padding:0 20px; }
+  .k2 .badge{ display:inline-flex; align-items:center; gap:7px; font-family:var(--font-head); font-weight:700; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; padding:5px 11px; border-radius:999px; border:1.5px solid var(--line); color:var(--ink-3); background:var(--paper); }
+  .k2 .badge.soon{ color:#8A6D17; border-color:rgba(255,200,61,.6); background:rgba(255,200,61,.16); }
+  .k2 .badge.live{ color:var(--green); border-color:rgba(46,125,84,.4); background:rgba(46,125,84,.09); }
+  .k2 .badge.live i{ width:7px;height:7px;border-radius:50%;background:var(--wa);display:inline-block; }
+
+  /* hero */
+  .k2 .hero{ position:relative; overflow:hidden; padding:clamp(48px,7vw,100px) 0 clamp(40px,5vw,72px); text-align:center; border-bottom:none; }
+  .k2 .hero::before{ content:""; position:absolute; inset:0; pointer-events:none; background:
+    radial-gradient(ellipse 620px 360px at 18% -6%, rgba(46,125,84,.12), transparent 60%),
+    radial-gradient(ellipse 560px 360px at 100% 8%, rgba(8,102,245,.08), transparent 60%); }
+  .k2 .hero>*{ position:relative; }
+  .k2 .hero h1{ font-size:clamp(40px,7vw,86px); margin:18px auto 0; text-transform:uppercase; max-width:14ch; }
+  .k2 .hero h1 .g{ color:var(--green); } .k2 .hero h1 .b{ color:var(--cyan); }
+  .k2 .hero .lead{ font-size:clamp(16px,1.6vw,19px); color:var(--ink-3); max-width:62ch; margin:20px auto 0; line-height:1.6; }
+  .k2 .hero .ctas{ display:flex; flex-wrap:wrap; gap:13px; justify-content:center; margin-top:30px; }
+  .k2 .hero .meta{ margin-top:20px; font-size:13px; color:var(--ink-3); display:inline-flex; gap:8px; align-items:center; }
+  .k2 .hero .meta i{ width:7px;height:7px;border-radius:50%;background:var(--wa);display:inline-block;box-shadow:0 0 0 4px rgba(37,211,102,.18); }
+
+  .k2 .sec{ padding:clamp(44px,6vw,84px) 0; }
+  .k2 .sec.alt{ background:var(--paper); border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2); }
+  .k2 .shead{ max-width:720px; } .k2 .shead.center{ margin:0 auto; text-align:center; }
+  .k2 .shead h2{ font-size:clamp(30px,4.6vw,52px); margin:13px 0 0; text-transform:uppercase; }
+  .k2 .shead p{ color:var(--ink-3); font-size:16.5px; margin:14px 0 0; line-height:1.6; }
+
+  /* five spaces */
+  .k2 .spaces{ display:grid; gap:20px; grid-template-columns:1fr; margin-top:44px; }
+  @media(min-width:720px){ .k2 .spaces{ grid-template-columns:repeat(2,1fr); } }
+  @media(min-width:1000px){ .k2 .spaces{ grid-template-columns:repeat(3,1fr); } }
+  .k2 .space{ background:var(--paper); border:2px solid var(--ink); border-radius:20px; padding:28px 26px; display:flex; flex-direction:column; transition:.18s; position:relative; overflow:hidden; }
+  .k2 .space::before{ content:""; position:absolute; top:0; left:0; right:0; height:4px; background:var(--c); }
+  .k2 .space:hover{ transform:translateY(-4px); box-shadow:8px 8px 0 var(--c); }
+  .k2 .space .ic{ width:56px; height:56px; border-radius:15px; display:grid; place-items:center; font-size:26px; background:color-mix(in srgb, var(--c) 15%, transparent); border:1.5px solid color-mix(in srgb, var(--c) 40%, transparent); margin-bottom:18px; }
+  .k2 .space h3{ font-size:22px; text-transform:uppercase; }
+  .k2 .space .kw{ font-family:var(--font-body); font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--c); margin-top:7px; }
+  .k2 .space p{ color:var(--ink-3); font-size:14.5px; line-height:1.6; margin:12px 0 16px; }
+  .k2 .space .badge{ align-self:flex-start; }
+  .k2 .space .foot{ margin-top:auto; display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-top:16px; }
+  .k2 .space .lnk{ font-family:var(--font-head); font-weight:700; font-size:13.5px; color:var(--c); text-decoration:none; }
+  .k2 .space.byento{ opacity:.97; } .k2 .space.byento .badge{ margin-top:auto; }
+
+  /* feed */
+  .k2 .feed{ display:grid; gap:16px; grid-template-columns:1fr; margin-top:40px; }
+  @media(min-width:760px){ .k2 .feed{ grid-template-columns:repeat(2,1fr); } }
+  .k2 .fitem{ background:var(--paper); border:1.5px solid var(--line); border-radius:16px; padding:20px 22px; display:flex; gap:15px; align-items:flex-start; }
+  .k2 .fitem .fi{ width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none; background:#F7F5EF; border:1.5px solid var(--line); }
+  .k2 .fitem .tag{ font-family:var(--font-head); font-weight:700; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
+  .k2 .fitem h4{ font-family:var(--font-head); font-weight:800; font-size:16.5px; margin:5px 0 4px; }
+  .k2 .fitem p{ color:var(--ink-3); font-size:14px; margin:0; }
+  .k2 .fitem .lnk{ font-family:var(--font-head);font-weight:700;font-size:13px;color:var(--green);margin-top:7px;display:inline-block;text-decoration:none; }
+  .k2 .feed-note{ margin-top:20px; font-size:13px; color:var(--ink-3); display:flex; gap:8px; align-items:flex-start; }
+
+  /* stats */
+  .k2 .stats{ display:grid; gap:16px; grid-template-columns:1fr 1fr; margin-top:36px; }
+  @media(min-width:820px){ .k2 .stats{ grid-template-columns:repeat(4,1fr); } }
+  .k2 .stat{ background:var(--paper); border:2px solid var(--ink); border-radius:18px; padding:24px 20px; text-align:center; }
+  .k2 .stat .n{ font-family:var(--font-head); font-weight:900; font-size:clamp(34px,4vw,46px); color:var(--green); line-height:1; }
+  .k2 .stat .l{ font-size:12.5px; color:var(--ink-3); margin-top:8px; font-weight:600; }
+  .k2 .stats-note{ text-align:center; margin-top:20px; font-size:13px; color:var(--ink-3); }
+
+  /* whatsapp */
+  .k2 .wa{ display:grid; gap:clamp(26px,4vw,48px); grid-template-columns:1fr; align-items:center; }
+  @media(min-width:900px){ .k2 .wa{ grid-template-columns:1.1fr .9fr; } }
+  .k2 .wa-card{ background:#050B18; color:#E7ECF6; border-radius:24px; padding:clamp(28px,4vw,44px); position:relative; overflow:hidden; }
+  .k2 .wa-card::before{ content:""; position:absolute; inset:0; background:radial-gradient(ellipse 400px 300px at 90% 0%, rgba(8,102,245,.22), transparent 60%); pointer-events:none; }
+  .k2 .wa-card>*{ position:relative; }
+  .k2 .wa-card .wlogo{ width:60px;height:60px;border-radius:16px;background:var(--wa);display:grid;place-items:center;font-size:30px;margin-bottom:20px; }
+  .k2 .wa-card h3{ color:#fff; font-size:clamp(24px,3vw,32px); text-transform:uppercase; }
+  .k2 .wa-card p{ color:#A9B2C4; font-size:15px; margin:14px 0 0; max-width:42ch; }
+  .k2 .wa-card .btn{ margin-top:24px; }
+  .k2 .wa-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .k2 .wa-list li{ display:flex; gap:13px; align-items:flex-start; font-size:15px; }
+  .k2 .wa-list .ck{ width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--green) 16%,transparent);border:1.5px solid var(--green);color:var(--green);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;margin-top:1px; }
+  .k2 .wa-list b{ font-family:var(--font-head); } .k2 .wa-list span{ color:var(--ink-3); display:block; font-size:13.5px; }
+  .k2 .wa-privacy{ margin-top:20px; font-size:12.5px; color:var(--ink-3); background:var(--paper); border:1px solid var(--line-2); border-radius:12px; padding:12px 14px; }
+
+  /* newsletter */
+  .k2 .nl{ background:var(--paper); border:2px solid var(--ink); border-radius:24px; padding:clamp(28px,4vw,46px); text-align:center; max-width:720px; margin:40px auto 0; box-shadow:10px 10px 0 var(--gold); }
+  .k2 .nl h3{ font-size:clamp(26px,3.4vw,38px); text-transform:uppercase; }
+  .k2 .nl p{ color:var(--ink-3); font-size:15.5px; margin:14px auto 0; max-width:48ch; }
+  .k2 .nl .nl-soon{ margin-top:22px; } .k2 .nl .status{ margin-top:16px; font-size:13px; color:var(--ink-3); }
+
+  /* rules */
+  .k2 .rules{ display:grid; gap:16px; grid-template-columns:1fr; margin-top:40px; }
+  @media(min-width:680px){ .k2 .rules{ grid-template-columns:repeat(2,1fr); } }
+  @media(min-width:1000px){ .k2 .rules{ grid-template-columns:repeat(3,1fr); } }
+  .k2 .rule{ background:var(--paper); border:1.5px solid var(--line); border-radius:16px; padding:22px; display:flex; gap:15px; align-items:center; }
+  .k2 .rule .num{ font-family:var(--font-head); font-weight:900; font-size:22px; color:var(--gold); width:34px; flex:none; }
+  .k2 .rule b{ font-family:var(--font-head); font-weight:800; font-size:16px; }
+
+  /* roadmap */
+  .k2 .road{ background:#050B18; color:#E7ECF6; }
+  .k2 .road .shead h2{ color:#fff; } .k2 .road .shead p{ color:#95A0B5; } .k2 .road .eyebrow{ color:var(--gold); } .k2 .road .eyebrow::before{ color:var(--cyan); }
+  .k2 .road-grid{ display:grid; gap:14px; grid-template-columns:1fr; margin-top:40px; }
+  @media(min-width:680px){ .k2 .road-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media(min-width:1040px){ .k2 .road-grid{ grid-template-columns:repeat(4,1fr); } }
+  .k2 .rcard{ background:#0E1626; border:1px solid #1e2a40; border-radius:14px; padding:20px; display:flex; gap:12px; align-items:center; }
+  .k2 .rcard .ri{ font-size:20px; } .k2 .rcard b{ font-family:var(--font-head); font-weight:700; font-size:15px; color:#fff; }
+  .k2 .road-note{ text-align:center; margin-top:28px; font-size:13px; color:#8C97AD; }
 </style>
 </head>
 <body data-page="community">
 
 <div id="nav-mount"></div>
 
+<main class="k2">
+
 <!-- HERO -->
-<header class="comm-hero">
-  <div class="comm-wrap">
-    <span class="comm-eyebrow" data-kw="Kominote KreyòlAIHub" data-fr="Communauté KreyòlAIHub" data-en="KreyòlAIHub Community">Kominote KreyòlAIHub</span>
-    <h1 data-kw="Yon Kominote Ayisyen k ap Bati Avni ak AI" data-fr="Une communauté haïtienne qui bâtit l'avenir avec l'IA" data-en="A Haitian Community Building the Future with AI">Yon Kominote Ayisyen k ap Bati Avni ak AI</h1>
-    <div class="tagline" data-kw="Pale. Pataje. Kolabore. Grandi ansanm." data-fr="Parler. Partager. Collaborer. Grandir ensemble." data-en="Speak. Share. Collaborate. Grow Together.">Pale. Pataje. Kolabore. Grandi ansanm.</div>
-    <p class="sub" data-kw="Aprann, rezoud pwoblèm, kreye biznis, epi devlope talan ou ak lòt Ayisyen ki gen menm pasyon pou entèlijans atifisyèl." data-fr="Apprenez, résolvez des problèmes, créez des entreprises et développez votre talent avec d'autres Haïtiens passionnés par l'IA." data-en="Learn, solve problems, build businesses, and develop your talent with other Haitians who share the same passion for Artificial Intelligence.">Aprann, rezoud pwoblèm, kreye biznis, epi devlope talan ou ak lòt Ayisyen ki gen menm pasyon pou entèlijans atifisyèl.</p>
-    <div class="comm-cta-row">
-      <a class="btn btn-lg btn-whatsapp" data-link="whatsapp" href="#" target="_blank" rel="noopener" data-kw="Rejwenn gwoup WhatsApp la" data-fr="Rejoindre le groupe WhatsApp" data-en="Join the WhatsApp group">Rejwenn gwoup WhatsApp la</a>
-    </div>
+<section class="hero"><div class="wrap">
+  <span class="eyebrow" data-kw="Kominote KreyòlAIHub" data-fr="Communauté KreyòlAIHub" data-en="KreyòlAIHub Community">Kominote KreyòlAIHub</span>
+  <h1 data-kw="Ann aprann. <span class='g'>Ann pataje.</span> <span class='b'>Ann bati ansanm.</span>" data-fr="Apprenons. <span class='g'>Partageons.</span> <span class='b'>Bâtissons ensemble.</span>" data-en="Let's learn. <span class='g'>Let's share.</span> <span class='b'>Let's build together.</span>">Ann aprann. <span class="g">Ann pataje.</span> <span class="b">Ann bati ansanm.</span></h1>
+  <p class="lead" data-kw="Rejwenn kominote KreyòlAIHub la pou aprann AI, pataje lide, jwenn sipò epi devlope pwojè ak lòt Ayisyen toupatou nan mond lan." data-fr="Rejoignez la communauté KreyòlAIHub pour apprendre l'IA, partager des idées, obtenir du soutien et développer des projets avec d'autres Haïtiens partout dans le monde." data-en="Join the KreyòlAIHub community to learn AI, share ideas, get support, and build projects with other Haitians around the world.">Rejwenn kominote KreyòlAIHub la pou aprann AI, pataje lide, jwenn sipò epi devlope pwojè ak lòt Ayisyen toupatou nan mond lan.</p>
+  <div class="ctas">
+    <a class="btn btn-wa" data-link="whatsapp" href="#" target="_blank" rel="noopener" data-kw="◆ Rejwenn Kominote a" data-fr="◆ Rejoindre la communauté" data-en="◆ Join the community">◆ Rejwenn Kominote a</a>
+    <a class="btn btn-out" href="#spaces" data-kw="Dekouvri Aktivite Nou Yo ↓" data-fr="Découvrir nos activités ↓" data-en="Discover our activities ↓">Dekouvri Aktivite Nou Yo ↓</a>
   </div>
-</header>
+  <div class="meta"><i></i> <span data-kw="Kominote a sou WhatsApp · Ayiti &amp; Dyaspora" data-fr="La communauté sur WhatsApp · Haïti &amp; diaspora" data-en="The community on WhatsApp · Haiti &amp; diaspora">Kominote a sou WhatsApp · Ayiti &amp; Dyaspora</span></div>
+</div></section>
+
+<!-- FIVE SPACES -->
+<section class="sec alt" id="spaces"><div class="wrap">
+  <div class="shead center">
+    <span class="eyebrow" data-kw="Senk espas kominote a" data-fr="Les cinq espaces de la communauté" data-en="The five community spaces">Senk espas kominote a</span>
+    <h2 data-kw="Kote pou aprann, pataje, epi kolabore." data-fr="Un endroit pour apprendre, partager et collaborer." data-en="A place to learn, share, and collaborate.">Kote pou aprann, pataje, epi kolabore.</h2>
+    <p data-kw="De espas disponib kounye a — twa lòt ap vini piti piti." data-fr="Deux espaces disponibles maintenant — trois autres arrivent bientôt." data-en="Two spaces available now — three more coming soon.">De espas disponib kounye a — twa lòt ap vini piti piti.</p>
+  </div>
+  <div class="spaces">
+    <article class="space" style="--c:#2E7D54">
+      <div class="ic">💬</div>
+      <h3 data-kw="Diskisyon AI" data-fr="Discussion IA" data-en="AI Discussion">Diskisyon AI</h3>
+      <div class="kw" data-kw="Poze · Pataje · Dekouvri" data-fr="Poser · Partager · Découvrir" data-en="Ask · Share · Discover">Poze · Pataje · Dekouvri</div>
+      <p data-kw="Poze kesyon, pataje eksperyans ou epi dekouvri nouvo fason pou itilize AI." data-fr="Posez des questions, partagez votre expérience et découvrez de nouvelles façons d'utiliser l'IA." data-en="Ask questions, share your experience, and discover new ways to use AI.">Poze kesyon, pataje eksperyans ou epi dekouvri nouvo fason pou itilize AI.</p>
+      <span class="badge live"><i></i> <span data-kw="Disponib sou WhatsApp" data-fr="Disponible sur WhatsApp" data-en="Available on WhatsApp">Disponib sou WhatsApp</span></span>
+      <div class="foot"><a class="btn btn-wa btn-sm" data-link="whatsapp" href="#" target="_blank" rel="noopener" data-kw="Antre nan Diskisyon an →" data-fr="Rejoindre la discussion →" data-en="Join the discussion →">Antre nan Diskisyon an →</a></div>
+    </article>
+    <article class="space" style="--c:#C9A227">
+      <div class="ic">🎓</div>
+      <h3 data-kw="Aprann Ansanm" data-fr="Apprendre ensemble" data-en="Learn Together">Aprann Ansanm</h3>
+      <div class="kw" data-kw="Akademi · Kou · Èd" data-fr="Académie · Cours · Aide" data-en="Academy · Courses · Help">Akademi · Kou · Èd</div>
+      <p data-kw="Aprann pandan w ap suiv kou KreyòlAIHub Akademi yo, etap pa etap." data-fr="Apprenez en suivant les cours de KreyòlAIHub Académie, étape par étape." data-en="Learn as you follow the KreyòlAIHub Academy courses, step by step.">Aprann pandan w ap suiv kou KreyòlAIHub Akademi yo, etap pa etap.</p>
+      <span class="badge live"><i></i> <span data-kw="Disponib atravè Akademi" data-fr="Disponible via l'Académie" data-en="Available through the Academy">Disponib atravè Akademi</span></span>
+      <div class="foot"><a class="btn btn-ink btn-sm" href="academy.html" data-kw="Dekouvri Akademi a →" data-fr="Découvrir l'Académie →" data-en="Explore the Academy →">Dekouvri Akademi a →</a><a class="lnk" href="academy.html" data-kw="30 Jou pou Aprann AI →" data-fr="30 Jours pour Apprendre l'AI →" data-en="30 Days to Learn AI →">30 Jou pou Aprann AI →</a></div>
+    </article>
+    <article class="space byento" style="--c:#0866F5">
+      <div class="ic">🚀</div>
+      <h3 data-kw="Pwojè Ayisyen" data-fr="Projets haïtiens" data-en="Haitian Projects">Pwojè Ayisyen</h3>
+      <div class="kw" data-kw="Kreye · Montre · Enspire" data-fr="Créer · Montrer · Inspirer" data-en="Create · Showcase · Inspire">Kreye · Montre · Enspire</div>
+      <p data-kw="Yon espas kote manm kominote a pral kapab prezante pwojè AI yo epi dekouvri inovasyon Ayisyen." data-fr="Un espace où les membres pourront présenter leurs projets d'IA et découvrir les innovations haïtiennes." data-en="A space where community members will be able to showcase their AI projects and discover Haitian innovation.">Yon espas kote manm kominote a pral kapab prezante pwojè AI yo epi dekouvri inovasyon Ayisyen.</p>
+      <span class="badge soon" data-kw="Byento" data-fr="Bientôt" data-en="Coming Soon">Byento</span>
+    </article>
+    <article class="space byento" style="--c:#C06B2A">
+      <div class="ic">📅</div>
+      <h3 data-kw="Evènman ak Atelye" data-fr="Événements &amp; Ateliers" data-en="Events &amp; Workshops">Evènman ak Atelye</h3>
+      <div class="kw" data-kw="Rankont · Aprann · Patisipe" data-fr="Rencontres · Apprendre · Participer" data-en="Meetups · Learn · Join">Rankont · Aprann · Patisipe</div>
+      <p data-kw="Nou pral òganize atelye, demonstrasyon ak rankont pou ede kominote a aprann plis sou AI." data-fr="Nous organiserons des ateliers, des démonstrations et des rencontres pour aider la communauté à en apprendre plus sur l'IA." data-en="We'll organize workshops, demos, and meetups to help the community learn more about AI.">Nou pral òganize atelye, demonstrasyon ak rankont pou ede kominote a aprann plis sou AI.</p>
+      <span class="badge soon" data-kw="Byento" data-fr="Bientôt" data-en="Coming Soon">Byento</span>
+    </article>
+    <article class="space byento" style="--c:#1E5A3C">
+      <div class="ic">🤝</div>
+      <h3 data-kw="Konbit AI" data-fr="Konbit IA" data-en="Konbit AI">Konbit AI</h3>
+      <div class="kw" data-kw="Kolabòre · Pataje · Bati" data-fr="Collaborer · Partager · Bâtir" data-en="Collaborate · Share · Build">Kolabòre · Pataje · Bati</div>
+      <p data-kw="Jwenn moun pou kolabòre, pataje konpetans epi devlope nouvo lide ansanm." data-fr="Trouvez des personnes pour collaborer, partagez vos compétences et développez de nouvelles idées ensemble." data-en="Find people to collaborate with, share skills, and develop new ideas together.">Jwenn moun pou kolabòre, pataje konpetans epi devlope nouvo lide ansanm.</p>
+      <span class="badge soon" data-kw="Byento" data-fr="Bientôt" data-en="Coming Soon">Byento</span>
+    </article>
+  </div>
+</div></section>
+
+<!-- ACTIVITY FEED -->
+<section class="sec"><div class="wrap">
+  <div class="shead">
+    <span class="eyebrow" data-kw="Aktivite kominote" data-fr="Activité de la communauté" data-en="Community activity">Aktivite kominote</span>
+    <h2 data-kw="Sa k ap pase nan Kominote a" data-fr="Ce qui se passe dans la communauté" data-en="What's happening in the community">Sa k ap pase nan Kominote a</h2>
+    <p data-kw="Nouvèl ofisyèl KreyòlAIHub — sèlman sa ki deja disponib sou sit la." data-fr="Nouvelles officielles de KreyòlAIHub — seulement ce qui est déjà disponible sur le site." data-en="Official KreyòlAIHub news — only what's already available on the site.">Nouvèl ofisyèl KreyòlAIHub — sèlman sa ki deja disponib sou sit la.</p>
+  </div>
+  <div class="feed">
+    <div class="fitem"><div class="fi">🎓</div><div>
+      <div class="tag" data-kw="Akademi" data-fr="Académie" data-en="Academy">Akademi</div>
+      <h4 data-kw="Kou pilye a: 30 Jou pou Aprann AI" data-fr="Notre cours phare : 30 Jours pour Apprendre l'AI" data-en="Our flagship course: 30 Days to Learn AI">Kou pilye a: 30 Jou pou Aprann AI</h4>
+      <p data-kw="Soti nan nivo debitàn rive nan nivo avanse — gratis, an Kreyòl." data-fr="Du niveau débutant au niveau avancé — gratuit, en créole." data-en="From beginner to advanced — free, in Kreyòl.">Soti nan nivo debitàn rive nan nivo avanse — gratis, an Kreyòl.</p>
+      <a class="lnk" href="academy.html" data-kw="Ale nan Akademi →" data-fr="Aller à l'Académie →" data-en="Go to the Academy →">Ale nan Akademi →</a></div></div>
+    <div class="fitem"><div class="fi">⚡</div><div>
+      <div class="tag" data-kw="Zouti AI" data-fr="Outils IA" data-en="AI Tools">Zouti AI</div>
+      <h4 data-kw="Twa asistan an dirèk: Grann, Lakay, Lekòl" data-fr="Trois assistants en direct : Grann, Lakay, Lekòl" data-en="Three live assistants: Grann, Lakay, Lekòl">Twa asistan an dirèk: Grann, Lakay, Lekòl</h4>
+      <p data-kw="Eseye yo gratis, san enskripsyon — dirèkteman sou sit la." data-fr="Essayez-les gratuitement, sans inscription — directement sur le site." data-en="Try them free, no sign-up — right on the site.">Eseye yo gratis, san enskripsyon — dirèkteman sou sit la.</p>
+      <a class="lnk" href="tools.html" data-kw="Ale nan Zouti AI →" data-fr="Aller aux Outils IA →" data-en="Go to AI Tools →">Ale nan Zouti AI →</a></div></div>
+    <div class="fitem"><div class="fi">📝</div><div>
+      <div class="tag" data-kw="Blog" data-fr="Blog" data-en="Blog">Blog</div>
+      <h4 data-kw="Atik sou AI an Kreyòl" data-fr="Articles sur l'IA en créole" data-en="Articles about AI in Kreyòl">Atik sou AI an Kreyòl</h4>
+      <p data-kw="Gid pratik pou ede w konprann epi sèvi ak AI chak jou." data-fr="Des guides pratiques pour comprendre et utiliser l'IA au quotidien." data-en="Practical guides to help you understand and use AI every day.">Gid pratik pou ede w konprann epi sèvi ak AI chak jou.</p>
+      <a class="lnk" href="blog.html" data-kw="Li atik yo →" data-fr="Lire les articles →" data-en="Read the articles →">Li atik yo →</a></div></div>
+    <div class="fitem"><div class="fi">💬</div><div>
+      <div class="tag" data-kw="Kominote" data-fr="Communauté" data-en="Community">Kominote</div>
+      <h4 data-kw="Diskisyon AI sou WhatsApp" data-fr="Discussion IA sur WhatsApp" data-en="AI discussion on WhatsApp">Diskisyon AI sou WhatsApp</h4>
+      <p data-kw="Rejwenn konvèsasyon an epi poze kesyon ou yo." data-fr="Rejoignez la conversation et posez vos questions." data-en="Join the conversation and ask your questions.">Rejwenn konvèsasyon an epi poze kesyon ou yo.</p>
+      <a class="lnk" data-link="whatsapp" href="#" target="_blank" rel="noopener" data-kw="Antre nan diskisyon an →" data-fr="Rejoindre la discussion →" data-en="Join the discussion →">Antre nan diskisyon an →</a></div></div>
+  </div>
+  <div class="feed-note">⚠️ <span data-kw="Chak kat mennen nan yon paj reyèl. Nou montre sèlman anons ofisyèl KreyòlAIHub — nou pa envante okenn pos, temwayaj oswa aktivite manm." data-fr="Chaque carte mène à une vraie page. Nous n'affichons que les annonces officielles de KreyòlAIHub — nous n'inventons aucune publication, témoignage ou activité de membre." data-en="Each card links to a real page. We only show official KreyòlAIHub announcements — we never invent member posts, testimonials, or activity.">Chak kat mennen nan yon paj reyèl. Nou montre sèlman anons ofisyèl KreyòlAIHub — nou pa envante okenn pos, temwayaj oswa aktivite manm.</span></div>
+</div></section>
 
 <!-- STATS -->
-<section class="comm-section">
-  <div class="comm-wrap">
-    <div class="stat-grid">
-      <div class="stat-card"><div class="stat-num" id="stat-learners">…</div><div class="stat-label" data-kw="moun k ap aprann sou platfòm nan" data-fr="apprenants sur la plateforme" data-en="learners on the platform">moun k ap aprann sou platfòm nan</div></div>
-      <div class="stat-card"><div class="stat-num">5</div><div class="stat-label" data-kw="kou disponib" data-fr="cours disponibles" data-en="courses available">kou disponib</div></div>
-      <div class="stat-card"><div class="stat-num">60</div><div class="stat-label" data-kw="leson nan total" data-fr="leçons au total" data-en="lessons in total">leson nan total</div></div>
-      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label" data-kw="lang: Kreyòl · Français · English" data-fr="langues : Kreyòl · Français · English" data-en="languages: Kreyòl · Français · English">lang: Kreyòl · Français · English</div></div>
-    </div>
-    <p style="text-align:center; color:var(--ink-4); font-size:12.5px; margin-top:16px;" data-kw="Konte an dirèk · li grandi pandan moun ap rantre" data-fr="Compteur en direct · il grandit à mesure que les gens rejoignent" data-en="Live counter · it grows as people join">Konte an dirèk · li grandi pandan moun ap rantre</p>
+<section class="sec alt"><div class="wrap">
+  <div class="shead center">
+    <span class="eyebrow" data-kw="Kominote a an chif" data-fr="La communauté en chiffres" data-en="The community in numbers">Kominote a an chif</span>
+    <h2 data-kw="Chif reyèl, san envansyon." data-fr="Des chiffres réels, sans invention." data-en="Real numbers, nothing invented.">Chif reyèl, san envansyon.</h2>
+    <p data-kw="Nou montre sèlman chif nou ka mezire. Estatistik manm yo ap parèt lè nou ka verifye yo byen." data-fr="Nous n'affichons que des chiffres mesurables. Les statistiques des membres apparaîtront quand nous pourrons les vérifier correctement." data-en="We only show figures we can measure. Member statistics will appear once we can verify them properly.">Nou montre sèlman chif nou ka mezire. Estatistik manm yo ap parèt lè nou ka verifye yo byen.</p>
   </div>
-</section>
+  <div class="stats">
+    <div class="stat"><div class="n">5</div><div class="l" data-kw="Kou disponib" data-fr="Cours disponibles" data-en="Courses available">Kou disponib</div></div>
+    <div class="stat"><div class="n">60</div><div class="l" data-kw="Leson an total" data-fr="Leçons au total" data-en="Lessons in total">Leson an total</div></div>
+    <div class="stat"><div class="n">3</div><div class="l" data-kw="Asistan AI an dirèk" data-fr="Assistants IA en direct" data-en="Live AI assistants">Asistan AI an dirèk</div></div>
+    <div class="stat"><div class="n">3</div><div class="l" data-kw="Lang: KW · FR · EN" data-fr="Langues : KW · FR · EN" data-en="Languages: KW · FR · EN">Lang: KW · FR · EN</div></div>
+  </div>
+  <div class="stats-note" data-kw="Estatistik manm kominote yo (manm verifye, manm aktif, kesyon reponn, evènman) ap parèt lè yo disponib." data-fr="Les statistiques des membres (membres vérifiés, membres actifs, questions répondues, événements) apparaîtront quand elles seront disponibles." data-en="Member statistics (verified members, active members, questions answered, events) will appear when available.">Estatistik manm kominote yo (manm verifye, manm aktif, kesyon reponn, evènman) ap parèt lè yo disponib.</div>
+</div></section>
 
-<!-- WHAT'S HAPPENING -->
-<section class="comm-section">
-  <div class="comm-wrap">
-    <span class="comm-eyebrow" data-kw="Anndan kominote a" data-fr="À l'intérieur" data-en="Inside the community">Anndan kominote a</span>
-    <h2 class="comm-h2" data-kw="Sa k ap pase nan Kominote a" data-fr="Ce qui se passe dans la communauté" data-en="What's Happening Inside">Sa k ap pase nan Kominote a</h2>
-    <div class="feat-grid" style="margin-top:28px;">
-      <div class="feat-card"><div class="feat-ico">💬</div><h3 data-kw="Diskisyon chak jou" data-fr="Discussions quotidiennes" data-en="Daily Discussions">Diskisyon chak jou</h3><p data-kw="Kesyon sou prompt, zouti AI, biznis, ak edikasyon." data-fr="Questions sur les prompts, outils IA, business et éducation." data-en="Questions about prompts, AI tools, business, and education.">Kesyon sou prompt, zouti AI, biznis, ak edikasyon.</p></div>
-      <div class="feat-card"><div class="feat-ico">🎥</div><h3 data-kw="Atelye Live" data-fr="Ateliers live" data-en="Live Workshops">Atelye Live</h3><p data-kw="Prompt Engineering, Grann AI, Lekòl AI, elatriye." data-fr="Prompt Engineering, Grann AI, Lekòl AI, etc." data-en="Prompt Engineering, Grann AI, Lekòl AI, and more.">Prompt Engineering, Grann AI, Lekòl AI, elatriye.</p></div>
-      <div class="feat-card"><div class="feat-ico">🚀</div><h3 data-kw="Pataje Pwojè" data-fr="Vitrine de projets" data-en="Project Showcases">Pataje Pwojè</h3><p data-kw="Montre sa w ap bati: chatbot, kontni, biznis, aplikasyon." data-fr="Montrez ce que vous construisez : chatbots, contenu, business, apps." data-en="Show what you're building: chatbots, content, businesses, apps.">Montre sa w ap bati: chatbot, kontni, biznis, aplikasyon.</p></div>
-      <div class="feat-card"><div class="feat-ico">🤝</div><h3 data-kw="Kolabore" data-fr="Collaboration" data-en="Collaboration">Kolabore</h3><p data-kw="Jwenn patnè pou pwojè oswa biznis ou." data-fr="Trouvez des partenaires pour vos projets ou business." data-en="Find partners for your projects or businesses.">Jwenn patnè pou pwojè oswa biznis ou.</p></div>
-      <div class="feat-card"><div class="feat-ico">💛</div><h3 data-kw="Sipò youn ak lòt" data-fr="Soutien mutuel" data-en="Mutual Support">Sipò youn ak lòt</h3><p data-kw="Manm avanse yo ede debutan yo grandi." data-fr="Les membres avancés aident les débutants à grandir." data-en="Advanced members help beginners grow.">Manm avanse yo ede debutan yo grandi.</p></div>
-      <div class="feat-card"><div class="feat-ico">📰</div><h3 data-kw="Nouvèl AI an Kreyòl" data-fr="Actus IA en créole" data-en="AI News in Kreyòl">Nouvèl AI an Kreyòl</h3><p data-kw="Dènye zouti ak mizajou, eksplike an Kreyòl." data-fr="Derniers outils et mises à jour, expliqués en créole." data-en="The latest tools and updates, explained in Kreyòl.">Dènye zouti ak mizajou, eksplike an Kreyòl.</p></div>
-    </div>
+<!-- WHATSAPP -->
+<section class="sec"><div class="wrap wa">
+  <div class="wa-card">
+    <div class="wlogo">◆</div>
+    <h3 data-kw="Rejwenn kominote a sou WhatsApp" data-fr="Rejoignez la communauté sur WhatsApp" data-en="Join the community on WhatsApp">Rejwenn kominote a sou WhatsApp</h3>
+    <p data-kw="Pou kounye a, WhatsApp se kote prensipal kominote a ap kominike. Rantre fasil sou telefòn ou." data-fr="Pour l'instant, WhatsApp est le principal lieu d'échange de la communauté. Rejoignez-la facilement depuis votre téléphone." data-en="For now, WhatsApp is the community's main place to talk. Join easily from your phone.">Pou kounye a, WhatsApp se kote prensipal kominote a ap kominike. Rantre fasil sou telefòn ou.</p>
+    <a class="btn btn-wa" data-link="whatsapp" href="#" target="_blank" rel="noopener" data-kw="◆ Rejwenn Kominote a" data-fr="◆ Rejoindre la communauté" data-en="◆ Join the community">◆ Rejwenn Kominote a</a>
   </div>
-</section>
+  <div>
+    <ul class="wa-list">
+      <li><span class="ck">✓</span><div><b data-kw="Sa pou w atàn" data-fr="Ce à quoi vous attendre" data-en="What to expect">Sa pou w atàn</b><span data-kw="Konvèsasyon sou AI, sipò, anons leson ak atelye." data-fr="Des conversations sur l'IA, du soutien, des annonces de cours et d'ateliers." data-en="Conversations about AI, support, lesson and workshop announcements.">Konvèsasyon sou AI, sipò, anons leson ak atelye.</span></div></li>
+      <li><span class="ck">✓</span><div><b data-kw="Règ patisipasyon" data-fr="Règles de participation" data-en="Participation rules">Règ patisipasyon</b><span data-kw="Rete respektè, pataje konesans, pa fè spam." data-fr="Restez respectueux, partagez vos connaissances, pas de spam." data-en="Be respectful, share knowledge, no spam.">Rete respektè, pataje konesans, pa fè spam.</span></div></li>
+      <li><span class="ck">✓</span><div><b data-kw="Vi prive w pwoteje" data-fr="Votre vie privée protégée" data-en="Your privacy protected">Vi prive w pwoteje</b><span data-kw="Nou p ap janm ajoute w nan okenn gwoup otomatikman." data-fr="Nous ne vous ajouterons jamais à un groupe automatiquement." data-en="We'll never add you to any group automatically.">Nou p ap janm ajoute w nan okenn gwoup otomatikman.</span></div></li>
+    </ul>
+    <div class="wa-privacy" data-kw="🔒 Lè w klike “Rejwenn Kominote a”, w ap chwazi tèt ou pou w rantre nan gwoup WhatsApp ki deja egziste a. Nou pa pataje nimewo w ak okenn lòt moun." data-fr="🔒 En cliquant sur « Rejoindre la communauté », vous choisissez de rejoindre le groupe WhatsApp existant. Nous ne partageons votre numéro avec personne." data-en="🔒 When you click “Join the community,” you choose to join the existing WhatsApp group. We never share your number with anyone.">🔒 Lè w klike “Rejwenn Kominote a”, w ap chwazi tèt ou pou w rantre nan gwoup WhatsApp ki deja egziste a. Nou pa pataje nimewo w ak okenn lòt moun.</div>
+  </div>
+</div></section>
 
-<!-- EVENTS -->
-<section class="comm-section">
-  <div class="comm-wrap">
-    <span class="comm-eyebrow" data-kw="Pwochen evènman" data-fr="Prochains événements" data-en="Upcoming events">Pwochen evènman</span>
-    <h2 class="comm-h2" data-kw="Evènman k ap vini" data-fr="Événements à venir" data-en="Upcoming Events">Evènman k ap vini</h2>
-    <div class="event-list" style="margin-top:24px;">
-      <div class="event-row">
-        <div class="event-date"><div class="d">📅</div></div>
-        <div class="event-body"><div class="t" data-kw="Pwochen atelye yo" data-fr="Prochains ateliers" data-en="Next workshops">Pwochen atelye yo</div><div class="meta" data-kw="N ap anonse nouvo dat yo nan gwoup WhatsApp la" data-fr="Les nouvelles dates seront annoncées dans le groupe WhatsApp" data-en="New dates will be announced in the WhatsApp group">N ap anonse nouvo dat yo nan gwoup WhatsApp la</div></div>
-      </div>
-      <div class="event-row">
-        <div class="event-date"><div class="d">🎙️</div></div>
-        <div class="event-body"><div class="t" data-kw="AMA ak fondatè KreyòlAIHub" data-fr="AMA avec la fondatrice de KreyòlAIHub" data-en="AMA with the KreyòlAIHub founder">AMA ak fondatè KreyòlAIHub</div><div class="meta" data-kw="N ap anonse dat la nan gwoup WhatsApp la" data-fr="La date sera annoncée dans le groupe WhatsApp" data-en="The date will be announced in the WhatsApp group">N ap anonse dat la nan gwoup WhatsApp la</div></div>
-      </div>
-    </div>
+<!-- NEWSLETTER -->
+<section class="sec alt"><div class="wrap">
+  <div class="nl">
+    <span class="eyebrow" style="justify-content:center" data-kw="Bilten KreyòlAIHub" data-fr="Infolettre KreyòlAIHub" data-en="KreyòlAIHub Newsletter">Bilten KreyòlAIHub</span>
+    <h3 style="margin-top:12px" data-kw="Rete konekte ak nou" data-fr="Restez connecté avec nous" data-en="Stay connected with us">Rete konekte ak nou</h3>
+    <p data-kw="Resevwa nouvèl, nouvo leson, evènman ak opòtinite AI an Kreyòl." data-fr="Recevez des nouvelles, de nouvelles leçons, des événements et des opportunités IA en créole." data-en="Get news, new lessons, events, and AI opportunities in Kreyòl.">Resevwa nouvèl, nouvo leson, evènman ak opòtinite AI an Kreyòl.</p>
+    <div class="nl-soon"><span class="badge soon" data-kw="Byento" data-fr="Bientôt" data-en="Coming Soon">Byento</span></div>
+    <div class="status" data-kw="Enskripsyon bilten an ap louvri lè sistèm imèl la pare. Nou pa montre okenn bouton ki pa fonksyone." data-fr="Les inscriptions à l'infolettre ouvriront quand le système d'e-mail sera prêt. Nous n'affichons aucun bouton non fonctionnel." data-en="Newsletter sign-ups will open when the email system is ready. We don't show any button that doesn't work.">Enskripsyon bilten an ap louvri lè sistèm imèl la pare. Nou pa montre okenn bouton ki pa fonksyone.</div>
   </div>
-</section>
+</div></section>
 
-<!-- GUIDELINES -->
-<section class="comm-section">
-  <div class="comm-wrap">
-    <span class="comm-eyebrow" data-kw="Règ kominote a" data-fr="Règles de la communauté" data-en="Community guidelines">Règ kominote a</span>
-    <h2 class="comm-h2" data-kw="Nou kwè nan respè, kolaborasyon, ak aprantisaj" data-fr="Nous croyons au respect, à la collaboration et à l'apprentissage" data-en="We believe in respect, collaboration, and learning">Nou kwè nan respè, kolaborasyon, ak aprantisaj</h2>
-    <div class="rules-grid">
-      <div class="rule"><div class="ico">🤍</div><div class="t" data-kw="Pale ak respè" data-fr="Parler avec respect" data-en="Speak with respect">Pale ak respè</div></div>
-      <div class="rule"><div class="ico">📚</div><div class="t" data-kw="Pataje konesans" data-fr="Partager le savoir" data-en="Share knowledge">Pataje konesans</div></div>
-      <div class="rule"><div class="ico">🚫</div><div class="t" data-kw="Pa fè spam" data-fr="Pas de spam" data-en="No spam">Pa fè spam</div></div>
-      <div class="rule"><div class="ico">🙌</div><div class="t" data-kw="Ankouraje youn lòt" data-fr="S'encourager mutuellement" data-en="Encourage each other">Ankouraje youn lòt</div></div>
-    </div>
+<!-- RULES -->
+<section class="sec"><div class="wrap">
+  <div class="shead center">
+    <span class="eyebrow" data-kw="Règ kominote a" data-fr="Les règles de la communauté" data-en="Community rules">Règ kominote a</span>
+    <h2 data-kw="Nou kwè nan respè, kolaborasyon, ak aprantisaj." data-fr="Nous croyons au respect, à la collaboration et à l'apprentissage." data-en="We believe in respect, collaboration, and learning.">Nou kwè nan respè, kolaborasyon, ak aprantisaj.</h2>
   </div>
-</section>
+  <div class="rules">
+    <div class="rule"><span class="num">1</span><b data-kw="Pale ak respè" data-fr="Parlez avec respect" data-en="Speak with respect">Pale ak respè</b></div>
+    <div class="rule"><span class="num">2</span><b data-kw="Pataje konesans" data-fr="Partagez vos connaissances" data-en="Share knowledge">Pataje konesans</b></div>
+    <div class="rule"><span class="num">3</span><b data-kw="Pa fè spam" data-fr="Pas de spam" data-en="No spam">Pa fè spam</b></div>
+    <div class="rule"><span class="num">4</span><b data-kw="Ankouraje youn lòt" data-fr="Encouragez-vous les uns les autres" data-en="Encourage one another">Ankouraje youn lòt</b></div>
+    <div class="rule"><span class="num">5</span><b data-kw="Pwoteje enfòmasyon pèsonèl" data-fr="Protégez les informations personnelles" data-en="Protect personal information">Pwoteje enfòmasyon pèsonèl</b></div>
+    <div class="rule"><span class="num">6</span><b data-kw="Respekte diferan opinyon" data-fr="Respectez les opinions différentes" data-en="Respect different opinions">Respekte diferan opinyon</b></div>
+  </div>
+</div></section>
 
-<!-- FINAL JOIN CTA -->
-<section class="comm-section join-final" style="border-bottom:0;">
-  <div class="comm-wrap">
-    <h2 data-kw="Pa rete deyò. Kominote a ap tann ou." data-fr="Ne reste pas dehors. La communauté t'attend." data-en="Don't stay outside. The community is waiting for you.">Pa rete deyò. Kominote a ap tann ou.</h2>
-    <div class="join-grid">
-      <div class="join-opt">
-        <div class="ico">🟢</div>
-        <span class="badge badge-main" data-kw="Prensipal" data-fr="Principal" data-en="Main">Prensipal</span>
-        <h3>WhatsApp</h3>
-        <p data-kw="Pale ak kominote a sou telefòn ou." data-fr="Échangez avec la communauté sur votre téléphone." data-en="Talk with the community on your phone.">Pale ak kominote a sou telefòn ou.</p>
-        <a class="btn btn-whatsapp btn-block" data-link="whatsapp" href="#" target="_blank" rel="noopener" data-kw="Rejwenn gwoup WhatsApp la" data-fr="Rejoindre le groupe WhatsApp" data-en="Join the WhatsApp group">Rejwenn gwoup WhatsApp la</a>
-      </div>
-      <div class="join-opt">
-        <div class="ico">✉️</div>
-        <span class="badge badge-soft" data-kw="Bilten" data-fr="Newsletter" data-en="Newsletter">Bilten</span>
-        <h3 data-kw="Abòne nan Bilten" data-fr="S'abonner à la newsletter" data-en="Subscribe to Newsletter">Abòne nan Bilten</h3>
-        <p data-kw="Pou moun ki pa pare pou chat — resevwa nouvèl yo." data-fr="Pour ceux qui ne veulent pas chatter — recevez les nouvelles." data-en="For those not ready to chat — get the updates.">Pou moun ki pa pare pou chat — resevwa nouvèl yo.</p>
-        <a class="btn btn-disc-ghost btn-block" data-link="newsletter" href="mailto:kreyolaihub@gmail.com?subject=Bilten%20KreyolAIHub" data-kw="Abòne" data-fr="S'abonner" data-en="Subscribe">Abòne</a>
-      </div>
-    </div>
+<!-- ROADMAP -->
+<section class="sec road"><div class="wrap">
+  <div class="shead center">
+    <span class="eyebrow" data-kw="Avni kominote a" data-fr="L'avenir de la communauté" data-en="The community's future">Avni kominote a</span>
+    <h2 data-kw="Sa k ap vini aprè." data-fr="Ce qui vient ensuite." data-en="What's coming next.">Sa k ap vini aprè.</h2>
+    <p data-kw="Vizyon alontèm nou: youn nan kominote AI Ayisyen ki pi valab yo. Men sa n ap prepare — se karakteristik pou lavni." data-fr="Notre vision à long terme : l'une des communautés d'IA haïtiennes les plus précieuses. Voici ce que nous préparons — des fonctionnalités à venir." data-en="Our long-term vision: one of the most valuable Haitian AI communities. Here's what we're preparing — future features.">Vizyon alontèm nou: youn nan kominote AI Ayisyen ki pi valab yo. Men sa n ap prepare — se karakteristik pou lavni.</p>
   </div>
-</section>
+  <div class="road-grid">
+    <div class="rcard"><span class="ri">👤</span><b data-kw="Kont manm" data-fr="Comptes membres" data-en="Member accounts">Kont manm</b></div>
+    <div class="rcard"><span class="ri">🪪</span><b data-kw="Pwofil manm" data-fr="Profils membres" data-en="Member profiles">Pwofil manm</b></div>
+    <div class="rcard"><span class="ri">💬</span><b data-kw="Diskisyon kominote" data-fr="Discussions communautaires" data-en="Community discussions">Diskisyon kominote</b></div>
+    <div class="rcard"><span class="ri">🚀</span><b data-kw="Soumèt pwojè" data-fr="Soumission de projets" data-en="Project submissions">Soumèt pwojè</b></div>
+    <div class="rcard"><span class="ri">🤝</span><b data-kw="Gwoup kolaborasyon" data-fr="Groupes de collaboration" data-en="Collaboration groups">Gwoup kolaborasyon</b></div>
+    <div class="rcard"><span class="ri">🎓</span><b data-kw="Entegrasyon Akademi" data-fr="Intégration de l'Académie" data-en="Academy integration">Entegrasyon Akademi</b></div>
+    <div class="rcard"><span class="ri">🏆</span><b data-kw="Rekòmpans kominote" data-fr="Récompenses communautaires" data-en="Community rewards">Rekòmpans kominote</b></div>
+    <div class="rcard"><span class="ri">🛡️</span><b data-kw="Zouti moderasyon" data-fr="Outils de modération" data-en="Moderation tools">Zouti moderasyon</b></div>
+  </div>
+  <div class="road-note" data-kw="Sa yo se karakteristik pou lavni — nou p ap aktive yo nan redesign sa a." data-fr="Ce sont des fonctionnalités à venir — nous ne les activons pas dans cette refonte." data-en="These are future features — we're not enabling them in this redesign.">Sa yo se karakteristik pou lavni — nou p ap aktive yo nan redesign sa a.</div>
+</div></section>
+
+</main>
 
 <div id="footer-mount"></div>
 
@@ -237,19 +355,5 @@
 </script>
 <script src="config.js"></script>
 <script src="partials.js"></script>
-<script>
-  /* Live learner count — real, grows as people start the courses (no fake numbers). */
-  (function(){
-    var el = document.getElementById('stat-learners');
-    fetch('https://abacus.jasoncameron.dev/get/kreyolaihub/learners', { cache:'no-store' })
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){
-        var n = d && (typeof d.value==='number' ? d.value : (typeof d.count==='number' ? d.count : null));
-        if (el) el.textContent = (typeof n==='number') ? n.toLocaleString() : '0';
-      })
-      .catch(function(){ if (el) el.textContent = '—'; });
-  })();
-</script>
-
 
 </body></html>
