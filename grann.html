@@ -1,17 +1,14 @@
 <!DOCTYPE html>
 <html lang="ht"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grann AI — Haitian Grandmother AI in Kreyòl | KreyòlAIHub</title>
 <meta name="description" content="Pale ak Grann AI — sajès, pwovèb ak istwa Ayisyen. Talk to Grann AI, a warm Haitian grandmother offering proverbs, Krik-Krak stories and wisdom in Kreyòl, French, or English.">
-<meta property="og:title" content="Grann AI · KreyòlAIHub">
-<meta property="og:description" content="Haitian wisdom, proverbs, and stories — for your kids, for you, for parents passing the culture on.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,700;9..144,800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="canonical" href="https://kreyolaihub.com/grann.html">
-<meta name="keywords" content="AI Kreyòl, AI an Kreyòl, aprann AI, AI Ayiti, AI Haiti, learn AI Haitian Creole, Haitian Creole AI, Kreyòl Ayisyen AI, artificial intelligence Haiti, KreyòlAIHub, Grann AI">
+<meta name="keywords" content="AI Kreyòl, AI an Kreyòl, Grann AI, Haitian Creole AI, pwovèb Ayisyen, istwa Krik-Krak, KreyòlAIHub">
 <meta name="author" content="KreyòlAIHub">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
@@ -21,609 +18,99 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://kreyolaihub.com/grann.html">
 <meta property="og:title" content="Grann AI — Haitian Grandmother AI in Kreyòl | KreyòlAIHub">
-<meta property="og:description" content="Pale ak Grann AI — sajès, pwovèb ak istwa Ayisyen. Talk to Grann AI, a warm Haitian grandmother offering proverbs, Krik-Krak stories and wisdom in Kreyòl, French, or English.">
+<meta property="og:description" content="Pale ak Grann AI — sajès, pwovèb ak istwa Ayisyen. Talk to Grann AI, a warm Haitian grandmother in Kreyòl, French, or English.">
 <meta property="og:image" content="https://kreyolaihub.com/assets/og-card-2026.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="KreyòlAIHub — AI an Kreyòl. San limit.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Grann AI — Haitian Grandmother AI in Kreyòl | KreyòlAIHub">
-<meta name="twitter:description" content="Pale ak Grann AI — sajès, pwovèb ak istwa Ayisyen. Talk to Grann AI, a warm Haitian grandmother offering proverbs, Krik-Krak stories and wisdom in Kreyòl, French, or English.">
+<meta name="twitter:description" content="Pale ak Grann AI — sajès, pwovèb ak istwa Ayisyen.">
 <meta name="twitter:image" content="https://kreyolaihub.com/assets/og-card-2026.png">
 <link rel="stylesheet" href="styles.css">
 <style>
-  /* ── AISHARE electric-blue palette (Grann keeps its Fraunces character) ── */
-  :root {
-    --yellow:#FFC83D; --gold:#FFC83D; --amber:#FFC83D; --amber-3:#ffd766; --cream:#E7EEFA;
-    --blue:#0866F5; --navy:#0866F5; --cyan:#23C7E8;
-    --bg:#050B18; --bg-2:#0B1526;
-  }
-  /* ── Grann page overrides ── */
-  body {
-    background: linear-gradient(180deg, #050B18 0%, #0B1526 100%);
-    min-height: 100vh;
-    color: #E7EEFA;
-    background-attachment: fixed;
-    background-image:
-      radial-gradient(ellipse 900px 500px at 20% 0%, rgba(47,107,255,0.12), transparent 55%),
-      radial-gradient(ellipse 700px 600px at 90% 30%, rgba(39,224,255,0.08), transparent 55%),
-      linear-gradient(180deg, #04060e 0%, #070c1a 100%);
-  }
-
-  /* Nav overrides */
-  .nav {
-    background: rgba(7,12,26, 0.85) !important;
-    border-bottom: 1px solid rgba(47,107,255,0.18);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  }
-  .nav-brand { color: var(--yellow) !important; }
-  .nav-links a { color: rgba(219,230,255,0.75); }
-  .nav-links a:hover { color: var(--yellow); background: rgba(47,107,255,0.10); }
-  .nav-links a.active { background: var(--blue); color: #fff; }
-  .lang-switch { background: rgba(47,107,255,0.10); border-color: rgba(47,107,255,0.2); }
-  .lang-switch button { color: rgba(219,230,255,0.75); }
-  .lang-switch button.active { background: var(--blue); color: #fff; }
-  .nav-right .btn-primary { background: var(--blue); color: #fff; }
-  .nav-right .btn-primary:hover { background: var(--blue-2); }
-  .flag-stripe { display: none; }
-
-  /* ── Hero ── */
-  .grann-hero {
-    padding: 64px 0 40px;
-    text-align: center;
-  }
-
-  .av-big-wrap {
-    position: relative;
-    width: 160px;
-    height: 160px;
-    margin: 0 auto 24px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #2f6bff, #16308f);
-    box-shadow:
-      0 0 0 4px rgba(47,107,255,0.35),
-      0 0 0 8px rgba(47,107,255,0.10),
-      0 18px 50px rgba(47,107,255,0.45);
-    overflow: hidden;
-  }
-
-  .av-big-wrap image-slot {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    background: transparent;
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-  }
-
-  .av-big-fallback {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 84px;
-    z-index: 1;
-    line-height: 1;
-  }
-
-  .av-big-wrap image-slot[data-filled] ~ .av-big-fallback { display: none; }
-
-  .grann-hero h1 {
-    font-family: 'Fraunces', serif;
-    font-weight: 800;
-    font-style: italic;
-    color: var(--yellow);
-    font-size: clamp(48px, 7vw, 80px);
-    letter-spacing: -0.02em;
-    line-height: 1;
-    margin-bottom: 8px;
-    text-shadow: 0 0 60px rgba(47,107,255,0.35);
-  }
-
-  .grann-tagline {
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    font-style: italic;
-    color: rgba(219,230,255,0.65);
-    font-size: clamp(18px, 2.5vw, 24px);
-    margin-bottom: 14px;
-    letter-spacing: 0.01em;
-  }
-
-  .grann-sub {
-    color: rgba(219,230,255,0.6);
-    max-width: 560px;
-    margin: 0 auto;
-    font-size: 16px;
-    line-height: 1.6;
-  }
-
-  /* ── Mode selector ── */
-  .modes {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin: 36px auto 28px;
-    flex-wrap: wrap;
-    padding: 0 var(--pad-x);
-  }
-
-  .mode {
-    background: rgba(47,107,255,0.07);
-    border: 1.5px solid rgba(47,107,255,0.22);
-    color: var(--yellow);
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    padding: 10px 22px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background .15s, border-color .15s, transform .15s, box-shadow .15s;
-    letter-spacing: -0.01em;
-  }
-
-  .mode:hover {
-    background: rgba(47,107,255,0.15);
-    border-color: rgba(47,107,255,0.45);
-    transform: translateY(-1px);
-  }
-
-  .mode.active {
-    background: var(--yellow);
-    color: #04060e;
-    border-color: var(--yellow);
-    box-shadow: 0 0 24px rgba(47,107,255,0.35);
-  }
-
-  /* ── Chat container ── */
-  .grann-chat-wrap {
-    padding: 0 var(--pad-x) 80px;
-  }
-
-  .grann-chat {
-    max-width: 720px;
-    margin: 0 auto;
-    background: rgba(7,12,26,0.55);
-    border: 1px solid rgba(47,107,255,0.18);
-    border-radius: 24px;
-    box-shadow:
-      0 30px 80px rgba(0,0,0,0.45),
-      0 0 0 1px rgba(47,107,255,0.06) inset,
-      0 0 80px -30px rgba(47,107,255,0.2);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    min-height: 560px;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-
-  /* Chat header */
-  .chat-header {
-    padding: 16px 22px;
-    border-bottom: 1px solid rgba(47,107,255,0.12);
-    background: rgba(47,107,255,0.05);
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-shrink: 0;
-  }
-
-  .chat-header .av {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #2f6bff, #16308f);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 24px;
-    box-shadow: 0 0 16px rgba(47,107,255,0.3);
-    flex-shrink: 0;
-  }
-
-  .chat-header .hd-name {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-weight: 800;
-    color: var(--yellow);
-    font-size: 18px;
-    line-height: 1.2;
-  }
-
-  .chat-header .hd-sub {
-    font-family: 'Poppins', sans-serif;
-    font-size: 12px;
-    color: rgba(219,230,255,0.5);
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    margin-top: 2px;
-  }
-
-  .online-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #46c97e;
-    box-shadow: 0 0 8px #46c97e;
-    flex-shrink: 0;
-  }
-
-  /* Chat body */
-  .chat-body {
-    flex: 1;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    overflow-y: auto;
-    max-height: 56vh;
-    scroll-behavior: smooth;
-  }
-
-  .chat-body::-webkit-scrollbar { width: 4px; }
-  .chat-body::-webkit-scrollbar-track { background: transparent; }
-  .chat-body::-webkit-scrollbar-thumb { background: rgba(47,107,255,0.2); border-radius: 2px; }
-
-  .msg {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    animation: msgIn .2s ease-out;
-  }
-
-  @keyframes msgIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: none; }
-  }
-
-  .msg.user { flex-direction: row-reverse; }
-
-  .msg .av {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-    flex-shrink: 0;
-    background: rgba(47,107,255,0.15);
-  }
-
-  .msg.user .av { background: rgba(219,230,255,0.08); }
-
-  .msg .bubble {
-    max-width: 80%;
-    padding: 12px 16px;
-    border-radius: 18px;
-    font-size: 15px;
-    line-height: 1.6;
-    background: rgba(219,230,255,0.06);
-    color: #dbe6ff;
-    border: 1px solid rgba(47,107,255,0.10);
-    border-bottom-left-radius: 4px;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-
-  .msg.user .bubble {
-    background: var(--yellow);
-    color: #04060e;
-    border-color: var(--yellow);
-    border-bottom-right-radius: 4px;
-    border-bottom-left-radius: 18px;
-    font-weight: 500;
-  }
-
-  /* Typing indicator */
-  .typing .bubble {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 14px 18px;
-    min-width: 60px;
-  }
-
-  .typing .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--yellow);
-    opacity: 0.6;
-    animation: typePulse 1.2s infinite;
-  }
-
-  .typing .dot:nth-child(2) { animation-delay: .15s; }
-  .typing .dot:nth-child(3) { animation-delay: .3s; }
-
-  @keyframes typePulse {
-    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
-    30% { transform: translateY(-4px); opacity: 1; }
-  }
-
-  /* Quick prompts */
-  .chat-quick {
-    padding: 12px 18px 4px;
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    border-top: 1px solid rgba(47,107,255,0.08);
-    flex-shrink: 0;
-  }
-
-  .chat-quick button {
-    background: rgba(47,107,255,0.07);
-    border: 1px solid rgba(47,107,255,0.16);
-    color: var(--yellow);
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    font-size: 12px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background .15s, border-color .15s;
-    letter-spacing: -0.01em;
-  }
-
-  .chat-quick button:hover {
-    background: rgba(47,107,255,0.16);
-    border-color: rgba(47,107,255,0.35);
-  }
-
-  /* Input row */
-  .chat-input {
-    padding: 14px 18px 18px;
-    display: flex;
-    gap: 10px;
-    border-top: 1px solid rgba(47,107,255,0.08);
-    flex-shrink: 0;
-  }
-
-  .chat-input input {
-    flex: 1;
-    padding: 13px 18px;
-    border-radius: 999px;
-    border: 1px solid rgba(47,107,255,0.18);
-    background: rgba(0,0,0,0.3);
-    color: #dbe6ff;
-    font-size: 15px;
-    font-family: 'Noto Sans', sans-serif;
-    transition: border-color .15s, box-shadow .15s;
-    -webkit-appearance: none;
-  }
-
-  .chat-input input::placeholder { color: rgba(219,230,255,0.35); }
-
-  .chat-input input:focus {
-    outline: none;
-    border-color: rgba(47,107,255,0.5);
-    box-shadow: 0 0 0 3px rgba(47,107,255,0.1);
-  }
-
-  .chat-input button {
-    background: var(--yellow);
-    color: #04060e;
-    border: 0;
-    padding: 0 26px;
-    border-radius: 999px;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 800;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background .15s, transform .15s;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .chat-input button:hover { background: #4d83ff; transform: translateY(-1px); }
-  .chat-input button:disabled { opacity: 0.45; transform: none; cursor: not-allowed; }
-
-  /* ── Info strip below chat ── */
-  .grann-info {
-    max-width: 720px;
-    margin: 20px auto 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-
-  .grann-info-card {
-    background: rgba(47,107,255,0.05);
-    border: 1px solid rgba(47,107,255,0.12);
-    border-radius: 16px;
-    padding: 18px 20px;
-    text-align: center;
-  }
-
-  .grann-info-card .icon { font-size: 28px; margin-bottom: 8px; }
-  .grann-info-card .label {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    color: var(--yellow);
-    margin-bottom: 4px;
-    letter-spacing: -0.01em;
-  }
-  .grann-info-card .desc {
-    font-size: 12px;
-    color: rgba(219,230,255,0.5);
-    line-height: 1.4;
-  }
-
-  /* WhatsApp / footer overrides */
-  .wa-float { background: #25D366; }
-  .footer { background: #070c1a !important; border-top: 1px solid rgba(47,107,255,0.12) !important; }
-  .footer::before { background: linear-gradient(to right, transparent, rgba(47,107,255,0.4), transparent) !important; }
-
-  /* ── Responsive ── */
-  @media (max-width: 600px) {
-    .grann-hero { padding: 48px 0 28px; }
-    .av-big-wrap { width: 130px; height: 130px; }
-    .av-big-fallback { font-size: 68px; }
-    .grann-chat { border-radius: 18px; min-height: 480px; }
-    .chat-body { max-height: 50vh; }
-    .modes { gap: 8px; }
-    .mode { font-size: 13px; padding: 8px 16px; }
-    .grann-info { grid-template-columns: 1fr; }
-  }
+  :root{ --acc:#FFC83D; --accglow:rgba(255,200,61,.16); }
+  .asst-hero{text-align:center; padding:clamp(48px,7vw,84px) 0 clamp(26px,4vw,40px); border-bottom:1px solid var(--line-2); position:relative; overflow:hidden}
+  .asst-hero::before{content:""; position:absolute; inset:0; background:radial-gradient(ellipse 760px 320px at 50% -10%, var(--accglow), transparent 70%); pointer-events:none}
+  .asst-hero > *{position:relative}
+  .asst-logo{width:clamp(120px,22vw,150px); aspect-ratio:1; border-radius:50%; object-fit:cover; border:3px solid var(--acc); margin:0 auto 22px; box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .asst-hero h1{font-size:clamp(34px,6vw,54px)}
+  .asst-role{font-family:var(--font-head); font-weight:700; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin-top:10px}
+  .asst-hero p{color:var(--ink-3); font-size:17px; max-width:560px; margin:16px auto 0; line-height:1.6}
+  .asst-wrap{max-width:760px; margin:0 auto; padding:clamp(36px,6vw,60px) var(--pad-x)}
+  .chat-panel{background:var(--bg-2); border-radius:var(--r-lg); border:1px solid var(--line); box-shadow:var(--shadow-lg); display:flex; flex-direction:column; min-height:520px; overflow:hidden; position:relative}
+  .chat-panel::before{content:""; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(to right, transparent, var(--acc), transparent); opacity:.55; z-index:5}
+  .chat-header{padding:15px 20px; border-bottom:1px solid var(--line-2); display:flex; align-items:center; gap:13px; background:var(--surface)}
+  .chat-header .hav{width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid var(--acc); flex:none}
+  .chat-header .name{font-family:var(--font-head); font-weight:700; color:var(--ink); font-size:16px}
+  .chat-header .sub{font-size:12px; color:var(--ink-4); display:flex; gap:8px; align-items:center; letter-spacing:.03em}
+  .chat-header .dot{width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green)}
+  .chat-body{flex:1; padding:22px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; background:var(--bg); max-height:520px}
+  .msg{display:flex; gap:10px; align-items:flex-start}
+  .msg.user{flex-direction:row-reverse}
+  .msg .bubble{max-width:82%; padding:12px 16px; border-radius:16px; font-size:14.5px; line-height:1.55; color:var(--ink)}
+  .msg.user .bubble{background:var(--acc); color:#2a1e00; border-bottom-right-radius:4px; font-weight:500}
+  .msg.ai .bubble{background:var(--surface); border:1px solid var(--line); border-bottom-left-radius:4px}
+  .msg .av{width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0}
+  .typing .bubble{display:inline-flex; align-items:center; gap:4px}
+  .typing .dot{width:6px; height:6px; border-radius:50%; background:var(--acc); animation:typing 1.2s infinite}
+  .typing .dot:nth-child(2){animation-delay:.15s} .typing .dot:nth-child(3){animation-delay:.3s}
+  @keyframes typing{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+  .chat-input{border-top:1px solid var(--line-2); padding:14px; display:flex; gap:10px; background:var(--bg-2)}
+  .chat-input input{flex:1; min-width:0; padding:12px 18px; border-radius:var(--r-pill); border:1px solid var(--line); font-size:14.5px; font-family:var(--font-body); color:var(--ink); background:var(--surface)}
+  .chat-input input::placeholder{color:var(--ink-4)}
+  .chat-input input:focus{outline:none; border-color:var(--acc); background:var(--surface-2)}
+  .chat-input button{background:var(--acc); color:#2a1e00; border:0; border-radius:var(--r-pill); padding:0 24px; font-family:var(--font-head); font-weight:700; font-size:14px; cursor:pointer}
+  .chat-input button:disabled{opacity:.5; cursor:not-allowed}
+  .chat-quick{padding:12px 14px 0; display:flex; gap:8px; flex-wrap:wrap; background:var(--bg-2)}
+  .chat-quick button{background:var(--surface); border:1px solid var(--line); color:var(--ink-2); border-radius:999px; padding:7px 14px; font-size:12px; font-family:var(--font-head); font-weight:600; cursor:pointer; transition:all .15s}
+  .chat-quick button:hover{background:var(--acc); color:#2a1e00; border-color:var(--acc)}
+  .asst-note{text-align:center; color:var(--ink-4); font-size:12.5px; margin-top:16px; line-height:1.5}
 </style>
 </head>
-
-<body data-page="grann">
+<body data-page="tools">
 
 <div id="nav-mount"></div>
 
-<!-- ═══ Hero ═══ -->
-<header class="grann-hero">
+<header class="asst-hero">
   <div class="container">
-    <div class="av-big-wrap" aria-hidden="true">
-      <image-slot id="grann-portrait" shape="circle" src="assets/ph/grann-portrait.svg" placeholder="Photo of a Haitian grandmother"></image-slot>
-      <div class="av-big-fallback">👵🏾</div>
-    </div>
-
+    <img class="asst-logo" src="assets/grann-avatar.webp" alt="Grann AI — yon granmè Ayisyen">
+    <div class="eyebrow" style="justify-content:center" data-kw="Zouti AI · An dirèk" data-fr="Outils AI · En direct" data-en="AI Tools · Live">Zouti AI · An dirèk</div>
     <h1>Grann AI</h1>
-    <p class="grann-tagline">"Krik?... Krak!"</p>
-    <p class="grann-sub" data-kw="Sajès, pwovèb ak istwa Ayisyen — pou pitit ou, pou tèt ou, pou paran ki vle pase kilti a." data-fr="Sagesse, proverbes et histoires haïtiennes — pour vos enfants, pour vous, pour les parents qui veulent transmettre la culture." data-en="Haitian wisdom, proverbs, and stories — for your kids, for you, for parents passing the culture on.">
-      Sajès, pwovèb ak istwa Ayisyen — pou pitit ou, pou tèt ou, pou paran ki vle pase kilti a.
-    </p>
+    <div class="asst-role" data-kw="Sajès &amp; kilti" data-fr="Sagesse &amp; culture" data-en="Wisdom &amp; culture">Sajès &amp; kilti</div>
+    <p data-kw="Pwovèb, istwa Krik-Krak, ak lanmou yon granmè ki konnen tout bagay — pou pitit ou, pou tèt ou, pou paran k ap pase kilti a." data-fr="Des proverbes, des contes Krik-Krak, et l'amour d'une grand-mère qui sait tout — pour vos enfants, pour vous, pour transmettre la culture." data-en="Proverbs, Krik-Krak stories, and the love of a grandmother who knows everything — for your kids, for you, for passing the culture on.">Pwovèb, istwa Krik-Krak, ak lanmou yon granmè ki konnen tout bagay — pou pitit ou, pou tèt ou, pou paran k ap pase kilti a.</p>
   </div>
 </header>
 
-<!-- ═══ Mode chooser ═══ -->
-<div class="modes" role="group" aria-label="Conversation mode">
-  <button class="mode active" data-mode="default" data-kw="💬 Pale ak Grann" data-fr="💬 Parler avec Grann" data-en="💬 Talk to Grann">
-    💬 Pale ak Grann
-  </button>
-  <button class="mode" data-mode="krik" data-kw="📖 Krik-Krak" data-fr="📖 Krik-Krak" data-en="📖 Krik-Krak">
-    📖 Krik-Krak
-  </button>
-  <button class="mode" data-mode="pwoveb" data-kw="📜 Pwovèb" data-fr="📜 Proverbes" data-en="📜 Proverbs">
-    📜 Pwovèb
-  </button>
-  <button class="mode" data-mode="aprann" data-kw="🧒🏾 Aprann pitit" data-fr="🧒🏾 Apprendre aux enfants" data-en="🧒🏾 Teach kids">
-    🧒🏾 Aprann pitit
-  </button>
-</div>
-
-<!-- ═══ Full chat ═══ -->
-<div class="grann-chat-wrap">
-  <div class="grann-chat" id="grann-full" role="region" aria-label="Grann AI Chat">
-
+<div class="asst-wrap">
+  <div class="chat-panel">
     <div class="chat-header">
-      <div class="av" aria-hidden="true">👵🏾</div>
-      <div>
-        <div class="hd-name">Grann</div>
-        <div class="hd-sub">
-          <span class="online-dot" aria-hidden="true"></span>
-          <span data-kw="Anliy · KW · FR · EN" data-fr="En ligne · KW · FR · EN" data-en="Online · KW · FR · EN">Anliy · KW · FR · EN</span>
-        </div>
+      <img class="hav" src="assets/grann-avatar.webp" alt="Grann AI">
+      <div class="meta">
+        <div class="name">Grann AI</div>
+        <div class="sub"><span class="dot"></span><span data-kw="An liy · reponn an Kreyòl" data-fr="En ligne · répond en créole" data-en="Online · replies in Kreyòl">An liy · reponn an Kreyòl</span></div>
       </div>
     </div>
-
-    <div class="chat-body" id="gbody" role="log" aria-live="polite" aria-label="Chat messages">
-      <div class="msg ai">
-        <span class="av" aria-hidden="true">👵🏾</span>
-        <div class="bubble">Bonjou pitit pitit mwen! 🌺 Grann pare pou pale ak ou. Èske ou ta renmen yon istwa, yon pwovèb, oswa pou n aprann pitit ou Kreyòl? Chwazi mòd ou anlè la, oswa ekri ki sa k pase nan kè w.</div>
-      </div>
+    <div class="chat-body" data-empty="true">
+      <div class="msg ai"><span class="av" style="background:rgba(255,200,61,.2)">👵🏾</span><div class="bubble">Bonjou pitit mwen! 🌺 Mwen se Grann ou. Èske ou ta renmen tande yon istwa Krik-Krak, aprann yon pwovèb, oswa pratike Kreyòl ou? Ki sa k pi enterese w?</div></div>
     </div>
-
-    <div class="chat-quick" id="gquick" role="group" aria-label="Quick prompts"></div>
-
-    <form class="chat-input" data-bot="grannfull" id="gform" autocomplete="off">
-      <label class="sr-only" for="grann-input" data-kw="Mesaj pou Grann AI" data-fr="Message à Grann AI" data-en="Message Grann AI">Mesaj pou Grann AI</label>
-      <input id="grann-input" type="text" placeholder="Pale ak Grann nan Kreyòl, Franse, oswa Angle…" data-kw-placeholder="Pale ak Grann nan Kreyòl, Franse, oswa Angle…" data-fr-placeholder="Parlez à Grann en créole, français ou anglais…" data-en-placeholder="Talk to Grann in Kreyòl, French, or English…" required="">
+    <div class="chat-quick">
+      <button data-q="Bonjou Grann! Ann pale." data-kw="Pale ak Grann" data-fr="Parler à Grann" data-en="Talk to Grann">Pale ak Grann</button>
+      <button data-q="Rakonte m yon istwa Krik-Krak." data-kw="Krik-Krak" data-fr="Krik-Krak" data-en="Krik-Krak">Krik-Krak</button>
+      <button data-q="Anseye m yon pwovèb Ayisyen." data-kw="Pwovèb" data-fr="Proverbe" data-en="Proverb">Pwovèb</button>
+      <button data-q="Aprann pitit mwen konte an Kreyòl." data-kw="Aprann pitit" data-fr="Apprendre aux enfants" data-en="Teach kids">Aprann pitit</button>
+    </div>
+    <form class="chat-input" data-bot="grannfull">
+      <input type="text" placeholder="Pale ak Grann nan Kreyòl, Franse, oswa Angle…" data-kw-placeholder="Pale ak Grann nan Kreyòl, Franse, oswa Angle…" data-fr-placeholder="Parlez à Grann en créole, français ou anglais…" data-en-placeholder="Talk to Grann in Kreyòl, French, or English…" required="">
       <button type="submit" data-kw="Voye" data-fr="Envoyer" data-en="Send">Voye</button>
     </form>
   </div>
-
-  <!-- Info cards -->
-  <div class="grann-info" aria-hidden="true">
-    <div class="grann-info-card">
-      <div class="icon">📖</div>
-      <div class="label" data-kw="Istwa Krik-Krak" data-fr="Histoires Krik-Krak" data-en="Krik-Krak Stories">Istwa Krik-Krak</div>
-      <div class="desc" data-kw="Kont tradisyonèl Ayisyen" data-fr="Contes traditionnels haïtiens" data-en="Traditional Haitian tales">Kont tradisyonèl Ayisyen</div>
-    </div>
-    <div class="grann-info-card">
-      <div class="icon">📜</div>
-      <div class="label" data-kw="Pwovèb &amp; Sajès" data-fr="Proverbes &amp; Sagesse" data-en="Proverbs &amp; Wisdom">Pwovèb &amp; Sajès</div>
-      <div class="desc" data-kw="Filozofi granmoun Ayiti" data-fr="Philosophie des anciens d'Haïti" data-en="Philosophy of Haiti's elders">Filozofi granmoun Ayiti</div>
-    </div>
-    <div class="grann-info-card">
-      <div class="icon">🧒🏾</div>
-      <div class="label" data-kw="Aprann pou Timoun" data-fr="Pour les Enfants" data-en="For Children">Aprann pou Timoun</div>
-      <div class="desc" data-kw="Koulè, chif, chante Kreyòl" data-fr="Couleurs, chiffres, chansons" data-en="Colors, numbers, songs in Kreyòl">Koulè, chif, chante Kreyòl</div>
-    </div>
-  </div>
+  <p class="asst-note" data-kw="⚠️ AI ka fè erè. Verifye enfòmasyon enpòtan." data-fr="⚠️ L'AI peut se tromper. Vérifiez les informations importantes." data-en="⚠️ AI can make mistakes. Verify important information.">⚠️ AI ka fè erè. Verifye enfòmasyon enpòtan.</p>
 </div>
-
-<!-- Hidden label for screen readers -->
-<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
 
 <div id="footer-mount"></div>
 
 <script src="config.js"></script>
 <script src="partials.js"></script>
 <script src="chat.js"></script>
-<script src="image-slot.js"></script>
-<script>
-  // ── Mode → quick-prompt chip data ──────────────────────────────────────────
-  const QUICK = {
-    default: [
-      ['Bonjou Grann, kijan ou ye?', 'Sali Grann'],
-      ['Èske ou ka anseye m yon mo nan Kreyòl?', 'Anseye m yon mo'],
-      ['Rakonte m yon istwa kout.', 'Yon istwa']
-    ],
-    krik: [
-      ['Krik!', 'Krik!'],
-      ['Rakonte m istwa Bouki ak Malis.', 'Bouki & Malis'],
-      ['Yon istwa pou pitit 6 lane.', 'Pou timoun 6 an']
-    ],
-    pwoveb: [
-      ['Bay mwen yon pwovèb sou pasyans.', 'Pasyans'],
-      ['Yon pwovèb sou fanmi.', 'Fanmi'],
-      ['Eksplike pwovèb "Bondye fè kado bay zòm pa fè kado bay tèt yo".', 'Pwovèb Bondye']
-    ],
-    aprann: [
-      ['Anseye pitit mwen konte 1 a 10.', 'Konte 1–10'],
-      ['Aprann li koulè yo.', 'Koulè yo'],
-      ['Yon chante pou pitit yo.', 'Chante timoun']
-    ]
-  };
-
-  function renderQuick(mode) {
-    const wrap = document.getElementById('gquick');
-    wrap.innerHTML = QUICK[mode]
-      .map(([q, label]) => `<button type="button" data-q="${q.replace(/"/g, '&quot;')}">${label}</button>`)
-      .join('');
-    // chat.js listens for clicks on these buttons; a second listener here sent every question twice
-  }
-
-  // Mode switch
-  document.querySelectorAll('.mode').forEach(b => {
-    b.addEventListener('click', () => {
-      document.querySelectorAll('.mode').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      renderQuick(b.dataset.mode);
-    });
-  });
-
-  // Also update input placeholder per lang selection
-  document.addEventListener('langchange', () => {
-    const l = window.kahLang ? window.kahLang() : 'kw';
-    const input = document.getElementById('grann-input');
-    const key = `data-${l}-placeholder`;
-    const ph = input.getAttribute(key);
-    if (ph) input.placeholder = ph;
-  });
-
-  renderQuick('default');
-</script>
-
-
 </body></html>
