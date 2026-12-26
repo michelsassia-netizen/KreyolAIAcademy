@@ -2,7 +2,7 @@
 (function(){
   const WA = 'https://chat.whatsapp.com/D7mw1aElRMgGAezQRhU2Ni';
   const PAGES = [
-    { id: 'academy',    href: 'academy.html',    kw: 'Aprann',   fr: 'Apprendre',  en: 'Learn' },
+    { id: 'academy',    href: 'academy.html',    kw: 'Akademi',  fr: 'Académie',   en: 'Academy' },
     { id: 'tools',      href: 'tools.html',      kw: 'Zouti AI', fr: 'Outils AI',  en: 'AI Tools' },
     { id: 'orgs',       href: 'consulting.html', kw: 'Biznis',   fr: 'Entreprise', en: 'Business' },
     { id: 'community',  href: 'community.html',  kw: 'Kominote', fr: 'Communauté', en: 'Community' },

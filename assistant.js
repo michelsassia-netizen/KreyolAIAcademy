@@ -8,7 +8,7 @@
   var WORKER = cfg('WORKER_URL', 'https://kreyolaihub2.kreyolaihub.workers.dev');
   // Set in config.js. The stronger model is used here because a wrong answer can cost a customer.
   var MODEL  = cfg('KREYOL_MODEL', 'claude-sonnet-5-6');
-  var LOGO   = 'assets/grann-avatar.webp';   // Grann AI — the assistant's face across the site
+  var LOGO   = 'assets/logo-mark.webp';   // KreyòlAIHub assistant mark (kept distinct from Grann AI)
 
   // ===== FACTS =====  When a price, a service or a course changes, change it HERE too.
   // FIXED: answers approved by KreyòlAIHub. They are shown word for word, the AI writes nothing.

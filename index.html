@@ -299,6 +299,13 @@
   .wa-float{position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:80; width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
   .wa-float svg{width:28px;height:28px}
 
+  /* ---------- value strip ---------- */
+  .vstrip{display:grid; gap:14px 28px; grid-template-columns:1fr}
+  @media(min-width:620px){ .vstrip{grid-template-columns:1fr 1fr} }
+  @media(min-width:980px){ .vstrip{grid-template-columns:repeat(4,1fr)} }
+  .vstrip .vi{display:flex; gap:10px; align-items:flex-start; font-family:var(--font-d); font-weight:600; font-size:14px; color:#c3d2ea; line-height:1.4}
+  .vstrip .vd{color:var(--gold); flex:none; font-size:.8em; margin-top:3px}
+
   @media (prefers-reduced-motion:reduce){ *{transition:none!important; scroll-behavior:auto} }
 </style>
 </head>
@@ -312,9 +319,8 @@
       <b><span class="k">Kreyòl</span><span class="ai">AI</span>Hub</b>
     </a>
     <nav class="nav-links">
-      <a href="academy.html" data-kw="Aprann" data-fr="Apprendre" data-en="Learn">Aprann</a>
+      <a href="academy.html" data-kw="Akademi" data-fr="Académie" data-en="Academy">Akademi</a>
       <a href="tools.html" data-kw="Zouti AI" data-fr="Outils AI" data-en="AI Tools">Zouti AI</a>
-      <a href="#academy" data-kw="Akademi" data-fr="Académie" data-en="Academy">Akademi</a>
       <a href="consulting.html" data-kw="Biznis" data-fr="Entreprise" data-en="Business">Biznis</a>
       <a href="community.html" data-kw="Kominote" data-fr="Communauté" data-en="Community">Kominote</a>
     </nav>
@@ -329,11 +335,9 @@
     </div>
   </div>
   <div id="mobile-menu"><div class="wrap"><nav>
-    <a href="academy.html" data-kw="Aprann" data-fr="Apprendre" data-en="Learn">Aprann</a>
+    <a href="academy.html" data-kw="Akademi" data-fr="Académie" data-en="Academy">Akademi</a>
     <a href="tools.html" data-kw="Zouti AI" data-fr="Outils AI" data-en="AI Tools">Zouti AI</a>
-    <a href="#academy" data-kw="Akademi" data-fr="Académie" data-en="Academy">Akademi</a>
-    <a href="#business" data-kw="Biznis" data-fr="Entreprise" data-en="Business">Biznis</a>
-    <a href="#evaluation" data-kw="Evaluation Lab" data-fr="Evaluation Lab" data-en="Evaluation Lab">Evaluation Lab</a>
+    <a href="consulting.html" data-kw="Biznis" data-fr="Entreprise" data-en="Business">Biznis</a>
     <a href="community.html" data-kw="Kominote" data-fr="Communauté" data-en="Community">Kominote</a>
     <a href="about.html" data-kw="Konsènan" data-fr="À propos" data-en="About">Konsènan</a>
     <div class="m-lang">
@@ -349,9 +353,9 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="eyebrow" data-kw="Sant mondyal AI an Kreyòl Ayisyen" data-fr="Le hub mondial de l'AI en créole haïtien" data-en="The world hub for AI in Haitian Creole">Sant mondyal AI an Kreyòl Ayisyen</span>
+        <span class="eyebrow" data-kw="Platfòm entèlijans atifisyèl an Kreyòl Ayisyen" data-fr="La plateforme d'intelligence artificielle en créole haïtien" data-en="The artificial-intelligence platform in Haitian Creole">Platfòm entèlijans atifisyèl an Kreyòl Ayisyen</span>
         <h1 data-kw="AI an Kreyòl.<br><span class='g'>San limit.</span>" data-fr="L'AI en créole.<br><span class='g'>Sans limite.</span>" data-en="AI in Kreyòl.<br><span class='g'>Without limits.</span>">AI an Kreyòl.<br><span class="g">San limit.</span></h1>
-        <p class="lead" data-kw="Aprann, travay, bati biznis ou, epi rete konekte ak kilti Ayisyen an — avèk yon AI ki pale lang pa w la, pou vre." data-fr="Apprenez, travaillez, bâtissez votre entreprise et restez connecté à la culture haïtienne — avec une AI qui parle vraiment votre langue." data-en="Learn, work, build your business, and stay connected to Haitian culture — with an AI that truly speaks your language.">Aprann, travay, bati biznis ou, epi rete konekte ak kilti Ayisyen an — avèk yon AI ki pale lang pa w la, pou vre.</p>
+        <p class="lead" data-kw="Aprann, kreye, travay epi devlope ide avèk entèlijans atifisyèl ki pale lang ou." data-fr="Apprenez, créez, travaillez et développez vos idées avec une intelligence artificielle qui parle votre langue." data-en="Learn, create, work and develop your ideas with artificial intelligence that speaks your language.">Aprann, kreye, travay epi devlope ide avèk entèlijans atifisyèl ki pale lang ou.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#hero-chat" data-kw="Eseye AI a kounye a" data-fr="Essayez l'AI maintenant" data-en="Try the AI now">Eseye AI a kounye a</a>
           <a class="btn btn-ghost" href="#academy" data-kw="Gade Akademi an" data-fr="Voir l'Académie" data-en="See the Academy">Gade Akademi an</a>
@@ -365,7 +369,7 @@
       <!-- AI chat = live Playground (Worker-connected) -->
       <div class="chat" id="hero-chat">
         <div id="playground-panel">
-        <div class="bar"><img src="assets/grann-avatar.webp" alt="Grann AI"><b>Asistan KreyòlAIHub</b><span class="on"><i></i><span data-kw="An liy" data-fr="En ligne" data-en="Online">An liy</span></span></div>
+        <div class="bar"><img src="assets/logo-mark.png" alt="KreyòlAIHub"><b>Asistan KreyòlAIHub</b><span class="on"><i></i><span data-kw="An liy" data-fr="En ligne" data-en="Online">An liy</span></span></div>
         <div class="chips" role="group" aria-label="Aksyon rapid">
           <button type="button" class="pg-chip active" data-task="translate" data-kw="Tradui" data-fr="Traduire" data-en="Translate">Tradui</button>
           <button type="button" class="pg-chip" data-task="email" data-kw="Ekri" data-fr="Écrire" data-en="Write">Ekri</button>
@@ -384,6 +388,18 @@
         <div class="foot"><span id="pg-state" data-kw="ESTATI · PARE" data-fr="STATUT · PRÊT" data-en="STATUS · READY">ESTATI · PARE</span> · <span data-kw="Demo · AI ka fè erè · verifye enfòmasyon enpòtan" data-fr="Démo · l'AI peut se tromper · vérifiez les informations importantes" data-en="Demo · AI can make mistakes · verify important information">Demo · AI ka fè erè · verifye enfòmasyon enpòtan</span></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= VALUE STRIP ======================= -->
+<section class="surface s-deep" style="padding-block:clamp(26px,4vw,40px); border-top:1px solid rgba(137,170,214,.12); border-bottom:1px solid rgba(137,170,214,.12)">
+  <div class="wrap">
+    <div class="vstrip">
+      <div class="vi"><span class="vd">◆</span><span data-kw="Aprantisaj ki bay Kreyòl priyorite" data-fr="Un apprentissage qui donne la priorité au créole" data-en="Learning that puts Kreyòl first">Aprantisaj ki bay Kreyòl priyorite</span></div>
+      <div class="vi"><span class="vd">◆</span><span data-kw="Zouti entèlijans atifisyèl ki itil" data-fr="Des outils d'AI utiles" data-en="Useful AI tools">Zouti entèlijans atifisyèl ki itil</span></div>
+      <div class="vi"><span class="vd">◆</span><span data-kw="Kou ki fèt etap pa etap" data-fr="Des cours faits étape par étape" data-en="Courses built step by step">Kou ki fèt etap pa etap</span></div>
+      <div class="vi"><span class="vd">◆</span><span data-kw="Soti nan nivo debitan rive nan nivo itilizatè ki gen eksperyans" data-fr="Du niveau débutant au niveau utilisateur expérimenté" data-en="From beginner to experienced user">Soti nan nivo debitan rive nan nivo itilizatè ki gen eksperyans</span></div>
     </div>
   </div>
 </section>
@@ -416,7 +432,7 @@
     <div class="asst-grid">
       <article class="asst lk">
         <div class="pic"><img class="ava" src="assets/lakay-pale.webp" alt="Lakay Pale" loading="lazy" decoding="async"></div>
-        <div class="meta"><h3>Lakay Pale</h3><div class="role" data-kw="Pratike Kreyòl" data-fr="Pratiquer le créole" data-en="Practise Kreyòl">Pratike Kreyòl</div><p data-kw="Yon zanmi AI cho pou w pale Kreyòl natirèl chak jou, san jèn." data-fr="Un ami AI chaleureux pour parler créole naturellement chaque jour, sans gêne." data-en="A warm AI friend to speak natural Kreyòl every day, without embarrassment.">Yon zanmi AI cho pou w pale Kreyòl natirèl chak jou, san jèn.</p><a class="btn btn-ghost btn-sm try" href="tools.html#lakay" data-kw="Pale ak Lakay →" data-fr="Parler avec Lakay →" data-en="Talk to Lakay →">Pale ak Lakay →</a></div>
+        <div class="meta"><h3>Lakay Pale</h3><div class="role" data-kw="Pratike Kreyòl" data-fr="Pratiquer le créole" data-en="Practise Kreyòl">Pratike Kreyòl</div><p data-kw="Yon zanmi AI cho pou w pale Kreyòl natirèl chak jou, san jèn." data-fr="Un ami AI chaleureux pour parler créole naturellement chaque jour, sans gêne." data-en="A warm AI friend to speak natural Kreyòl every day, without embarrassment.">Yon zanmi AI cho pou w pale Kreyòl natirèl chak jou, san jèn.</p><a class="btn btn-ghost btn-sm try" href="lakay.html" data-kw="Pale ak Lakay →" data-fr="Parler avec Lakay →" data-en="Talk to Lakay →">Pale ak Lakay →</a></div>
       </article>
       <article class="asst gr">
         <div class="pic"><img class="ava" src="assets/grann-avatar.webp" alt="Grann AI — yon granmè Ayisyen" loading="lazy" decoding="async"></div>
@@ -424,7 +440,7 @@
       </article>
       <article class="asst le">
         <div class="pic"><img class="ava" src="assets/lekol-ai.webp" alt="Lekòl AI" loading="lazy" decoding="async"></div>
-        <div class="meta"><h3>Lekòl AI</h3><div class="role" data-kw="Devwa &amp; lekòl" data-fr="Devoirs &amp; école" data-en="Homework &amp; school">Devwa &amp; lekòl</div><p data-kw="Yon pwofesè pasyan ki eksplike tout sije etap pa etap, an Kreyòl." data-fr="Un professeur patient qui explique chaque sujet étape par étape, en créole." data-en="A patient teacher who explains every subject step by step, in Kreyòl.">Yon pwofesè pasyan ki eksplike tout sije etap pa etap, an Kreyòl.</p><a class="btn btn-ghost btn-sm try" href="tools.html#lekol" data-kw="Pale ak Lekòl →" data-fr="Parler avec Lekòl →" data-en="Talk to Lekòl →">Pale ak Lekòl →</a></div>
+        <div class="meta"><h3>Lekòl AI</h3><div class="role" data-kw="Devwa &amp; lekòl" data-fr="Devoirs &amp; école" data-en="Homework &amp; school">Devwa &amp; lekòl</div><p data-kw="Yon pwofesè pasyan ki eksplike tout sije etap pa etap, an Kreyòl." data-fr="Un professeur patient qui explique chaque sujet étape par étape, en créole." data-en="A patient teacher who explains every subject step by step, in Kreyòl.">Yon pwofesè pasyan ki eksplike tout sije etap pa etap, an Kreyòl.</p><a class="btn btn-ghost btn-sm try" href="lekol.html" data-kw="Pale ak Lekòl →" data-fr="Parler avec Lekòl →" data-en="Talk to Lekòl →">Pale ak Lekòl →</a></div>
       </article>
     </div>
   </div>
@@ -459,7 +475,7 @@
     <div class="grid g3">
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3 data-kw="Atelye AI" data-fr="Atelier AI" data-en="AI workshop">Atelye AI</h3><p class="ct" data-kw="Fòmasyon pou ekip ou — an Kreyòl, Franse oswa Angle, an liy oswa an pèsòn." data-fr="Formation pour votre équipe — en créole, français ou anglais, en ligne ou en personne." data-en="Training for your team — in Kreyòl, French or English, online or in person.">Fòmasyon pou ekip ou — an Kreyòl, Franse oswa Angle, an liy oswa an pèsòn.</p><a class="btn btn-primary btn-sm" style="margin-top:16px" href="consulting.html#contact" data-kw="Mande yon devi" data-fr="Demander un devis" data-en="Request a quote">Mande yon devi</a></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l.9-4.5A8 8 0 1 1 21 12Z"/></svg></div><h3 data-kw="Asistan sèvis kliyan" data-fr="Assistant service client" data-en="Customer-service assistant">Asistan sèvis kliyan</h3><p class="ct" data-kw="Chatbot WhatsApp ki reponn kliyan ou 24/7 — an Kreyòl." data-fr="Un chatbot WhatsApp qui répond à vos clients 24/7 — en créole." data-en="A WhatsApp chatbot that answers your customers 24/7 — in Kreyòl.">Chatbot WhatsApp ki reponn kliyan ou 24/7 — an Kreyòl.</p><a class="btn btn-primary btn-sm" style="margin-top:16px" href="consulting.html#contact" data-kw="Mande yon devi" data-fr="Demander un devis" data-en="Request a quote">Mande yon devi</a></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h3 data-kw="Otomatizasyon biznis" data-fr="Automatisation d'entreprise" data-en="Business automation">Otomatizasyon biznis</h3><p class="ct" data-kw="Nou otomatize travay repetitif pou w gen plis tan pou sa ki enpòtan." data-fr="Nous automatisons les tâches répétitives pour vous laisser plus de temps pour l'essentiel." data-en="We automate repetitive tasks so you have more time for what matters.">Nou otomatize travay repetitif pou w gen plis tan pou sa ki enpòtan.</p><a class="btn btn-primary btn-sm" style="margin-top:16px" href="consulting.html#contact" data-kw="Mande yon devi" data-fr="Demander un devis" data-en="Request a quote">Mande yon devi</a></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h3 data-kw="Otomatizasyon biznis" data-fr="Automatisation d'entreprise" data-en="Business automation">Otomatizasyon biznis</h3><p class="ct" data-kw="Nou otomatize travay ki repetitif e ki pran anpil tan." data-fr="Nous automatisons les tâches répétitives et chronophages." data-en="We automate repetitive, time-consuming work.">Nou otomatize travay ki repetitif e ki pran anpil tan.</p><a class="btn btn-primary btn-sm" style="margin-top:16px" href="consulting.html#contact" data-kw="Mande yon devi" data-fr="Demander un devis" data-en="Request a quote">Mande yon devi</a></div>
     </div>
   </div>
 </section>
@@ -551,7 +567,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html" style="margin-bottom:12px"><img src="assets/logo-mark.png" width="38" height="38" alt=""><b><span class="k">Kreyòl</span><span class="ai">AI</span>Hub</b></a>
-        <p style="font-size:14px; max-width:34ch; color:#9fb2d2" data-kw="AI an Kreyòl. San limit. Sant mondyal entèlijans atifisyèl an Kreyòl Ayisyen." data-fr="L'AI en créole. Sans limite. Le hub mondial de l'intelligence artificielle en créole haïtien." data-en="AI in Kreyòl. Without limits. The world hub for artificial intelligence in Haitian Creole.">AI an Kreyòl. San limit. Sant mondyal entèlijans atifisyèl an Kreyòl Ayisyen.</p>
+        <p style="font-size:14px; max-width:34ch; color:#9fb2d2" data-kw="AI an Kreyòl. San limit. Platfòm entèlijans atifisyèl an Kreyòl Ayisyen." data-fr="L'AI en créole. Sans limite. La plateforme d'intelligence artificielle en créole haïtien." data-en="AI in Kreyòl. Without limits. The artificial-intelligence platform in Haitian Creole.">AI an Kreyòl. San limit. Platfòm entèlijans atifisyèl an Kreyòl Ayisyen.</p>
         <div class="soc">
           <a href="https://chat.whatsapp.com/D7mw1aElRMgGAezQRhU2Ni" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.4 14.2c-.2.6-1.2 1.2-1.7 1.3-.4.1-1 .1-1.6-.1-.4-.1-.8-.3-1.4-.5-2.5-1.1-4.1-3.6-4.2-3.8-.1-.2-1-1.3-1-2.5s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5l-.3.4-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg></a>
           <a href="https://www.instagram.com/kreyolaihub/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
