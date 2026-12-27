@@ -80,7 +80,8 @@ const META = {
 // Every public HTML page (all are trilingual). Legal/landing pages included.
 const PAGES = fs.readdirSync(SITE)
   .filter(f => f.endsWith('.html'))
-  .filter(f => !f.startsWith('_'));
+  .filter(f => !f.startsWith('_'))
+  .filter(f => !/^google[0-9a-f]+\.html$/i.test(f)); // Search Console verification file — leave verbatim
 
 // --- helpers -------------------------------------------------------------
 function selfUrl(lang, file) {
