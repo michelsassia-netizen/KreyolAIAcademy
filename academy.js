@@ -150,7 +150,7 @@
     };
     const order=[], groups={};
     LESSONS.forEach(L=>{ if(!groups[L.sec]){ groups[L.sec]=[]; order.push(L.sec); } groups[L.sec].push(L); });
-    // Microsoft-Learn-style per-section color themes (matches assets/ph/sec-N.svg)
+    // Microsoft-Learn-style per-section color themes (matches /assets/ph/sec-N.svg)
     const THEMES = [
       {g1:'#4f7cff',g2:'#8a5bff'}, {g1:'#12b5a0',g2:'#34e08c'}, {g1:'#ffb028',g2:'#ff7a3d'},
       {g1:'#a14dff',g2:'#ff5bc0'}, {g1:'#ff5b6e',g2:'#ff9f43'}
@@ -164,7 +164,7 @@
     };
     const secsHtml = order.map((sec,si)=>{
       const th = THEMES[si % THEMES.length];
-      const cover = 'assets/ph/sec-'+((si%5)+1)+'.svg';
+      const cover = '/assets/ph/sec-'+((si%5)+1)+'.svg';
       const dn = groups[sec].filter(L=>p.done.includes(L.id)).length;
       const total = groups[sec].length;
       const spct = Math.round(dn*100/total);
@@ -222,7 +222,7 @@
             <p>${t.heroP[l]}</p>
             <button class="hero-cta" id="hero-cont">▶ ${t.cont[l]}${(n>0&&n<30)?' — '+t.day[l]+' '+cur.id:''}</button>
           </div>
-          <img class="hero-art" src="assets/ph/ai-hero-figure.svg" alt="" aria-hidden="true">
+          <img class="hero-art" src="/assets/ph/ai-hero-figure.svg" alt="" aria-hidden="true">
         </div>
 
         ${n>=total?`<button class="dash-cert" id="dash-cert">${t.cert[l]}</button>`:''}
@@ -491,7 +491,7 @@
       <div class="dash catalog">
         <div class="dash-top">
           <div class="plat-brand">
-            <img class="plat-logo" src="assets/logo-mark.webp" alt="KreyòlAIHub" width="48" height="48">
+            <img class="plat-logo" src="/assets/logo-mark.webp" alt="KreyòlAIHub" width="48" height="48">
             <div>
               <div class="dash-hi">${t.hi[l]}, ${esc(user.name)||'👋'} 👋</div>
               <div class="dash-sub">${t.title[l]} — ${t.sub[l]}</div>

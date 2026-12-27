@@ -1,0 +1,11 @@
+{
+  "name": "kreyolaihub-site",
+  "private": true,
+  "description": "KreyòlAIHub static site. Run the i18n generator after editing any root page.",
+  "scripts": {
+    "build:i18n": "node build-i18n.js ."
+  },
+  "devDependencies": {
+    "node-html-parser": "^6.1.13"
+  }
+}

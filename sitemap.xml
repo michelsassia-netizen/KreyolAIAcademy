@@ -1,117 +1,423 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://kreyolaihub.com/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://kreyolaihub.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/about.html"/>
   </url>
   <url>
     <loc>https://kreyolaihub.com/academy.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/academy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/academy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/academy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/academy.html"/>
   </url>
   <url>
-    <loc>https://kreyolaihub.com/ai-in-haiti.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://kreyolaihub.com/fr/academy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/academy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/academy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/academy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/academy.html"/>
   </url>
   <url>
-    <loc>https://kreyolaihub.com/aprann-ai-an-kreyol.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/best-ai-for-haitians.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/chatgpt-an-kreyol.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/ai-pou-biznis-ayiti.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/chatbot-ayiti.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/tools.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/grann.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/lakay.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/lekol.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/community.html</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/blog.html</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/consulting.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/privacy.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://kreyolaihub.com/terms.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://kreyolaihub.com/en/academy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/academy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/academy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/academy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/academy.html"/>
   </url>
   <url>
     <loc>https://kreyolaihub.com/accessibility.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/accessibility.html"/>
   </url>
   <url>
-    <loc>https://kreyolaihub.com/about.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://kreyolaihub.com/fr/accessibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/accessibility.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/accessibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/accessibility.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/ai-in-haiti.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/ai-in-haiti.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/ai-in-haiti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/ai-in-haiti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/ai-in-haiti.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/ai-in-haiti.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/ai-in-haiti.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/ai-in-haiti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/ai-in-haiti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/ai-in-haiti.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/ai-in-haiti.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/ai-in-haiti.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/ai-in-haiti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/ai-in-haiti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/ai-in-haiti.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/ai-pou-biznis-ayiti.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/ai-pou-biznis-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/ai-pou-biznis-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/ai-pou-biznis-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/ai-pou-biznis-ayiti.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/ai-pou-biznis-ayiti.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/ai-pou-biznis-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/ai-pou-biznis-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/ai-pou-biznis-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/ai-pou-biznis-ayiti.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/ai-pou-biznis-ayiti.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/ai-pou-biznis-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/ai-pou-biznis-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/ai-pou-biznis-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/ai-pou-biznis-ayiti.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/aprann-ai-an-kreyol.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/aprann-ai-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/aprann-ai-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/aprann-ai-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/aprann-ai-an-kreyol.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/aprann-ai-an-kreyol.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/aprann-ai-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/aprann-ai-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/aprann-ai-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/aprann-ai-an-kreyol.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/aprann-ai-an-kreyol.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/aprann-ai-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/aprann-ai-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/aprann-ai-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/aprann-ai-an-kreyol.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/best-ai-for-haitians.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/best-ai-for-haitians.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/best-ai-for-haitians.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/best-ai-for-haitians.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/best-ai-for-haitians.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/best-ai-for-haitians.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/best-ai-for-haitians.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/best-ai-for-haitians.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/best-ai-for-haitians.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/best-ai-for-haitians.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/best-ai-for-haitians.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/best-ai-for-haitians.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/best-ai-for-haitians.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/best-ai-for-haitians.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/best-ai-for-haitians.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/blog.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/blog.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/blog.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/blog.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/blog.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/blog.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/chatbot-ayiti.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/chatbot-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/chatbot-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/chatbot-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/chatbot-ayiti.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/chatbot-ayiti.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/chatbot-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/chatbot-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/chatbot-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/chatbot-ayiti.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/chatbot-ayiti.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/chatbot-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/chatbot-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/chatbot-ayiti.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/chatbot-ayiti.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/chatgpt-an-kreyol.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/chatgpt-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/chatgpt-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/chatgpt-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/chatgpt-an-kreyol.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/chatgpt-an-kreyol.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/chatgpt-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/chatgpt-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/chatgpt-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/chatgpt-an-kreyol.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/chatgpt-an-kreyol.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/chatgpt-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/chatgpt-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/chatgpt-an-kreyol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/chatgpt-an-kreyol.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/community.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/community.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/community.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/community.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/community.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/community.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/community.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/community.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/community.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/community.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/community.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/community.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/community.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/community.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/community.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/consulting.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/consulting.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/consulting.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/consulting.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/consulting.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/consulting.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/grann.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/grann.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/grann.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/grann.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/grann.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/grann.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/grann.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/grann.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/grann.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/grann.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/grann.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/grann.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/grann.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/grann.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/grann.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/lakay.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/lakay.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/lakay.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/lakay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/lakay.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/lakay.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/lakay.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/lakay.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/lakay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/lakay.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/lakay.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/lakay.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/lakay.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/lakay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/lakay.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/lekol.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/lekol.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/lekol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/lekol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/lekol.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/lekol.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/lekol.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/lekol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/lekol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/lekol.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/lekol.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/lekol.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/lekol.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/lekol.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/lekol.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/pake-prompt.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/pake-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/pake-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/pake-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/pake-prompt.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/pake-prompt.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/pake-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/pake-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/pake-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/pake-prompt.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/pake-prompt.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/pake-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/pake-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/pake-prompt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/pake-prompt.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/terms.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/terms.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/terms.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/tools.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/fr/tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/tools.html"/>
+  </url>
+  <url>
+    <loc>https://kreyolaihub.com/en/tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/tools.html"/>
   </url>
 </urlset>

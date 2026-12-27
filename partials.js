@@ -12,12 +12,25 @@
     cta_start:    { kw: 'Kòmanse',     fr: 'Commencer',  en: 'Get Started' },
   };
   const langs = ['kw','fr','en'];
+  // The URL is the single source of truth for language:
+  //   /            /academy.html      → Kreyòl (default, root)
+  //   /fr/...      French
+  //   /en/...      English
   function curLang(){
-    return localStorage.getItem('kah_lang') || 'kw';
+    const m = location.pathname.match(/\/(fr|en)(\/|$)/);
+    return m ? m[1] : 'kw';
   }
+  // Equivalent URL for a page in another language (keeps the page + hash).
+  function urlForLang(l){
+    const path = location.pathname.replace(/^\/(fr|en)(\/|$)/, '/');
+    const dest = (l === 'kw') ? path : ('/' + l + path);
+    return dest + location.search + location.hash;
+  }
+  // Switching language navigates to the equivalent page in that language.
   function setLang(l){
-    localStorage.setItem('kah_lang', l);
-    applyLang();
+    if (l === curLang()) return;
+    try { localStorage.setItem('kah_lang', l); } catch(e){}
+    location.href = urlForLang(l);
   }
   function applyLang(){
     const l = curLang();
@@ -96,7 +109,7 @@
       <nav class="nav">
         <div class="nav-row">
           <a href="index.html" class="nav-brand" aria-label="KreyòlAIHub — AI an Kreyòl">
-            <img src="assets/logo-mark.png" class="nav-logo" width="34" height="34" alt="KreyòlAIHub logo" />
+            <img src="/assets/logo-mark.png" class="nav-logo" width="34" height="34" alt="KreyòlAIHub logo" />
             <span><span style="color: var(--blue);">Kreyòl</span><span style="color: var(--amber);">AI</span>Hub</span>
           </a>
           <div class="nav-links">${links}</div>
@@ -146,7 +159,7 @@
           <div class="footer-grid">
             <div class="footer-brand">
               <a href="index.html" aria-label="KreyòlAIHub — AI an Kreyòl. San limit." style="display:inline-block; margin-bottom: 16px;">
-                <img src="assets/logo-lockup.png" class="footer-logo" width="320" height="108" alt="KreyòlAIHub — AI an Kreyòl. San limit." />
+                <img src="/assets/logo-lockup.png" class="footer-logo" width="320" height="108" alt="KreyòlAIHub — AI an Kreyòl. San limit." />
               </a>
               <p data-kw="${tl.kw}" data-fr="${tl.fr}" data-en="${tl.en}">${tl[l]}</p>
               <p data-kw="Lang nou. Teknoloji nou. Avni nou." data-fr="Notre langue. Notre technologie. Notre avenir." data-en="Our language. Our technology. Our future." style="font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-top:10px;">Lang nou. Teknoloji nou. Avni nou.</p>
@@ -196,7 +209,7 @@
             </div>
           </div>
           <div class="footer-bottom">
-            <div data-kw="© 2026 KreyòlAIHub · Fèt ak <img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> ann Ayiti &amp; nan Dyaspora" data-fr="© 2026 KreyòlAIHub · Fait avec <img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> en Haïti &amp; la Diaspora" data-en="© 2026 KreyòlAIHub · Made with <img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> in Haiti &amp; the Diaspora">© 2026 KreyòlAIHub · Fèt ak <img src='assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> ann Ayiti &amp; nan Dyaspora</div>
+            <div data-kw="© 2026 KreyòlAIHub · Fèt ak <img src='/assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> ann Ayiti &amp; nan Dyaspora" data-fr="© 2026 KreyòlAIHub · Fait avec <img src='/assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> en Haïti &amp; la Diaspora" data-en="© 2026 KreyòlAIHub · Made with <img src='/assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> in Haiti &amp; the Diaspora">© 2026 KreyòlAIHub · Fèt ak <img src='/assets/flag-ht.svg' alt='Ayiti' style='height:1em;width:auto;vertical-align:-0.15em;border-radius:2px;'> ann Ayiti &amp; nan Dyaspora</div>
             <div>kreyolaihub.com</div>
           </div>
         </div>
@@ -242,7 +255,7 @@
     // Site-wide welcome assistant (loads once on every page)
     if (!document.getElementById('kah-assistant-js')) {
       var s = document.createElement('script');
-      s.id = 'kah-assistant-js'; s.src = 'assistant.js'; s.defer = true;
+      s.id = 'kah-assistant-js'; s.src = '/assistant.js'; s.defer = true;
       document.body.appendChild(s);
     }
     // Google Analytics loads only after the visitor says yes

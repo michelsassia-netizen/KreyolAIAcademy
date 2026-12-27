@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KreyòlAIHub — AI an Kreyòl. Posiblite san limit.</title>
+<meta name="description" content="Platfòm entèlijans atifisyèl an Kreyòl Ayisyen. Aprann, kreye, travay epi devlope ide avèk AI ki pale lang ou — gratis, an Kreyòl, Français ak English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<meta name="keywords" content="AI Kreyòl, AI an Kreyòl, aprann AI, AI Ayiti, AI Haiti, learn AI Haitian Creole, Haitian Creole AI, KreyòlAIHub, Grann AI, Lakay Pale, Lekòl AI">
+<meta name="author" content="KreyòlAIHub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KreyòlAIHub">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://kreyolaihub.com/fr/">
+<meta property="og:title" content="KreyòlAIHub — AI an Kreyòl. Posiblite san limit.">
+<meta property="og:description" content="Platfòm entèlijans atifisyèl an Kreyòl Ayisyen. Aprann, kreye ak travay avèk AI ki pale lang ou.">
+<meta property="og:image" content="https://kreyolaihub.com/assets/og-card-2026.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KreyòlAIHub — AI an Kreyòl. San limit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KreyòlAIHub — AI an Kreyòl. Posiblite san limit.">
+<meta name="twitter:description" content="Platfòm entèlijans atifisyèl an Kreyòl Ayisyen. Aprann, kreye ak travay avèk AI ki pale lang ou.">
+<meta name="twitter:image" content="https://kreyolaihub.com/assets/og-card-2026.png">
+<style>
+  :root{
+    --ivory:#F7F5EF; --paper:#FCFBF6; --ink:#15120D; --muted:#5B584F; --line:rgba(21,18,13,.15); --line2:rgba(21,18,13,.08);
+    --green:#2E7D54; --green2:#3C9A68; --greenDeep:#1E5A3C; --blue:#0866F5; --gold:#FFC83D; --navy:#050B18; --clay:#C06B2A;
+    --fd:"Archivo",system-ui,sans-serif; --fb:"Inter",system-ui,sans-serif; --maxw:1180px;
+  }
+  *{box-sizing:border-box} html,body{margin:0} html{scroll-behavior:smooth; scroll-padding-top:74px} img{max-width:100%;display:block}
+  body{background:var(--ivory); color:var(--ink); font-family:var(--fb); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:var(--fd); font-weight:900; line-height:1; letter-spacing:-.03em; margin:0}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  .eyebrow{font-family:var(--fb); font-weight:700; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--green); display:inline-flex; align-items:center; gap:10px}
+  .eyebrow::before{content:"◆"; color:var(--gold); font-size:10px}
+  .orn{display:inline-flex; align-items:center; gap:12px; font-weight:700; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--green)}
+  .orn::before,.orn::after{content:""; width:28px; height:2px; background:var(--green)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; font-family:var(--fd); font-weight:700; font-size:15px; min-height:54px; padding:0 26px; border-radius:999px; border:2px solid transparent; cursor:pointer; transition:.18s}
+  .btn-ink{background:var(--ink); color:var(--ivory)} .btn-ink:hover{background:#000}
+  .btn-green{background:var(--green); color:#fff} .btn-green:hover{background:var(--greenDeep)}
+  .btn-out{background:transparent; color:var(--ink); border-color:var(--ink)} .btn-out:hover{background:var(--ink); color:var(--ivory)}
+  .btn-sm{min-height:44px; font-size:14px; padding:0 20px}
+  /* nav */
+  header.nav{position:sticky; top:0; z-index:60; background:rgba(247,245,239,.9); backdrop-filter:blur(10px); border-bottom:2px solid var(--ink)}
+  .nav-in{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 0}
+  .brand{display:flex; align-items:center; gap:11px}
+  .brand img{width:40px;height:40px;border-radius:8px}
+  .brand b{font-family:var(--fd); font-weight:900; font-size:22px} .brand .k{color:var(--green)} .brand .ai{color:var(--gold)}
+  .brand .tag{font-family:var(--fb); font-weight:600; font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--green); display:block; margin-top:1px}
+  .nav-links{display:none; gap:26px; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink)}
+  .nav-links a:hover{color:var(--green)}
+  .nav-right{display:flex; align-items:center; gap:12px}
+  .lang-switch{display:none; gap:2px; border:1px solid rgba(21,18,13,.2); border-radius:999px; padding:3px}
+  .lang-switch button{font-family:var(--fd); font-size:12px; font-weight:700; color:var(--muted); background:transparent; border:0; border-radius:999px; padding:6px 10px; cursor:pointer}
+  .lang-switch button:hover{color:var(--ink)} .lang-switch button.active{background:var(--ink); color:#fff}
+  .menu-btn{display:inline-grid; place-items:center; width:46px;height:46px; border-radius:12px; border:1px solid rgba(21,18,13,.2); background:rgba(21,18,13,.045); color:var(--ink); cursor:pointer}
+  .menu-btn svg{width:22px;height:22px}
+  #mobile-menu{display:none; border-top:1px solid var(--line2)}
+  #mobile-menu.open{display:block}
+  #mobile-menu nav{display:flex; flex-direction:column; padding:8px 0}
+  #mobile-menu a{padding:13px 2px; font-size:16px; font-weight:600; border-bottom:1px solid var(--line2)}
+  #mobile-menu .m-lang{display:flex; gap:8px; padding:14px 2px 4px}
+  #mobile-menu .m-lang button{flex:1; font-family:var(--fd); font-weight:700; font-size:13px; color:var(--ink); background:rgba(21,18,13,.045); border:1px solid rgba(21,18,13,.2); border-radius:10px; padding:10px; cursor:pointer}
+  #mobile-menu .m-lang button.active{background:var(--ink); color:#fff; border-color:var(--ink)}
+  @media(min-width:980px){ .nav-links{display:flex} .lang-switch{display:inline-flex} .menu-btn{display:none} }
+  /* hero */
+  .hero{position:relative; overflow:hidden; padding:clamp(32px,4.5vw,60px) 0 clamp(26px,3vw,40px)}
+  .hero::before{content:""; position:absolute; inset:0; pointer-events:none; background:
+    radial-gradient(ellipse 620px 360px at 16% -6%, rgba(46,125,84,.12), transparent 60%),
+    radial-gradient(ellipse 560px 360px at 100% 6%, rgba(8,102,245,.07), transparent 60%)}
+  .hero>*{position:relative}
+  .hero-grid{display:grid; grid-template-columns:1fr; gap:clamp(30px,4vw,48px); align-items:center}
+  @media(min-width:960px){ .hero-grid{grid-template-columns:1.04fr .96fr} }
+  .hero h1{font-size:clamp(50px,8.4vw,98px); margin:16px 0 0; text-transform:uppercase}
+  .hero h1 .g{color:var(--green)}
+  .hero .stmt{font-family:var(--fd); font-weight:800; font-size:clamp(16px,2vw,20px); margin-top:14px; text-transform:uppercase}
+  .hero .lead{font-size:clamp(16px,1.5vw,18px); color:var(--muted); max-width:42ch; margin:16px 0 0}
+  .hero .ctas{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+  .shot{position:relative; align-self:center}
+  .shot::before{content:""; position:absolute; inset:20px -14px -20px 20px; background:var(--green); border-radius:20px; z-index:0}
+  .shot::after{content:""; position:absolute; inset:-9px; border:2px solid rgba(8,102,245,.5); border-radius:26px; z-index:2; pointer-events:none}
+  .shot .frame{position:relative; z-index:1; border-radius:20px; overflow:hidden; border:3px solid var(--ink)}
+  .shot .frame img{width:100%; height:100%; object-fit:cover; aspect-ratio:3/2.08}
+  .shot .cap{position:absolute; left:14px; bottom:14px; z-index:3; display:inline-flex; align-items:center; gap:8px; background:rgba(21,18,13,.74); color:var(--ivory); font-family:var(--fd); font-weight:700; font-size:12px; letter-spacing:.1em; text-transform:uppercase; padding:8px 13px; border-radius:999px}
+  .shot .cap i{width:7px;height:7px;border-radius:50%;background:var(--green2);display:inline-block}
+  @media(max-width:600px){ .shot::before{inset:12px -8px -12px 12px} .shot::after{inset:-6px} }
+  /* AI try-box (live playground) */
+  .try{padding:0 0 clamp(44px,6vw,70px)}
+  .trybox{background:var(--paper); border:2px solid var(--ink); border-radius:22px; padding:clamp(18px,2.4vw,26px); box-shadow:10px 10px 0 var(--green)}
+  .trybox .tl{display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; font-family:var(--fd); font-weight:800; font-size:14px; text-transform:uppercase; letter-spacing:.04em}
+  .trybox .tl .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(46,125,84,.18);flex:none}
+  .trybox .tl small{font-family:var(--fb); font-weight:600; text-transform:none; letter-spacing:0; color:var(--muted); font-size:12.5px; margin-left:auto}
+  @media(max-width:520px){ .trybox .tl small{margin-left:0; flex-basis:100%} }
+  .trybox .field{display:flex; gap:10px; margin-top:14px}
+  .trybox .field textarea{flex:1; min-width:0; font-family:var(--fb); font-size:16px; line-height:1.5; color:var(--ink); background:var(--ivory); border:2px solid var(--ink); border-radius:14px; padding:13px 16px; resize:none; max-height:160px}
+  .trybox .field textarea::placeholder{color:#8a877d} .trybox .field textarea:focus{outline:none}
+  .trybox .field button{flex:none; width:54px; border:none; border-radius:14px; background:var(--ink); color:var(--ivory); font-size:20px; cursor:pointer}
+  .trybox .field button:disabled{opacity:.55}
+  .trybox .chips{display:flex; flex-wrap:wrap; gap:9px; margin-top:13px}
+  .trybox .chips button{font-family:var(--fb); font-weight:600; font-size:13.5px; background:transparent; border:1.6px solid var(--line); color:var(--ink); border-radius:999px; padding:8px 15px; cursor:pointer; transition:.15s}
+  .trybox .chips button:hover{border-color:var(--green); color:var(--green)}
+  .trybox .chips button.active{background:rgba(46,125,84,.14); border-color:var(--green); color:var(--greenDeep)}
+  .pg-output{margin-top:14px; font-size:15px; line-height:1.6; color:var(--ink); white-space:pre-wrap; word-break:break-word; background:var(--ivory); border:1.5px solid var(--line); border-radius:14px; padding:14px 16px}
+  .pg-output:empty{display:none}
+  #playground-panel.is-streaming .pg-output{border-color:rgba(8,102,245,.45)}
+  .pg-skel b{display:block; height:11px; border-radius:6px; margin:0 0 10px; background:linear-gradient(90deg,rgba(21,18,13,.07) 25%,rgba(21,18,13,.16) 37%,rgba(21,18,13,.07) 63%); background-size:400% 100%; animation:pgShim 1.3s ease infinite}
+  .pg-skel b:nth-child(1){width:92%} .pg-skel b:nth-child(2){width:80%} .pg-skel b:nth-child(3){width:86%} .pg-skel b:nth-child(4){width:60%;margin-bottom:0}
+  @keyframes pgShim{0%{background-position:100% 0}100%{background-position:0 0}}
+  .trybox .foot{margin-top:12px; font-size:11.5px; color:#8a877d; text-align:center}
+  #pg-state{font-family:var(--fd); letter-spacing:.06em}
+  /* section */
+  .sec{padding:clamp(44px,6vw,86px) 0}
+  .shead{text-align:center; max-width:760px; margin:0 auto}
+  .shead h2{font-size:clamp(34px,5.4vw,58px); margin:14px 0 0; text-transform:uppercase}
+  .shead h2 em{font-style:normal; color:var(--green)}
+  .shead p{color:var(--muted); font-size:17px; margin:16px auto 0; line-height:1.6; max-width:52ch}
+  /* assistant cards */
+  .arow{display:grid; gap:20px; grid-template-columns:1fr; margin-top:44px}
+  @media(min-width:860px){ .arow{grid-template-columns:repeat(3,1fr)} }
+  .acard{background:var(--paper); border:2px solid var(--ink); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; transition:.18s}
+  .acard:hover{transform:translate(-3px,-3px); box-shadow:8px 8px 0 var(--c)}
+  .acard .pic{height:180px; position:relative; display:flex; align-items:center; justify-content:center; background:var(--c); border-bottom:2px solid var(--ink)}
+  .acard .pic img.photo{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .acard .pic img.logo{width:112px;height:112px;border-radius:50%;object-fit:contain;background:#fff;padding:14px;border:2px solid var(--ink)}
+  .acard .bd{padding:22px 22px 24px; display:flex; flex-direction:column; flex:1}
+  .acard h3{font-family:var(--fd); font-weight:900; font-size:24px; text-transform:uppercase}
+  .acard .role{font-family:var(--fb); font-weight:700; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--c); margin-top:7px}
+  .acard p{color:var(--muted); font-size:14.5px; line-height:1.6; margin:12px 0 20px; min-height:66px}
+  .acard .cta{margin-top:auto; width:100%; min-height:48px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:var(--fd); font-weight:700; font-size:14.5px; background:var(--ink); color:var(--ivory)}
+  /* academy band */
+  .acad{background:var(--ink); color:#EDEAE0}
+  .acad-in{display:grid; grid-template-columns:1fr; gap:clamp(26px,4vw,48px); align-items:center; padding:clamp(44px,6vw,80px) 0}
+  @media(min-width:880px){ .acad-in{grid-template-columns:1.1fr .9fr} }
+  .acad .eyebrow{color:var(--green2)}
+  .acad h2{font-size:clamp(34px,5vw,62px); color:#fff; margin:14px 0 0; text-transform:uppercase}
+  .acad .sup{font-family:var(--fd); font-weight:800; color:var(--green2); font-size:clamp(15px,1.8vw,19px); margin-top:14px; text-transform:uppercase}
+  .acad .txt p{color:#A9A497; font-size:16px; margin:16px 0 0; max-width:46ch}
+  .acad .txt .btn{margin-top:26px}
+  .acad-card{background:#1D1912; border:2px solid #3a342a; border-radius:20px; padding:26px}
+  .acad-card .big{font-family:var(--fd); font-weight:900; font-size:clamp(78px,11vw,130px); line-height:.82; color:var(--green2); letter-spacing:-.04em}
+  .acad-card .big span{color:#fff; font-size:.34em; display:block; letter-spacing:.14em; margin-top:8px; text-transform:uppercase}
+  .acad-card ul{list-style:none; margin:22px 0 0; padding:18px 0 0; border-top:1px solid #3a342a}
+  .acad-card li{display:flex; align-items:center; gap:12px; padding:9px 0; font-size:14.5px; color:#D7D2C6}
+  .acad-card li b{font-family:var(--fd); font-weight:800; color:var(--green2); width:30px; flex:none}
+  /* ecosystem bar */
+  .eco{background:var(--ivory)}
+  .eco-in{display:grid; grid-template-columns:1fr 1fr; gap:22px 18px; padding:40px 0; border-top:1px solid var(--line)}
+  @media(min-width:820px){ .eco-in{grid-template-columns:repeat(4,1fr)} }
+  .eco .e{display:flex; align-items:center; gap:13px}
+  .eco .e svg{width:26px;height:26px;color:var(--green);flex:none}
+  .eco .e b{font-family:var(--fd); font-weight:800; font-size:16px; color:var(--ink); display:block; text-transform:uppercase}
+  .eco .e span{font-size:12.5px; color:var(--muted)}
+  .eco .e a{display:block}
+  /* footer */
+  footer.foot{background:var(--ink); color:#A49F93; padding:56px 0 30px}
+  .foot-top{display:grid; grid-template-columns:1fr; gap:28px; border-top:3px solid var(--green); padding-top:40px}
+  @media(min-width:760px){ .foot-top{grid-template-columns:1.7fr 1fr 1fr 1fr} }
+  .foot b.k{font-family:var(--fd); font-weight:900; font-size:22px; color:#fff; display:block}
+  .foot .stmt{font-family:var(--fd); font-weight:800; color:var(--green2); margin-top:8px; font-size:14px; text-transform:uppercase}
+  .foot h5{font-family:var(--fb); font-weight:700; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#fff; margin:0 0 14px}
+  .foot a{display:block; padding:5px 0; font-size:14px; color:#A49F93} .foot a:hover{color:#fff}
+  .foot .copy{display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:38px; padding-top:20px; border-top:1px solid rgba(255,255,255,.14); font-size:12.5px}
+  .wa-float{position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:80; width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .wa-float svg{width:28px;height:28px}
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important; scroll-behavior:auto} }
+</style>
+
+<link rel="canonical" href="https://kreyolaihub.com/fr/">
+<link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/">
+<link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/">
+<link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/">
+</head>
+<body data-page="home">
+
+<!-- ======================= NAV ======================= -->
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/fr/index.html" aria-label="KreyòlAIHub">
+    <img src="/assets/logo-mark.png" width="40" height="40" alt="KreyòlAIHub logo">
+    <span><b><span class="k">Kreyòl</span><span class="ai">AI</span>Hub</b><span class="tag">Lang nou · Teknoloji nou · Avni nou</span></span>
+  </a>
+  <nav class="nav-links">
+    <a href="/fr/academy.html" data-kw="Akademi" data-fr="Académie" data-en="Academy">Académie</a>
+    <a href="/fr/tools.html" data-kw="Zouti AI" data-fr="Outils AI" data-en="AI Tools">Outils AI</a>
+    <a href="/fr/consulting.html" data-kw="Biznis" data-fr="Entreprise" data-en="Business">Entreprise</a>
+    <a href="/fr/community.html" data-kw="Kominote" data-fr="Communauté" data-en="Community">Communauté</a>
+    <a href="/fr/blog.html" data-kw="Blog" data-fr="Blog" data-en="Blog">Blog</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-lang="kw" onclick="kahSetLang('kw')">KW</button>
+      <button data-lang="fr" onclick="kahSetLang('fr')">FR</button>
+      <button data-lang="en" onclick="kahSetLang('en')">EN</button>
+    </div>
+    <a class="btn btn-ink btn-sm" href="#try" data-kw="Eseye AI Gratis" data-fr="Essayer gratuitement" data-en="Try AI Free">Essayer gratuitement</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Meni" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+  </div>
+</div>
+<div id="mobile-menu"><div class="wrap"><nav>
+  <a href="/fr/academy.html" data-kw="Akademi" data-fr="Académie" data-en="Academy">Académie</a>
+  <a href="/fr/tools.html" data-kw="Zouti AI" data-fr="Outils AI" data-en="AI Tools">Outils AI</a>
+  <a href="/fr/consulting.html" data-kw="Biznis" data-fr="Entreprise" data-en="Business">Entreprise</a>
+  <a href="/fr/community.html" data-kw="Kominote" data-fr="Communauté" data-en="Community">Communauté</a>
+  <a href="/fr/blog.html" data-kw="Blog" data-fr="Blog" data-en="Blog">Blog</a>
+  <a href="/fr/about.html" data-kw="Konsènan" data-fr="À propos" data-en="About">À propos</a>
+  <div class="m-lang">
+    <button data-lang="kw" onclick="kahSetLang('kw')">KW</button>
+    <button data-lang="fr" onclick="kahSetLang('fr')">FR</button>
+    <button data-lang="en" onclick="kahSetLang('en')">EN</button>
+  </div>
+</nav></div></div>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow" data-kw="Platfòm entèlijans atifisyèl an Kreyòl Ayisyen" data-fr="La plateforme d'intelligence artificielle en créole haïtien" data-en="The artificial-intelligence platform in Haitian Creole">La plateforme d'intelligence artificielle en créole haïtien</span>
+      <h1 data-kw="AI an Kreyòl.<br><span class='g'>Posiblite san limit.</span>" data-fr="L'AI en créole.<br><span class='g'>Des possibilités sans limite.</span>" data-en="AI in Kreyòl.<br><span class='g'>Limitless possibilities.</span>">L'AI en créole.<br><span class='g'>Des possibilités sans limite.</span></h1>
+      <div class="stmt" data-kw="Lang nou. Teknoloji nou. Avni nou." data-fr="Notre langue. Notre technologie. Notre avenir." data-en="Our language. Our technology. Our future.">Notre langue. Notre technologie. Notre avenir.</div>
+      <p class="lead" data-kw="Aprann, kreye, travay epi devlope ide avèk entèlijans atifisyèl ki pale lang ou." data-fr="Apprenez, créez, travaillez et développez vos idées avec une intelligence artificielle qui parle votre langue." data-en="Learn, create, work and develop your ideas with artificial intelligence that speaks your language.">Apprenez, créez, travaillez et développez vos idées avec une intelligence artificielle qui parle votre langue.</p>
+      <div class="ctas">
+        <a class="btn btn-ink" href="#try" data-kw="Eseye AI a gratis" data-fr="Essayer l'AI gratuitement" data-en="Try the AI free">Essayer l'AI gratuitement</a>
+        <a class="btn btn-out" href="/fr/academy.html" data-kw="Dekouvri Akademi an" data-fr="Découvrir l'Académie" data-en="Discover the Academy">Découvrir l'Académie</a>
+      </div>
+    </div>
+    <div class="shot">
+      <div class="frame"><img src="/assets/haiti-2040.jpg" alt="Sitadèl Laferyè, Ayiti" loading="eager" decoding="async"></div>
+      <span class="cap"><i></i> Sitadèl Laferyè · Ayiti</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ======================= AI TRY-BOX (live playground) ======================= -->
+<section class="try" id="try"><div class="wrap">
+  <div class="trybox" id="playground-panel">
+    <div class="tl"><span class="dot"></span> <span data-kw="Eseye AI a kounye a" data-fr="Essayez l'AI maintenant" data-en="Try the AI now">Essayez l'AI maintenant</span> <small data-kw="Ou pa bezwen enskri" data-fr="Aucune inscription requise" data-en="No sign-up needed">Aucune inscription requise</small></div>
+    <div class="field">
+      <textarea id="playground-input" rows="1" placeholder="Demandez quelque chose, traduisez une phrase, ou écrivez un message…" data-kw-placeholder="Mande yon bagay, tradui yon fraz, oswa ekri yon mesaj…" data-fr-placeholder="Demandez quelque chose, traduisez une phrase, ou écrivez un message…" data-en-placeholder="Ask something, translate a phrase, or write a message…"></textarea>
+      <button id="playground-run" type="button" aria-label="Voye">→</button>
+    </div>
+    <div class="chips" role="group" aria-label="Aksyon rapid">
+      <button type="button" class="pg-chip active" data-task="translate" data-kw="✦ Tradui" data-fr="✦ Traduire" data-en="✦ Translate">✦ Traduire</button>
+      <button type="button" class="pg-chip" data-task="email" data-kw="✦ Ekri" data-fr="✦ Écrire" data-en="✦ Write">✦ Écrire</button>
+      <button type="button" class="pg-chip" data-task="summarize" data-kw="✦ Rezime" data-fr="✦ Résumer" data-en="✦ Summarize">✦ Résumer</button>
+      <button type="button" class="pg-chip" data-task="explain" data-kw="✦ Eksplike" data-fr="✦ Expliquer" data-en="✦ Explain">✦ Expliquer</button>
+    </div>
+    <div id="playground-output" class="pg-output" aria-live="polite"></div>
+    <div class="foot"><span id="pg-state" data-kw="ESTATI · PARE" data-fr="STATUT · PRÊT" data-en="STATUS · READY">STATUT · PRÊT</span> · <span data-kw="AI ka fè erè · verifye enfòmasyon enpòtan" data-fr="L'AI peut se tromper · vérifiez les informations importantes" data-en="AI can make mistakes · verify important information">L'AI peut se tromper · vérifiez les informations importantes</span></div>
+  </div>
+</div></section>
+
+<!-- ======================= MEET ASSISTANTS ======================= -->
+<section class="sec" style="background:var(--paper); border-top:1px solid var(--line2); border-bottom:1px solid var(--line2)" id="assistants"><div class="wrap">
+  <div class="shead">
+    <span class="orn" data-kw="Asistan AI KreyòlAIHub" data-fr="Assistants AI KreyòlAIHub" data-en="KreyòlAIHub AI Assistants">Assistants AI KreyòlAIHub</span>
+    <h2 data-kw="AI ki pale lang ou, <em>ki konprann ou.</em>" data-fr="Une AI qui parle votre langue, <em>qui vous comprend.</em>" data-en="AI that speaks your language, <em>that understands you.</em>">Une AI qui parle votre langue, <em>qui vous comprend.</em></h2>
+    <p data-kw="Twa asistan, twa eksperyans inik. Chwazi sa ki pi bon pou bezwen w la." data-fr="Trois assistants, trois expériences uniques. Choisissez celui qui convient le mieux à vos besoins." data-en="Three assistants, three unique experiences. Choose the one that's best for your needs.">Trois assistants, trois expériences uniques. Choisissez celui qui convient le mieux à vos besoins.</p>
+  </div>
+  <div class="arow">
+    <article class="acard" style="--c:#2E7D54">
+      <div class="pic"><img class="photo" src="/assets/grann-ai.jpg" alt="Grann AI"></div>
+      <div class="bd"><h3>Grann AI</h3><div class="role" data-kw="Sajès &amp; kilti" data-fr="Sagesse &amp; culture" data-en="Wisdom &amp; culture">Sagesse & culture</div><p data-kw="Dekouvri istwa, pwovèb ak tradisyon Ayisyen avèk yon grann ki toujou pare pou pataje sajès li." data-fr="Découvrez des histoires, des proverbes et des traditions haïtiennes avec une grand-mère toujours prête à partager sa sagesse." data-en="Discover Haitian stories, proverbs and traditions with a grandmother always ready to share her wisdom.">Découvrez des histoires, des proverbes et des traditions haïtiennes avec une grand-mère toujours prête à partager sa sagesse.</p><a class="cta" href="/fr/grann.html" data-kw="Pale ak Grann →" data-fr="Parler à Grann →" data-en="Talk to Grann →">Parler à Grann →</a></div>
+    </article>
+    <article class="acard" style="--c:#C06B2A">
+      <div class="pic"><img class="logo" src="/assets/lakay-pale.webp" alt="Lakay Pale"></div>
+      <div class="bd"><h3>Lakay Pale</h3><div class="role" data-kw="Pratike Kreyòl" data-fr="Pratiquer le créole" data-en="Practise Kreyòl">Pratiquer le créole</div><p data-kw="Pale Kreyòl, poze kesyon epi pratike konvèsasyon natirèl nan lang pa w." data-fr="Parlez créole, posez des questions et pratiquez une conversation naturelle dans votre langue." data-en="Speak Kreyòl, ask questions and practise natural conversation in your own language.">Parlez créole, posez des questions et pratiquez une conversation naturelle dans votre langue.</p><a class="cta" href="/fr/lakay.html" data-kw="Ann pale →" data-fr="Parlons →" data-en="Let's talk →">Parlons →</a></div>
+    </article>
+    <article class="acard" style="--c:#274B7A">
+      <div class="pic"><img class="logo" src="/assets/lekol-ai.webp" alt="Lekòl AI"></div>
+      <div class="bd"><h3>Lekòl AI</h3><div class="role" data-kw="Devwa &amp; lekòl" data-fr="Devoirs &amp; école" data-en="Homework &amp; school">Devoirs & école</div><p data-kw="Aprann pi fasil avèk yon asistan ki eksplike leson yo etap pa etap, an Kreyòl." data-fr="Apprenez plus facilement avec un assistant qui explique les leçons étape par étape, en créole." data-en="Learn more easily with an assistant that explains lessons step by step, in Kreyòl.">Apprenez plus facilement avec un assistant qui explique les leçons étape par étape, en créole.</p><a class="cta" href="/fr/lekol.html" data-kw="Kòmanse aprann →" data-fr="Commencer à apprendre →" data-en="Start learning →">Commencer à apprendre →</a></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ======================= ACADEMY BAND ======================= -->
+<div class="acad"><div class="wrap acad-in">
+  <div class="txt">
+    <span class="eyebrow" data-kw="KreyòlAIHub Akademi" data-fr="KreyòlAIHub Académie" data-en="KreyòlAIHub Academy">KreyòlAIHub Académie</span>
+    <h2>30 Jou pou Aprann AI</h2>
+    <div class="sup" data-kw="30 jou · 30 leson · Yon nouvo konpetans." data-fr="30 jours · 30 leçons · Une nouvelle compétence." data-en="30 days · 30 lessons · A new skill.">30 jours · 30 leçons · Une nouvelle compétence.</div>
+    <p data-kw="Kou pilye nou an: soti nan nivo debitàn rive nan nivo itilizatè ki gen eksperyans — etap pa etap, an Kreyòl." data-fr="Notre cours phare : du niveau débutant au niveau utilisateur expérimenté — étape par étape, en créole." data-en="Our flagship course: from beginner to experienced user — step by step, in Kreyòl.">Notre cours phare : du niveau débutant au niveau utilisateur expérimenté — étape par étape, en créole.</p>
+    <a class="btn btn-green" href="/fr/academy.html" data-kw="Kòmanse aprann gratis →" data-fr="Commencer gratuitement →" data-en="Start learning free →">Commencer gratuitement →</a>
+  </div>
+  <div class="acad-card">
+    <div class="big">30<span data-kw="Jou pou Aprann AI" data-fr="Jours pour Apprendre l'AI" data-en="Days to Learn AI">Jours pour Apprendre l'AI</span></div>
+    <ul>
+      <li><b>01</b> <span data-kw="Entwodiksyon ak entèlijans atifisyèl" data-fr="Introduction à l'intelligence artificielle" data-en="Introduction to artificial intelligence">Introduction à l'intelligence artificielle</span></li>
+      <li><b>07</b> <span data-kw="Ekri ak kreye avèk AI" data-fr="Écrire et créer avec l'AI" data-en="Write and create with AI">Écrire et créer avec l'AI</span></li>
+      <li><b>30</b> <span data-kw="Pwojè final · Sètifika" data-fr="Projet final · Certificat" data-en="Final project · Certificate">Projet final · Certificat</span></li>
+    </ul>
+  </div>
+</div></div>
+
+<!-- ======================= ECOSYSTEM BAR ======================= -->
+<div class="eco"><div class="wrap eco-in">
+  <a class="e" href="/fr/academy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c0 1.3 2.7 2.5 6 2.5s6-1.2 6-2.5v-5"></path></svg><div><b data-kw="Akademi an" data-fr="L'Académie" data-en="The Academy">L'Académie</b><span data-kw="Kou ak leson an Kreyòl" data-fr="Cours et leçons en créole" data-en="Courses and lessons in Kreyòl">Cours et leçons en créole</span></div></a>
+  <a class="e" href="/fr/tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h7l-1 8 10-12h-7z"></path></svg><div><b data-kw="Zouti AI" data-fr="Outils AI" data-en="AI Tools">Outils AI</b><span data-kw="Pou lavi chak jou" data-fr="Pour la vie quotidienne" data-en="For everyday life">Pour la vie quotidienne</span></div></a>
+  <a class="e" href="/fr/community.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"></path><path d="M16 5a3 3 0 0 1 0 6"></path></svg><div><b data-kw="Kominote" data-fr="Communauté" data-en="Community">Communauté</b><span data-kw="Ayisyen toupatou" data-fr="Haïtiens partout" data-en="Haitians everywhere">Haïtiens partout</span></div></a>
+  <a class="e" href="/fr/consulting.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg><div><b data-kw="Biznis" data-fr="Entreprise" data-en="Business">Entreprise</b><span data-kw="Solisyon AI pratik" data-fr="Solutions AI pratiques" data-en="Practical AI solutions">Solutions AI pratiques</span></div></a>
+</div></div>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="foot"><div class="wrap">
+  <div class="foot-top">
+    <div>
+      <b class="k">KreyòlAIHub</b>
+      <div class="stmt" data-kw="Lang nou. Teknoloji nou. Avni nou." data-fr="Notre langue. Notre technologie. Notre avenir." data-en="Our language. Our technology. Our future.">Notre langue. Notre technologie. Notre avenir.</div>
+    </div>
+    <div><h5 data-kw="Platfòm" data-fr="Plateforme" data-en="Platform">Plateforme</h5>
+      <a href="/fr/academy.html" data-kw="Akademi" data-fr="Académie" data-en="Academy">Académie</a>
+      <a href="/fr/tools.html" data-kw="Zouti AI" data-fr="Outils AI" data-en="AI Tools">Outils AI</a>
+      <a href="/fr/community.html" data-kw="Kominote" data-fr="Communauté" data-en="Community">Communauté</a>
+      <a href="/fr/blog.html">Blog</a>
+    </div>
+    <div><h5 data-kw="Biznis" data-fr="Entreprise" data-en="Business">Entreprise</h5>
+      <a href="/fr/consulting.html" data-kw="Sèvis" data-fr="Services" data-en="Services">Services</a>
+      <a href="/fr/consulting.html#pricing" data-kw="Pri" data-fr="Prix" data-en="Pricing">Prix</a>
+      <a href="/fr/consulting.html#contact" data-kw="Mande yon devi" data-fr="Demander un devis" data-en="Request a quote">Demander un devis</a>
+    </div>
+    <div><h5 data-kw="Kontak" data-fr="Contact" data-en="Contact">Contact</h5>
+      <a href="mailto:kreyolaihub@gmail.com">kreyolaihub@gmail.com</a>
+      <a href="https://chat.whatsapp.com/D7mw1aElRMgGAezQRhU2Ni" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="/fr/privacy.html" data-kw="Vi prive · Kondisyon" data-fr="Confidentialité · Conditions" data-en="Privacy · Terms">Confidentialité · Conditions</a>
+    </div>
+  </div>
+  <div class="copy"><span>© 2026 KreyòlAIHub</span><span>Kreyòl · Français · English</span></div>
+</div></footer>
+
+<a class="wa-float" href="https://chat.whatsapp.com/D7mw1aElRMgGAezQRhU2Ni" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.5.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.4 14.2c-.2.6-1.2 1.2-1.7 1.3-.4.1-1 .1-1.6-.1-.4-.1-.8-.3-1.4-.5-2.5-1.1-4.1-3.6-4.2-3.8-.1-.2-1-1.3-1-2.5s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5l-.3.4-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.6.3.1.2.1.7-.1 1.3z"></path></svg>
+</a>
+
+<script src="/config.js"></script>
+<script src="/partials.js"></script>
+<script>
+/* ── Mobile menu toggle ── */
+(function(){
+  var mb=document.getElementById('menu-btn'), mm=document.getElementById('mobile-menu');
+  if(!mb||!mm) return;
+  mb.addEventListener('click',function(){ var o=mm.classList.toggle('open'); mb.setAttribute('aria-expanded',o); });
+  mm.addEventListener('click',function(e){ if(e.target.tagName==='A'){ mm.classList.remove('open'); mb.setAttribute('aria-expanded','false'); } });
+})();
+</script>
+<script>
+/* ── AI Playground (hero try-box) ── streams a result from the Kreyòl worker ── */
+(function(){
+  function cfg(k,d){ return (window.KAH_CONFIG && window.KAH_CONFIG[k]) || d; }
+  var WORKER = cfg('WORKER_URL', 'https://kreyolaihub2.kreyolaihub.workers.dev');
+  var DEMO_MODEL = cfg('KREYOL_MODEL', 'claude-sonnet-5-6');
+  var TASKS = {
+    translate: "You are a precise translator. Translate the user's text into natural, fluent Haitian Creole (Kreyòl Ayisyen). Output only the translation, nothing else.",
+    email:     "You are a writing assistant. From the user's notes, write one clear, professional email in the same language as the notes (default Haitian Creole). Include a subject line. Keep it concise.",
+    summarize: "Summarize the user's text into 3–5 short, clear bullet points in Haitian Creole (Kreyòl Ayisyen).",
+    explain:   "Explain the user's topic simply and warmly in Haitian Creole (Kreyòl Ayisyen), as if to a curious beginner. Use short sentences. At most 120 words, no greeting and no question at the end."
+  };
+  var KREYOL = "\n\nKREYÒL RULES (follow strictly):\n" +
+    "- Write the way Haitians really speak, with the official Haitian Creole spelling. Never translate word for word from English or French.\n" +
+    "- Clock times are one word: inè, dezè, twazè, katrè, senkè, sizè, setè, uitè, nevè, dizè, onzè, midi, minwi. Half past is 'edmi', a quarter past is 'eka'. Never write 'nèf' or 'nèf è' for nine o'clock.\n" +
+    "- Put no preposition before a day: 'samdi', 'lendi maten', never 'sou samdi'.\n" +
+    "- Put la, a, an, lan or nan after the noun: 'boutik la', 'kay la', 'machin nan'. Plural is 'yo'.\n" +
+    "- Use te, ap and pral for tense: 'li te vini', 'l ap vini', 'li pral vini'.\n" +
+    "- Write 'tradwi' (never 'tradui'), 'AI' (never 'IA'), 'p ap' (never 'pap'), 'youn', 'solèy', 'kondui', 'eksplike'.\n" +
+    "- Plain text only: no #, no **, no tables. For a list, start each line with '• '.\n" +
+    "- Keep names, numbers, dates, amounts of money, phone numbers and links exactly as given.\n" +
+    "EXAMPLES:\n" +
+    "'The shop opens at nine on Saturday.' = 'Boutik la louvri a nevè samdi.'\n" +
+    "'I have an appointment tomorrow at 2:30.' = 'Mwen gen yon randevou demen a dezè edmi.'\n" +
+    "'Please call me back on Monday morning.' = 'Tanpri rele m tounen lendi maten.'";
+  var FAIL = {
+    kw: 'AI a pa disponib kounye a. Eseye ankò pita.',
+    fr: "L'AI n'est pas disponible pour le moment. Réessayez plus tard.",
+    en: 'The AI is not available right now. Please try again later.'
+  };
+  var STATE = {
+    ready:     { kw:'ESTATI · PARE', fr:'STATUT · PRÊT', en:'STATUS · READY' },
+    streaming: { kw:'ESTATI · AP JENERE', fr:'STATUT · GÉNÉRATION', en:'STATUS · STREAMING' }
+  };
+  function lang(){ return (window.kahLang && window.kahLang()) || 'kw'; }
+
+  var task  = 'translate';
+  var out   = document.getElementById('playground-output');
+  var ta    = document.getElementById('playground-input');
+  var run   = document.getElementById('playground-run');
+  var panel = document.getElementById('playground-panel');
+  var state = document.getElementById('pg-state');
+  if (!out || !ta || !run) return;
+  var chips = document.querySelectorAll('.pg-chip');
+  function setState(k){ if (state) state.textContent = STATE[k][lang()] || STATE[k].en; }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      task = c.getAttribute('data-task');
+      ta.focus();
+    });
+  });
+
+  function typewriter(text, done){
+    out.textContent = '';
+    var i = 0, step = Math.max(1, Math.round(text.length / 140));
+    (function tick(){
+      if (i <= text.length){
+        out.textContent = text.slice(0, i);
+        i += step;
+        out.scrollTop = out.scrollHeight;
+        requestAnimationFrame(tick);
+      } else {
+        out.textContent = text;
+        if (done) done();
+      }
+    })();
+  }
+
+  async function go(){
+    var input = ta.value.trim();
+    if (!input){ ta.focus(); return; }
+    run.disabled = true;
+    if (panel) panel.classList.add('is-streaming');
+    setState('streaming');
+    out.innerHTML = '<span class="pg-skel"><b></b><b></b><b></b><b></b></span>';
+    var finish = function(){ if (panel) panel.classList.remove('is-streaming'); setState('ready'); run.disabled = false; };
+    try {
+      var reply = await window.kahAskAI(WORKER, DEMO_MODEL, TASKS[task] + KREYOL, [{ role:'user', content: input }]);
+      if (!reply) reply = FAIL[lang()] || FAIL.kw;
+      reply = reply.replace(/^\s*#{1,6}\s+/gm, '').replace(/\*\*/g, '').replace(/^(\s*)[-*]\s+/gm, '$1• ');
+      setTimeout(function(){ typewriter(reply, finish); }, 280);
+    } catch (e){
+      setTimeout(function(){ typewriter(FAIL[lang()] || FAIL.kw, finish); }, 420);
+    }
+  }
+
+  run.addEventListener('click', go);
+  ta.addEventListener('keydown', function(e){
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); go(); }
+  });
+  ta.addEventListener('input', function(){ ta.style.height='auto'; ta.style.height=Math.min(ta.scrollHeight,160)+'px'; });
+})();
+</script>
+</body></html>

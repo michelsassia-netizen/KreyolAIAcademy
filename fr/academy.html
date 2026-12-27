@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Academy in Haitian Creole — Learn AI Free | KreyòlAIHub</title>
+<meta name="description" content="Aprann AI an Kreyòl depi zewo. A free, structured AI academy in Haitian Creole: 30 lessons covering AI fundamentals, ChatGPT, Claude, and prompt writing — with a certificate. Trilingual: Kreyòl, Français, English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&family=Fraunces:wght@700;800;900&display=swap" rel="stylesheet">
+
+<meta name="keywords" content="AI Kreyòl, AI an Kreyòl, aprann AI, AI Ayiti, AI Haiti, learn AI Haitian Creole, Haitian Creole AI, Kreyòl Ayisyen AI, artificial intelligence Haiti, KreyòlAIHub, Grann AI">
+<meta name="author" content="KreyòlAIHub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KreyòlAIHub">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://kreyolaihub.com/fr/academy.html">
+<meta property="og:title" content="AI Academy in Haitian Creole — Learn AI Free | KreyòlAIHub">
+<meta property="og:description" content="Aprann AI an Kreyòl depi zewo. A free, structured AI academy in Haitian Creole: 30 lessons covering AI fundamentals, ChatGPT, Claude, and prompt writing — with a certificate. Trilingual: Kreyòl, Français, English.">
+<meta property="og:image" content="https://kreyolaihub.com/assets/og-card-2026.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KreyòlAIHub — AI an Kreyòl. San limit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Academy in Haitian Creole — Learn AI Free | KreyòlAIHub">
+<meta name="twitter:description" content="Aprann AI an Kreyòl depi zewo. A free, structured AI academy in Haitian Creole: 30 lessons covering AI fundamentals, ChatGPT, Claude, and prompt writing — with a certificate. Trilingual: Kreyòl, Français, English.">
+<meta name="twitter:image" content="https://kreyolaihub.com/assets/og-card-2026.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "30 Jou pou Aprann AI — Learn AI in Haitian Creole",
+  "description": "A free, structured AI academy in Haitian Creole. 30 lessons covering AI fundamentals, ChatGPT, Claude, and prompt writing, with a certificate on completion.",
+  "inLanguage": ["ht", "fr", "en"],
+  "url": "https://kreyolaihub.com/academy.html",
+  "provider": {
+    "@type": "Organization",
+    "name": "KreyòlAIHub",
+    "url": "https://kreyolaihub.com/",
+    "sameAs": "https://kreyolaihub.com/"
+  },
+  "isAccessibleForFree": true,
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "inLanguage": "ht"
+  }
+}
+</script>
+<link rel="stylesheet" href="/styles.css">
+<style>
+  body { background: var(--bg); }
+
+  .academy-wrap {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    min-height: calc(100vh - 110px);
+  }
+
+  /* Sidebar */
+  .lms-side {
+    background: var(--bg-2);
+    border-right: 1px solid var(--line-2);
+    padding: 28px 22px 60px;
+    position: sticky; top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+  .lms-side::-webkit-scrollbar { width: 6px; }
+  .lms-side::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .lms-side .head {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-2);
+  }
+  .lms-side .head .name { font-family: 'Poppins'; font-weight: 800; color: var(--ink); font-size: 20px; margin-bottom: 6px; letter-spacing: -0.02em; }
+  .lms-side .head .sub { font-size: 12px; color: var(--ink-4); letter-spacing: 0.04em; }
+  .prog-mini {
+    display: flex; align-items: center; gap: 10px; margin-top: 14px;
+    font-size: 12px; font-family: 'Poppins'; color: var(--ink-3);
+  }
+  .prog-mini .bar { flex: 1; height: 4px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+  .prog-mini .bar > div { height: 100%; background: linear-gradient(to right, var(--green), var(--amber)); border-radius: 999px; transition: width .4s; box-shadow: 0 0 10px rgba(52,224,140,0.5); }
+  .prog-mini b { color: var(--amber); font-weight: 700; }
+
+  .week-block { margin-bottom: 24px; }
+  .week-block .w-title {
+    font-family: 'Poppins'; font-weight: 700; font-size: 11px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-4);
+    padding: 0 6px 10px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .week-block .w-title .accent { color: var(--amber); }
+  .lms-side .lesson-btn {
+    width: 100%; display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: 10px;
+    background: transparent; border: 0; text-align: left;
+    cursor: pointer; transition: background .15s, color .15s;
+    color: var(--ink-2); font-family: 'Noto Sans'; font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .lms-side .lesson-btn:hover { background: var(--surface); color: var(--ink); }
+  .lms-side .lesson-btn.active { background: rgba(255,181,71,0.12); color: var(--amber); }
+  .lms-side .lesson-btn.active .num { background: var(--amber); color: var(--bg); box-shadow: 0 0 12px rgba(255,181,71,0.4); }
+  .lms-side .lesson-btn.locked { color: var(--ink-4); cursor: not-allowed; }
+  .lms-side .lesson-btn.locked:hover { background: transparent; color: var(--ink-4); }
+  .lms-side .lesson-btn.done { color: var(--ink-3); }
+  .lms-side .lesson-btn .num {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--surface); color: var(--ink-2);
+    font-family: 'Poppins'; font-weight: 700; font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+  }
+  .lms-side .lesson-btn.done .num { background: var(--green); color: var(--bg); border: 0; box-shadow: 0 0 8px rgba(52,224,140,0.4); }
+  .lms-side .lesson-btn.locked .num { background: transparent; color: var(--ink-4); }
+  .lms-side .lesson-btn .title {
+    flex: 1; line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lms-side .lesson-btn .ico { font-size: 16px; }
+  .lms-side .lesson-btn.locked .ico { opacity: 0.4; }
+
+  .cert-btn {
+    width: 100%; margin-top: 16px;
+    padding: 16px; border-radius: 14px;
+    border: 1px dashed var(--line);
+    background: var(--surface); color: var(--ink-4);
+    font-family: 'Poppins'; font-weight: 600; font-size: 13px;
+    display: flex; align-items: center; gap: 10px; justify-content: center;
+    cursor: not-allowed;
+    letter-spacing: 0.02em;
+  }
+  .cert-btn.unlocked {
+    background: linear-gradient(135deg, var(--amber), #d8870f);
+    color: var(--bg); border: 0; cursor: pointer;
+    box-shadow: var(--glow-amber);
+  }
+
+  /* Main content */
+  .lms-main { padding: 48px clamp(24px, 4vw, 64px); max-width: 980px; margin: 0 auto; width: 100%; }
+  .l-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .l-head .crumb {
+    font-family: 'Poppins'; font-weight: 600; font-size: 11px;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--amber);
+  }
+  .l-head h1 { font-size: clamp(32px, 4.5vw, 48px); margin-top: 10px; }
+  .lang-mini { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .lang-mini button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; font-family: 'Poppins'; font-weight: 600; font-size: 12px; color: var(--ink-3); cursor: pointer; letter-spacing: 0.06em; transition: all .15s; }
+  .lang-mini button:hover { color: var(--ink); }
+  .lang-mini button.active { background: var(--amber); color: var(--bg); }
+
+  .l-meta {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    font-size: 12px; color: var(--ink-4); font-family: 'Poppins'; font-weight: 500;
+    margin-bottom: 36px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .l-meta span::before { content:"·"; margin-right: 8px; }
+  .l-meta span:first-child::before { display:none; margin: 0; }
+
+  .l-section {
+    background: var(--surface); border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    padding: 36px 40px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(20px);
+    transition: border-color .2s;
+  }
+  .l-section:hover { border-color: var(--hairline); }
+  .l-section .s-head {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 14px;
+  }
+  .l-section .s-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .l-section .s-title { font-family: 'Poppins'; font-weight: 700; font-size: 18px; color: var(--ink); letter-spacing: -0.01em; }
+
+  .l-section.lesson .s-icon { background: rgba(91,135,255,0.15); }
+  .l-section.analogy .s-icon { background: rgba(255,181,71,0.22); box-shadow: 0 0 20px rgba(255,181,71,0.2); }
+  .l-section.analogy { background: linear-gradient(180deg, rgba(255,181,71,0.05), var(--surface)); border-color: rgba(255,181,71,0.20); }
+  .l-section.example .s-icon { background: rgba(52,224,140,0.15); }
+  .l-section .lesson-photo {
+    margin: 16px 0 18px;
+    border-radius: 14px; overflow: hidden;
+    aspect-ratio: 21/9; border: 1px solid var(--line);
+  }
+  .l-section .lesson-photo image-slot {
+    display: block; width: 100%; height: 100%; border: 0;
+    background: linear-gradient(135deg, rgba(52,224,140,0.06), rgba(255,181,71,0.04));
+  }
+  .l-section.money .s-icon { background: rgba(255,77,94,0.15); }
+  .l-section.money .s-title { color: var(--red); }
+  .l-section.quiz .s-icon { background: rgba(91,135,255,0.15); }
+  .l-section.devwa { background: linear-gradient(180deg, rgba(255,181,71,0.06), var(--surface)); border-color: rgba(255,181,71,0.22); }
+  .l-section.devwa .s-icon { background: rgba(255,181,71,0.20); box-shadow: 0 0 20px rgba(255,181,71,0.18); }
+  /* Real-story example: a clean quote-style callout (no image box) */
+  .l-section.example .s-body.story { border-left: 3px solid var(--green); padding-left: 16px; }
+  .l-section.example .s-body.story p { margin: 0; font-style: italic; color: var(--ink); }
+  .l-section.devwa .s-title { color: var(--amber); }
+  .devwa-list { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: dv; display: grid; gap: 12px; }
+  .devwa-list li { counter-increment: dv; position: relative; padding-left: 44px; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  .devwa-list li::before { content: counter(dv); position: absolute; left: 0; top: -2px;
+    width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 14px;
+    background: linear-gradient(135deg, var(--amber), #d8870f); color: var(--bg); box-shadow: var(--glow-amber); }
+
+  /* ---- Login gate ---- */
+  body.gated { overflow: hidden; }
+  .kah-gate { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 24px;
+    background: radial-gradient(circle at 50% 28%, rgba(255,198,46,0.10), transparent 60%), var(--bg); }
+  .kah-gate.show { display: flex; }
+  .gate-card { width: 100%; max-width: 400px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 24px;
+    padding: 40px 32px; text-align: center; box-shadow: 0 30px 90px rgba(0,0,0,0.55); }
+  .gate-logo { font-size: 46px; line-height: 1; margin-bottom: 8px; }
+  .gate-brand { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 22px; color: var(--ink); letter-spacing: -0.02em; }
+  .gate-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 17px; color: var(--amber); margin-top: 14px; }
+  .gate-sub { font-size: 13px; color: var(--ink-3); margin-top: 6px; line-height: 1.5; }
+  .gate-form { margin-top: 24px; display: grid; gap: 12px; }
+  .gate-form input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font-size: 15px; font-family: 'Noto Sans', sans-serif; outline: none; transition: border-color .2s; }
+  .gate-form input:focus { border-color: var(--amber); }
+  .gate-form input::placeholder { color: var(--ink-4); }
+  .gate-err { color: #ff7a7a; font-size: 12.5px; min-height: 16px; text-align: left; }
+  .gate-btn { margin-top: 2px; padding: 14px; border: 0; border-radius: 12px; cursor: pointer;
+    font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 15px; color: var(--bg);
+    background: linear-gradient(135deg, var(--amber), #d8870f); box-shadow: var(--glow-amber); transition: transform .15s; }
+  .gate-btn:hover { transform: translateY(-1px); }
+  .gate-note { margin-top: 18px; font-size: 11.5px; color: var(--ink-4); }
+
+  /* ---- Dashboard (platform home) ---- */
+  .dash { max-width: 960px; margin: 0 auto; padding: 4px 2px 48px; }
+  .dash-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .dash-hi { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 26px; color: var(--ink); letter-spacing: -0.02em; }
+  .dash-sub { color: var(--ink-3); font-size: 14px; margin-top: 4px; max-width: 460px; }
+  .dash-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .dash-logout { background: none; border: 1px solid var(--line); color: var(--ink-3); border-radius: 10px;
+    padding: 8px 14px; font-size: 12.5px; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; transition: .15s; }
+  .dash-logout:hover { color: var(--ink); border-color: var(--amber); }
+  .dash-hero { position: relative; overflow: hidden; display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
+    background: linear-gradient(120deg, rgba(79,124,255,0.18), rgba(138,91,255,0.12) 45%, rgba(255,91,192,0.10)); border: 1px solid var(--line);
+    border-radius: 20px; padding: 24px; margin: 20px 0 26px; }
+  .hero-art { position: absolute; right: -10px; bottom: -10px; height: 150px; opacity: 0.9; pointer-events: none;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.35)); }
+  @media (max-width: 640px){ .hero-art { display: none; } }
+  .ring { --p: 0; width: 112px; height: 112px; border-radius: 50%; flex: 0 0 auto; position: relative;
+    background: conic-gradient(var(--amber) calc(var(--p) * 1%), var(--surface-2) 0); display: grid; place-items: center; }
+  .ring::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--bg-2); }
+  .ring-c { position: relative; text-align: center; }
+  .ring-c span { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 24px; color: var(--amber); display: block; }
+  .ring-c small { font-size: 10px; color: var(--ink-3); font-weight: 600; }
+  .hero-info { flex: 1; min-width: 220px; }
+  .hero-info h3 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: var(--ink); margin: 0 0 4px; }
+  .hero-info p { color: var(--ink-3); font-size: 13.5px; margin: 0 0 14px; line-height: 1.5; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border: 0; border-radius: 12px; cursor: pointer;
+    font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 14px; color: var(--bg);
+    background: linear-gradient(135deg, var(--amber), #d8870f); box-shadow: var(--glow-amber); transition: transform .15s; }
+  .hero-cta:hover { transform: translateY(-1px); }
+  .dash-cert { width: 100%; margin: 0 0 22px; padding: 14px; border-radius: 14px; cursor: pointer;
+    border: 1px solid rgba(255,198,46,0.4); background: rgba(255,198,46,0.10); color: var(--amber);
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; }
+  .dash-sec { margin-bottom: 26px; }
+  /* Colorful section banner (per-section --g1/--g2) */
+  .sec-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    background-size: cover; background-position: center; border-radius: 16px; padding: 16px 20px; margin: 0 0 14px;
+    border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+  .sb-eyebrow { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 10.5px; color: rgba(255,255,255,0.85);
+    text-transform: uppercase; letter-spacing: .1em; }
+  .sb-title { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 19px; color: #fff; letter-spacing: -0.01em;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4); }
+  .sb-right { text-align: right; min-width: 120px; }
+  .sb-count { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 14px; color: #fff; margin-bottom: 6px; }
+  .sb-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.25); overflow: hidden; }
+  .sb-bar > div { height: 100%; background: #fff; border-radius: 999px; box-shadow: 0 0 10px rgba(255,255,255,0.6); transition: width .4s; }
+
+  .day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+  /* Module card — illustrated cover + body, MS-Learn style */
+  .day-card { text-align: left; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px;
+    padding: 0; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; overflow: hidden;
+    display: flex; flex-direction: column; }
+  .day-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--g1) 60%, transparent);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.35); }
+  .dc-cover { position: relative; height: 84px; background-size: cover; background-position: center; display: block; }
+  .dc-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, color-mix(in srgb, var(--g1) 30%, transparent), transparent); }
+  .dc-badge { position: absolute; left: 12px; bottom: -16px; width: 40px; height: 40px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 20px; z-index: 2;
+    background: var(--bg-2); border: 1px solid var(--line); box-shadow: 0 6px 16px rgba(0,0,0,0.4); }
+  .dc-tag { position: absolute; top: 9px; left: 12px; z-index: 2; font-family: 'Poppins', sans-serif; font-weight: 800;
+    font-size: 10px; letter-spacing: .04em; color: #fff; padding: 3px 8px; border-radius: 999px;
+    background: rgba(0,0,0,0.28); backdrop-filter: blur(2px); }
+  .dc-check { position: absolute; top: 9px; right: 12px; z-index: 2; width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #062; background: var(--green); box-shadow: 0 0 12px rgba(47,217,138,0.6); }
+  .dc-body { padding: 22px 14px 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .day-card .dtitle { font-family: 'Poppins', sans-serif; font-size: 13.5px; line-height: 1.3; color: var(--ink); font-weight: 600; }
+  .day-card .dstate { font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin-top: auto;
+    display: inline-flex; align-items: center; align-self: flex-start; padding: 4px 10px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); }
+  .day-card .dstate.done { color: var(--green); border-color: rgba(47,217,138,0.35); background: rgba(47,217,138,0.10); }
+  .day-card .dstate.active { color: #fff; border: 0; background: linear-gradient(135deg, var(--g1), var(--g2)); box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+  .day-card.active { border-color: color-mix(in srgb, var(--g1) 65%, transparent); }
+  .day-card.locked { opacity: .55; cursor: not-allowed; }
+  .day-card.locked:hover { transform: none; box-shadow: none; border-color: var(--line); }
+  .l-topbar { margin-bottom: 14px; }
+  .to-dash, .to-catalog { background: var(--surface); border: 1px solid var(--line); color: var(--ink-3); border-radius: 10px;
+    padding: 8px 14px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12.5px; cursor: pointer; transition: .15s; }
+  .to-dash:hover, .to-catalog:hover { color: var(--amber); border-color: var(--amber); }
+  .to-catalog { margin-bottom: 12px; }
+
+  /* ---- Logos ---- */
+  .gate-logo-img { width: 64px; height: 64px; object-fit: contain; margin: 0 auto 8px; display: block;
+    filter: drop-shadow(0 6px 18px rgba(255,198,46,0.3)); }
+  .cert-logo-full { display: block; margin: 0 auto 8px; height: 54px; width: auto; max-width: 260px; object-fit: contain; }
+  .cert-haiti { position: absolute; top: 20px; right: 22px; width: 88px; height: 73px; object-fit: contain; z-index: 2; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.20)); }
+  .cert-haiti-wm { position: absolute; left: 50%; top: 56%; transform: translate(-50%,-50%); width: 44%; height: auto; opacity: 0.06; z-index: 0; pointer-events: none; }
+  .plat-brand { display: flex; align-items: center; gap: 14px; }
+  .plat-logo { width: 48px; height: 48px; object-fit: contain; flex: 0 0 auto;
+    filter: drop-shadow(0 4px 12px rgba(255,198,46,0.25)); }
+
+  /* ---- Course catalog ---- */
+  body.view-catalog .lms-side { display: none; }
+  body.view-catalog .academy-wrap { display: block; }
+  body.view-catalog .lms-main { max-width: 1080px; margin: 0 auto; }
+  .cat-block { margin-bottom: 30px; }
+  .cat-title { display: flex; align-items: center; gap: 10px; font-family: 'Poppins', sans-serif; font-weight: 800;
+    font-size: 15px; color: var(--ink); margin: 0 0 14px; letter-spacing: -0.01em; }
+  .cat-title .cat-count { font-size: 11px; font-weight: 700; color: var(--ink-4); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .course-card { text-align: left; padding: 0; cursor: pointer; overflow: hidden; display: flex; flex-direction: column;
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px;
+    transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .course-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--g1) 60%, transparent);
+    box-shadow: 0 16px 36px rgba(0,0,0,0.4); }
+  .course-card.soon { cursor: not-allowed; opacity: 0.72; }
+  .course-card.soon:hover { transform: none; box-shadow: none; border-color: var(--line); }
+  .cc-cover { position: relative; height: 120px; background-size: cover; background-position: center; display: block; }
+  .cc-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, color-mix(in srgb, var(--g1) 28%, transparent), color-mix(in srgb, var(--g2) 20%, transparent)); }
+  .cc-soon { position: absolute; top: 10px; left: 12px; z-index: 2; font-family: 'Poppins', sans-serif; font-weight: 800;
+    font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: #fff; padding: 4px 10px; border-radius: 999px;
+    background: rgba(0,0,0,0.42); backdrop-filter: blur(3px); }
+  .cc-lessons { position: absolute; bottom: 10px; right: 12px; z-index: 2; font-family: 'Poppins', sans-serif; font-weight: 700;
+    font-size: 11px; color: #fff; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,0.34); backdrop-filter: blur(2px); }
+  .cc-body { padding: 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .cc-title { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 17px; color: var(--ink); letter-spacing: -0.01em; }
+  .cc-sub { font-size: 13px; color: var(--ink-3); line-height: 1.45; }
+  .cc-prog { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+  .cc-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--line); }
+  .cc-bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--g1), var(--g2)); }
+  .cc-pct { font-size: 11px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+  .cc-cta { margin-top: 8px; align-self: flex-start; padding: 9px 16px; border-radius: 10px;
+    font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 13px; color: var(--bg);
+    background: linear-gradient(135deg, var(--g1), var(--g2)); }
+  .cc-cta.soon { color: var(--ink-3); background: var(--surface); border: 1px solid var(--line); }
+  .l-section .s-body { font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+  .l-section .s-body p { margin: 0; }
+
+  .l-section.money ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+  .l-section.money li {
+    padding-left: 28px; position: relative; font-size: 16px; color: var(--ink-2); line-height: 1.55;
+  }
+  .l-section.money li::before {
+    content:"$"; position: absolute; left: 0; top: 3px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--red); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'Poppins'; font-weight: 800; font-size: 11px;
+  }
+
+  /* Quiz */
+  .quiz-q { font-size: 18px; color: var(--ink); margin-bottom: 20px; font-family: 'Poppins'; font-weight: 500; letter-spacing: -0.01em; }
+  .quiz-opts { display: grid; gap: 10px; }
+  .quiz-opt {
+    text-align: left; padding: 16px 20px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 15px; color: var(--ink-2); font-family: 'Noto Sans';
+    cursor: pointer; display: flex; align-items: center; gap: 14px;
+    transition: all .15s;
+  }
+  .quiz-opt:hover { border-color: var(--amber); background: var(--surface-2); color: var(--ink); }
+  .quiz-opt .letter {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--surface-2); color: var(--ink-2);
+    font-family: 'Poppins'; font-weight: 700; font-size: 13px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+  }
+  .quiz-opt.correct { background: rgba(52,224,140,0.10); border-color: var(--green); color: var(--ink); }
+  .quiz-opt.correct .letter { background: var(--green); color: var(--bg); border: 0; box-shadow: 0 0 12px rgba(52,224,140,0.4); }
+  .quiz-opt.wrong { background: rgba(255,77,94,0.08); border-color: var(--red); color: var(--ink); }
+  .quiz-opt.wrong .letter { background: var(--red); color: #fff; border: 0; }
+  .quiz-feedback {
+    margin-top: 20px; padding: 14px 18px; border-radius: 12px;
+    background: rgba(52,224,140,0.10); color: var(--green);
+    font-family: 'Poppins'; font-weight: 600; font-size: 14px;
+    display: none;
+    border: 1px solid rgba(52,224,140,0.25);
+  }
+  .quiz-feedback.wrong { background: rgba(255,77,94,0.10); color: var(--red); border-color: rgba(255,77,94,0.25); }
+  .quiz-feedback.show { display: block; }
+
+  /* Navigation row */
+  .lesson-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 32px 0 60px;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .lesson-nav .btn-prev, .lesson-nav .btn-next {
+    background: var(--surface); color: var(--ink); border: 1px solid var(--hairline);
+  }
+  .lesson-nav .btn-prev:hover, .lesson-nav .btn-next:hover { background: var(--surface-2); border-color: var(--amber); color: var(--amber); }
+  .lesson-nav .btn-next.active { background: var(--amber); color: var(--bg); border-color: var(--amber); box-shadow: var(--glow-amber); }
+  .lesson-nav .btn-next.active:hover { background: var(--amber-3); color: var(--bg); }
+  .lesson-nav .btn-next:disabled, .lesson-nav .btn-prev:disabled { opacity: 0.35; cursor: not-allowed; }
+  .complete-banner {
+    background: linear-gradient(135deg, var(--green), #1ea96b);
+    color: var(--bg); padding: 18px 24px; border-radius: 14px;
+    font-family: 'Poppins'; font-weight: 700; font-size: 15px;
+    margin: 20px 0;
+    display: flex; align-items: center; gap: 12px;
+    display: none;
+    box-shadow: 0 0 24px rgba(52,224,140,0.3);
+  }
+  .complete-banner.show { display: flex; }
+
+  /* Certificate modal */
+  .cert-modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100;
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+  }
+  .cert-modal.show { display: flex; }
+  .cert-modal .sheet {
+    background: var(--bg-2); border-radius: 22px;
+    max-width: 880px; width: 100%;
+    padding: 28px;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--line);
+  }
+  .cert-modal .close {
+    position: absolute; top: 14px; right: 14px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--line); cursor: pointer; font-size: 16px;
+    color: var(--ink-2);
+  }
+  .cert-modal .close:hover { background: var(--surface-2); color: var(--ink); }
+  .certificate {
+    background: #fff8e8;
+    border: 12px solid transparent;
+    border-image: linear-gradient(135deg, var(--navy-deep), var(--red-2), var(--amber-2), var(--green-2)) 1;
+    padding: 50px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    color: #0e1b2c;
+  }
+  .certificate > *:not(.cert-haiti-wm):not(.cert-haiti) { position: relative; z-index: 1; }
+  .certificate::before, .certificate::after {
+    content:""; position: absolute; width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--yellow), transparent);
+    opacity: 0.18; border-radius: 50%;
+  }
+  .certificate::before { top: 20px; left: 20px; }
+  .certificate::after  { bottom: 20px; right: 20px; }
+  .cert-stripe { height: 6px; background: linear-gradient(to right, var(--navy-deep) 0 33%, var(--red-2) 33% 66%, var(--green-2) 66%); border-radius: 4px; margin-bottom: 26px; }
+  .certificate .eyebrow { justify-content: center; color: #CE1126; }
+  .certificate .eyebrow::before { background: #CE1126; }
+  .certificate h2 {
+    font-family: 'Fraunces', serif; font-weight: 900; font-style: italic;
+    font-size: 48px; color: #002D62; margin: 14px 0;
+    letter-spacing: -0.02em;
+  }
+  .certificate .recipient {
+    font-family: 'Fraunces', serif; font-weight: 800; font-size: 38px;
+    color: #CE1126; margin: 24px 0 10px;
+    border-bottom: 2px dashed rgba(0,45,98,0.2); padding-bottom: 14px;
+    display: inline-block; min-width: 320px;
+  }
+  .certificate .body { font-size: 16px; color: #3b4858; max-width: 540px; margin: 14px auto; line-height: 1.5; }
+  .certificate .sig-row { display: flex; justify-content: space-around; margin-top: 36px; font-family: 'Poppins'; }
+  .certificate .sig { font-size: 12px; color: #6b7785; letter-spacing: 0.12em; text-transform: uppercase; }
+  .certificate .sig .name { font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; font-size: 20px; color: #002D62; text-transform: none; letter-spacing: 0; margin-bottom: 4px; }
+  .cert-actions { display: flex; gap: 12px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .academy-wrap { grid-template-columns: 1fr; }
+    .lms-side { position: relative; top: 0; height: auto; border-right: 0; border-bottom: 1px solid var(--line-2); }
+    .l-section.money ul { grid-template-columns: 1fr; }
+    .lms-main { padding: 30px 20px; }
+  }
+  @media print {
+    body > *:not(.cert-modal) { display: none !important; }
+    .cert-modal { position: static; background: #fff; padding: 0; }
+    .cert-modal .sheet { box-shadow: none; padding: 0; max-width: none; }
+    .cert-modal .close, .cert-actions { display: none; }
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<link rel="canonical" href="https://kreyolaihub.com/fr/academy.html">
+<link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/academy.html">
+<link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/academy.html">
+<link rel="alternate" hreflang="en" href="https://kreyolaihub.com/en/academy.html">
+<link rel="alternate" hreflang="x-default" href="https://kreyolaihub.com/academy.html">
+</head>
+<body data-page="academy">
+
+<!-- Login gate: connect to the course platform -->
+<div class="kah-gate" id="kah-gate" aria-hidden="true">
+  <div class="gate-card">
+    <img class="gate-logo-img" src="/assets/logo-mark.webp" alt="KreyòlAIHub" width="64" height="64">
+    <div class="gate-brand">KreyòlAIHub</div>
+    <div class="gate-title" data-kw="Konekte sou platfòm nan" data-fr="Connectez-vous à la plateforme" data-en="Sign in to the platform">Connectez-vous à la plateforme</div>
+    <div class="gate-sub" data-kw="Platfòm Kou AI · Antre non ou pou kòmanse" data-fr="Plateforme de cours IA · Entrez votre nom pour commencer" data-en="AI Course Platform · Enter your name to begin">Plateforme de cours IA · Entrez votre nom pour commencer</div>
+    <form id="gate-form" class="gate-form" novalidate autocomplete="on">
+      <input id="gate-name" type="text" autocomplete="name" required data-ph-kw="Non konplè ou" data-ph-fr="Votre nom complet" data-ph-en="Your full name" placeholder="Non konplè ou">
+      <input id="gate-email" type="email" autocomplete="email" required data-ph-kw="Imèl ou" data-ph-fr="Votre e-mail" data-ph-en="Your email" placeholder="Imèl ou">
+      <div class="gate-err" id="gate-err" role="alert"></div>
+      <button type="submit" class="gate-btn" data-kw="Kòmanse →" data-fr="Commencer →" data-en="Start →">Commencer →</button>
+    </form>
+    <div class="gate-note" data-kw="📧 Nou ka voye w nouvèl sou nouvo kou. Ou ka dezabòne nenpòt lè." data-fr="📧 Nous pouvons vous envoyer des nouvelles des nouveaux cours. Désabonnement à tout moment." data-en="📧 We may email you updates about new courses. Unsubscribe anytime.">📧 Nous pouvons vous envoyer des nouvelles des nouveaux cours. Désabonnement à tout moment.</div>
+  </div>
+</div>
+
+<div id="nav-mount"></div>
+
+<div class="academy-wrap">
+
+  <!-- Sidebar -->
+  <aside class="lms-side">
+    <div class="head">
+      <div class="name" data-kw="Platfòm Kou KreyòlAIHub" data-fr="Plateforme de cours KreyòlAIHub" data-en="KreyòlAIHub Course Platform">Plateforme de cours KreyòlAIHub</div>
+      <div class="sub" data-kw="Aprann AI an Kreyòl · KW/FR/EN" data-fr="Apprendre l'IA en créole · KW/FR/EN" data-en="Learn AI in Kreyòl · KW/FR/EN">Apprendre l'IA en créole · KW/FR/EN</div>
+      <div class="prog-mini">
+        <span><b id="prog-count">0</b>/30</span>
+        <div class="bar"><div id="prog-bar" style="width: 0%"></div></div>
+        <span id="prog-pct">0%</span>
+      </div>
+    </div>
+    <div id="lesson-list"></div>
+    <button class="cert-btn" id="cert-btn" disabled="">
+      <span>🏆</span>
+      <span data-kw="Sètifika konplèsyon KreyòlAIHub" data-fr="Certificat de réussite KreyòlAIHub" data-en="KreyòlAIHub certificate of completion">Certificat de réussite KreyòlAIHub</span>
+    </button>
+  </aside>
+
+  <!-- Main lesson view -->
+  <main class="lms-main" id="lesson-main">
+    <!-- injected -->
+  </main>
+</div>
+
+<!-- Certificate modal -->
+<div class="cert-modal" id="cert-modal" aria-hidden="true">
+  <div class="sheet">
+    <button class="close" onclick="document.getElementById('cert-modal').classList.remove('show')" aria-label="Close">✕</button>
+    <div class="certificate" id="certificate">
+      <div class="cert-stripe"></div>
+      <img class="cert-haiti-wm" src="/assets/ph/citadelle.svg" alt aria-hidden="true">
+      <img class="cert-logo-full" src="/assets/logo-lockup-trans.png" alt="KreyòlAIHub" width="240" height="81">
+      <img class="cert-haiti" src="/assets/ph/citadelle.svg" alt="Sitadèl Laferyè" width="88" height="73">
+      <div class="eyebrow" id="cert-eyebrow">KreyòlAIHub Academy · 30 Jou pou Aprann AI</div>
+      <h2 data-kw="Sètifika Konplèsyon" data-fr="Certificat d'Accomplissement" data-en="Certificate of Completion">Certificat d'Accomplissement</h2>
+      <div style="font-family: 'Poppins'; font-weight: 600; color: #6b7785; font-size: 14px;" data-kw="Sa a sètifye ke" data-fr="Atteste que" data-en="This certifies that">Atteste que</div>
+      <div class="recipient" id="cert-name" contenteditable="true" spellcheck="false" data-kw="Non w isit la" data-fr="Votre nom ici" data-en="Your name here">Votre nom ici</div>
+      <div class="body" id="cert-body" data-kw="a konplete tout 30 leson nan kou 30 Jou pou Aprann AI an Kreyòl Ayisyen — ki konsantre sou fondasyon AI, prompt, ak zouti pratik." data-fr="a complété les 30 leçons du cours 30 Jours pour Apprendre l'AI en Créole haïtien — fondations, prompts et outils pratiques." data-en="has successfully completed all 30 lessons of the 30 Days to Learn AI course in Haitian Creole — foundations, prompts and practical tools.">a complété les 30 leçons du cours 30 Jours pour Apprendre l'AI en Créole haïtien — fondations, prompts et outils pratiques.</div>
+      <div class="sig-row">
+        <div class="sig">
+          <div class="name">KreyòlAIHub</div>
+          <div>kreyolaihub.com</div>
+        </div>
+        <div class="sig">
+          <div class="name" id="cert-date">—</div>
+          <div data-kw="Dat" data-fr="Date" data-en="Date">Date</div>
+        </div>
+      </div>
+    </div>
+    <div class="cert-actions">
+      <button class="btn btn-primary" onclick="window.print()" data-kw="Enprime / Sove PDF" data-fr="Imprimer / PDF" data-en="Print / Save PDF">Imprimer / PDF</button>
+      <a class="btn btn-ghost" id="cert-share" href="#" target="_blank" rel="noopener" data-kw="Pataje sou WhatsApp" data-fr="Partager WhatsApp" data-en="Share on WhatsApp">Partager WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<div id="footer-mount" style="display:none;"></div>
+
+<script src="/config.js"></script>
+<script src="/partials.js"></script>
+<script src="/lessons.js"></script>
+<script src="/devwa.js"></script>
+<script src="/courses.js"></script>
+<script src="/courses-content.js"></script>
+<script src="/courses-biznis.js"></script>
+<script src="/image-slot.js"></script>
+<script src="/academy.js"></script>
+
+
+</body></html>
