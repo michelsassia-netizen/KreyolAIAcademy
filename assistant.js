@@ -79,6 +79,7 @@
     teaser: { kw:'Bezwen èd? Mande m! 👋', fr:"Besoin d'aide ? 👋", en:'Need help? Ask me! 👋' },
     send:   { kw:'Voye', fr:'Envoyer', en:'Send' },
     err:    { kw:'⚠️ Pa ka konekte kounye a. Eseye ankò nan yon ti moman.', fr:'⚠️ Connexion impossible. Réessayez bientôt.', en:'⚠️ Can\'t connect right now. Please try again soon.' },
+    limit:  { kw:'⏳ Ou fè anpil demann byen vit. Tann yon ti moman epi eseye ankò.', fr:'⏳ Trop de demandes en peu de temps. Patientez un instant puis réessayez.', en:'⏳ Too many requests in a short time. Please wait a moment and try again.' },
     note:   { kw:'AI ka fè erè. Verifye pri yo sou paj Konsiltasyon.', fr:"L'IA peut se tromper. Vérifiez les prix sur la page Conseil.", en:'AI can make mistakes. Check prices on the Consulting page.' },
     chips:  { kw:['Kijan pou m kòmanse?','Ki kou ki genyen?','Kisa ki gratis?','Konbyen sèvis yo koute?','Kijan pou m kontakte KreyòlAIHub?'],
               fr:['Comment commencer ?','Quels cours ?',"Qu'est-ce qui est gratuit ?",'Combien coûtent les services ?','Comment vous écrire ?'],
@@ -199,19 +200,20 @@
       if(ASKS_PRICE.test(text)) return sendFixed(text,'price');
       busy=true;
       add('u',text); history.push({role:'user',content:text});
-      var typing=add('a','',{typing:true}), reply='', failed=false;
+      var typing=add('a','',{typing:true}), reply='', status=0;
       // Match the page language: the site is showing KW / FR / EN — reply in that language.
       var sys = SYSTEM + "\n\nThe website is shown in " + langName() + ". Reply in " + langName() + " unless the visitor clearly writes in another language.";
       try{
         // 1024 is the most the worker allows. The model's own thinking counts in it.
         var res=await fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({model:MODEL,max_tokens:1024,system:sys,messages:history})});
+        status=res.status;
         if(!res.ok) throw new Error('w'+res.status);
         var data=await res.json();
         if(Array.isArray(data.content)) reply=data.content.map(function(c){return c.text||'';}).join('').trim();
       }catch(e){}
       typing.remove(); busy=false;
-      if(!reply){ add('a',t(T.err)); history.pop(); return; }
+      if(!reply){ add('a', status===429 ? t(T.limit) : t(T.err)); history.pop(); return; }
       if(wrongMoney(reply)) return showFixed('price');
       add('a',reply); history.push({role:'assistant',content:reply});
     }

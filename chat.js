@@ -165,7 +165,9 @@
       try {
         reply = await window.kahAskAI(cfg('WORKER_URL', DEFAULT_WORKER), persona.model || MODEL_FALLBACK, persona.system, history);
       } catch (e) {
-        reply = L({kw:'⚠️ Pa ka konekte kounye a. Tcheke koneksyon w.',fr:'⚠️ Connexion impossible pour le moment. Vérifiez votre connexion.',en:"⚠️ Can't connect right now. Please check your connection."}) + ' (' + e.message + ')';
+        reply = (e && e.status === 429)
+          ? L({kw:'⏳ Ou fè anpil demann byen vit. Tann yon ti moman epi eseye ankò.',fr:'⏳ Trop de demandes en peu de temps. Patientez un instant puis réessayez.',en:'⏳ Too many requests in a short time. Please wait a moment and try again.'})
+          : L({kw:'⚠️ Pa ka konekte kounye a. Tcheke koneksyon w.',fr:'⚠️ Connexion impossible pour le moment. Vérifiez votre connexion.',en:"⚠️ Can't connect right now. Please check your connection."}) + ' (' + e.message + ')';
       }
       typing.remove();
       const ok = reply && reply.indexOf('⚠️') !== 0;

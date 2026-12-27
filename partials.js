@@ -82,7 +82,7 @@
     for (let i = 0; i < 3; i++) {
       const res = await fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json' },
         body: JSON.stringify({ model: model, max_tokens: 1024, system: system, messages: msgs }) });
-      if (!res.ok) { if (text) break; throw new Error('HTTP ' + res.status); }
+      if (!res.ok) { if (text) break; const err = new Error('HTTP ' + res.status); err.status = res.status; throw err; }
       const data = await res.json();
       const part = Array.isArray(data.content) ? data.content.map(c => c.text || '').join('') : '';
       text += part;

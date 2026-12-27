@@ -172,6 +172,12 @@
   @media (prefers-reduced-motion:reduce){ *{transition:none!important; scroll-behavior:auto} }
 </style>
 
+
+
+
+
+
+
 <link rel="canonical" href="https://kreyolaihub.com/en/">
 <link rel="alternate" hreflang="ht" href="https://kreyolaihub.com/">
 <link rel="alternate" hreflang="fr" href="https://kreyolaihub.com/fr/">
@@ -379,6 +385,11 @@
     fr: "L'AI n'est pas disponible pour le moment. Réessayez plus tard.",
     en: 'The AI is not available right now. Please try again later.'
   };
+  var LIMIT = {
+    kw: '⏳ Ou fè anpil demann byen vit. Tann yon ti moman epi eseye ankò.',
+    fr: '⏳ Trop de demandes en peu de temps. Patientez un instant puis réessayez.',
+    en: '⏳ Too many requests in a short time. Please wait a moment and try again.'
+  };
   var STATE = {
     ready:     { kw:'ESTATI · PARE', fr:'STATUT · PRÊT', en:'STATUS · READY' },
     streaming: { kw:'ESTATI · AP JENERE', fr:'STATUT · GÉNÉRATION', en:'STATUS · STREAMING' }
@@ -434,7 +445,8 @@
       reply = reply.replace(/^\s*#{1,6}\s+/gm, '').replace(/\*\*/g, '').replace(/^(\s*)[-*]\s+/gm, '$1• ');
       setTimeout(function(){ typewriter(reply, finish); }, 280);
     } catch (e){
-      setTimeout(function(){ typewriter(FAIL[lang()] || FAIL.kw, finish); }, 420);
+      var msg = (e && e.status === 429) ? (LIMIT[lang()] || LIMIT.kw) : (FAIL[lang()] || FAIL.kw);
+      setTimeout(function(){ typewriter(msg, finish); }, 420);
     }
   }
 
