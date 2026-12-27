@@ -11,3 +11,17 @@
 name = "kreyolaihub2"
 main = "worker.js"
 compatibility_date = "2024-11-01"
+
+# Rate-limit / spend-cap counters. Without this binding the Worker still runs
+# but falls back to weak per-isolate limiting (resets constantly). Keep it bound.
+[[kv_namespaces]]
+binding = "RL"
+id = "448941c4acf94f2a8cf95bf170e49fcf"
+
+# Optional overrides (code defaults shown). Uncomment to tune without redeploying code.
+# [vars]
+# RL_PER_MIN = "15"            # requests per IP per minute
+# RL_PER_DAY = "10"            # requests per IP per day
+# RL_GLOBAL_PER_DAY = "100"    # total requests across all users per day (spend cap)
+# STRICT_PROMPTS = "false"     # "true" = require a server-side promptId (ignore raw system)
+# ALERT_WEBHOOK = ""           # optional: POST a usage alert here at 80%/100% of the daily cap
