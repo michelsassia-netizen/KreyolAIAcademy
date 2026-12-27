@@ -1,0 +1,73 @@
+name: IndexNow ping
+
+# Notifies IndexNow (Bing, Yandex, …) about pages that changed in each push,
+# so new/updated content gets crawled quickly. The key is public by design and
+# is hosted at https://kreyolaihub.com/<key>.txt.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.html'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Submit changed URLs to IndexNow
+        env:
+          KEY: bd8306775d61d4003d9400cddc23db73
+          HOST: kreyolaihub.com
+        run: |
+          set -euo pipefail
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD -- '*.html' || true)
+          else
+            CHANGED=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- '*.html' 2>/dev/null \
+              || git diff-tree --no-commit-id --name-only -r HEAD -- '*.html' || true)
+          fi
+
+          # Map each changed .html path to its public URL (index.html -> "/").
+          URLS=$(printf '%s\n' "$CHANGED" | sed '/^$/d' | while read -r f; do
+            if [ "$f" = "index.html" ]; then
+              echo "https://$HOST/"
+            else
+              echo "https://$HOST/$f"
+            fi
+          done | sort -u)
+
+          COUNT=$(printf '%s\n' "$URLS" | sed '/^$/d' | wc -l | tr -d ' ')
+          if [ "$COUNT" = "0" ]; then
+            echo "No changed HTML pages to submit."
+            exit 0
+          fi
+
+          # IndexNow accepts up to 10,000 URLs per request.
+          BODY=$(printf '%s\n' "$URLS" | sed '/^$/d' | jq -R . | jq -s \
+            --arg host "$HOST" --arg key "$KEY" --arg loc "https://$HOST/$KEY.txt" \
+            '{host:$host, key:$key, keyLocation:$loc, urlList: .}')
+
+          echo "Submitting $COUNT URL(s) to IndexNow."
+          HTTP=$(curl -sS -o /tmp/indexnow_resp -w '%{http_code}' \
+            -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data-binary "$BODY" || echo "000")
+          echo "IndexNow HTTP status: $HTTP"
+          cat /tmp/indexnow_resp 2>/dev/null || true
+
+          # A ping failure should never fail the build (search engines also use the sitemap).
+          if [ "$HTTP" != "200" ] && [ "$HTTP" != "202" ]; then
+            echo "::warning::IndexNow returned $HTTP (non-fatal)."
+          fi
