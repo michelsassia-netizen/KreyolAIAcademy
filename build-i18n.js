@@ -81,7 +81,8 @@ const META = {
 const PAGES = fs.readdirSync(SITE)
   .filter(f => f.endsWith('.html'))
   .filter(f => !f.startsWith('_'))
-  .filter(f => !/^google[0-9a-f]+\.html$/i.test(f)); // Search Console verification file — leave verbatim
+  .filter(f => !/^google[0-9a-f]+\.html$/i.test(f)) // Search Console verification file — leave verbatim
+  .filter(f => !/^akademi-(leson-\d+|30-jou)\.html$/.test(f)); // generated crawlable lesson pages (built separately below)
 
 // --- helpers -------------------------------------------------------------
 function selfUrl(lang, file) {
@@ -173,6 +174,174 @@ function applyMeta(root, lang, file) {
   set('meta[name="twitter:description"]', m.d);
 }
 
+// ===== Crawlable Academy lesson pages (static, SEO-friendly, alongside the app) =====
+const COURSE_NAME = { kw: '30 Jou pou Aprann AI', fr: "30 Jours pour Apprendre l'AI", en: '30 Days to Learn AI' };
+const SECMAP = {
+  'Fondasyon AI': { fr: 'Fondations IA', en: 'AI Foundations' },
+  'Zouti & Premye Lajan': { fr: 'Outils & Premiers revenus', en: 'Tools & First Income' },
+  'Lajan ak AI': { fr: "Gagner avec l'IA", en: 'Money with AI' },
+  'Zouti Konkrè': { fr: 'Outils concrets', en: 'Concrete Tools' },
+  'Dominasyon Mache': { fr: 'Domination du marché', en: 'Market Domination' },
+};
+const LL = {
+  lesson:  { kw: 'Leson', fr: 'Leçon', en: 'Lesson' },
+  analogy: { kw: 'Analoji', fr: 'Analogie', en: 'Analogy' },
+  example: { kw: 'Egzanp reyèl', fr: 'Exemple réel', en: 'Real example' },
+  money:   { kw: 'Fason pou fè lajan', fr: 'Comment gagner', en: 'Ways to earn' },
+  academy: { kw: 'Akademi', fr: 'Académie', en: 'Academy' },
+  all:     { kw: 'Tout leson yo', fr: 'Toutes les leçons', en: 'All lessons' },
+  prev:    { kw: '← Leson anvan', fr: '← Leçon précédente', en: '← Previous lesson' },
+  next:    { kw: 'Pwochen leson →', fr: 'Leçon suivante →', en: 'Next lesson →' },
+  cta:     { kw: 'Kòmanse kou entèaktif la — gratis', fr: 'Commencer le cours interactif — gratuit', en: 'Start the interactive course — free' },
+  ctaNote: { kw: 'Fè quiz yo, swiv pwogrè ou, epi jwenn yon sètifika.', fr: 'Faites les quiz, suivez votre progression et obtenez un certificat.', en: 'Take the quizzes, track your progress, and earn a certificate.' },
+  intro:   { kw: '30 leson gratis an Kreyòl pou aprann entèlijans atifisyèl (AI) depi zewo — ak egzanp reyèl ak fason konkrè pou fè lajan.', fr: "30 leçons gratuites en créole pour apprendre l'intelligence artificielle (IA) à partir de zéro — avec des exemples réels et des moyens concrets de gagner de l'argent.", en: '30 free lessons in Haitian Creole to learn artificial intelligence (AI) from zero — with real examples and concrete ways to earn.' },
+  libTitle:{ kw: 'Tout leson yo', fr: 'Toutes les leçons', en: 'All the lessons' },
+};
+function secLabel(sec, l) { if (l === 'kw') return sec; const m = SECMAP[sec]; return (m && m[l]) || sec; }
+function escT(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function escA(s) { return escT(s).replace(/"/g, '&quot;'); }
+function lessonWritePath(lang, file) { return lang === 'kw' ? path.join(SITE, file) : path.join(SITE, lang, file); }
+
+function lessonHead(lang, file, title, desc, extraJsonLd) {
+  const self = selfUrl(lang, file);
+  return `<!DOCTYPE html>
+<html lang="${lang === 'kw' ? 'ht' : lang}"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escT(title)}</title>
+<meta name="description" content="${escA(desc)}">
+<link rel="canonical" href="${self}">
+${altLinks(file)}
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="KreyòlAIHub">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="KreyòlAIHub">
+<meta property="og:title" content="${escA(title)}">
+<meta property="og:description" content="${escA(desc)}">
+<meta property="og:url" content="${self}">
+<meta property="og:locale" content="${LOCALE[lang]}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .lsn{max-width:820px;margin:0 auto;padding:40px 20px 72px}
+  .lsn .crumb{font:700 12px/1.4 Archivo,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--green,#2E7D54);margin-bottom:12px}
+  .lsn .crumb a{color:inherit;text-decoration:none}
+  .lsn h1{font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 8px;color:var(--ink,#15120D)}
+  .lsn .meta{color:var(--muted,#6b6456);font-size:14px;margin-bottom:28px}
+  .lsn section{margin:0 0 18px;padding:22px 24px;border:1px solid var(--line,#e7e2d6);border-radius:16px;background:var(--surface,#fffdf8)}
+  .lsn section h2{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:16px;margin:0 0 8px;color:var(--ink,#15120D)}
+  .lsn section p{margin:0;font-size:17px;line-height:1.65;color:#2c2820}
+  .lsn .money ul{margin:0;padding-left:20px}.lsn .money li{font-size:16px;line-height:1.75;color:#2c2820}
+  .lsn .cta{display:block;text-align:center;margin:28px 0 8px;padding:16px 22px;border-radius:14px;background:var(--ink,#15120D);color:#fff;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:16px;text-decoration:none}
+  .lsn .cta small{display:block;font-weight:500;font-size:12.5px;opacity:.82;margin-top:4px}
+  .lsn .nav-lsn{display:flex;justify-content:space-between;gap:12px;margin-top:24px;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:14px}
+  .lsn .nav-lsn a{color:var(--green,#2E7D54);text-decoration:none}
+  .lsn .back{display:inline-block;margin-top:22px;font-size:13px;color:var(--muted,#6b6456)}
+  .lsn-list{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px}
+  .lsn-list a{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--line,#e7e2d6);border-radius:12px;background:var(--surface,#fffdf8);color:var(--ink,#15120D);text-decoration:none;font-size:16px}
+  .lsn-list a:hover{border-color:var(--green,#2E7D54)}
+  .lsn-list .n{display:inline-grid;place-items:center;width:28px;height:28px;flex:0 0 auto;border-radius:8px;background:var(--green,#2E7D54);color:#fff;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:13px}
+  .lsn h2.sec{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--green,#2E7D54);margin:26px 0 12px}
+</style>
+<script type="application/ld+json">
+${JSON.stringify(extraJsonLd, null, 2)}
+</script>
+</head>
+<body data-page="academy">
+<div id="nav-mount"></div>`;
+}
+const LESSON_FOOT = `<div id="footer-mount"></div>
+<script src="/config.js"></script>
+<script src="/partials.js"></script>
+</body></html>`;
+
+function lessonPage(L, lang, total) {
+  const file = `akademi-leson-${L.id}.html`;
+  const lab = k => LL[k][lang] || LL[k].kw;
+  const title = L.title[lang] || L.title.kw;
+  const courseN = COURSE_NAME[lang] || COURSE_NAME.kw;
+  const lessonTxt = L.lesson[lang] || L.lesson.kw;
+  const analogy = L.analogy[lang] || L.analogy.kw;
+  const example = L.example[lang] || L.example.kw;
+  const money = L.money[lang] || L.money.kw || [];
+  const secL = secLabel(L.sec, lang);
+  const pageTitle = `${title} — ${lab('lesson')} ${L.id} · ${courseN} | KreyòlAIHub`;
+  const desc = lessonTxt.slice(0, 155);
+  const idx = 'akademi-30-jou.html';
+  const jsonld = {
+    '@context': 'https://schema.org', '@type': 'LearningResource',
+    name: title, inLanguage: lang === 'kw' ? 'ht' : lang, url: selfUrl(lang, file),
+    learningResourceType: 'lesson', educationalLevel: 'Beginner', teaches: title,
+    isPartOf: { '@type': 'Course', name: courseN, url: selfUrl(lang, 'academy.html') },
+    provider: { '@type': 'Organization', name: 'KreyòlAIHub', url: 'https://kreyolaihub.com/' },
+  };
+  const moneyLis = money.map(m => `<li>${escT(m)}</li>`).join('');
+  const prev = L.id > 1 ? `<a href="akademi-leson-${L.id - 1}.html">${escT(lab('prev'))}</a>` : '<span></span>';
+  const next = L.id < total ? `<a href="akademi-leson-${L.id + 1}.html">${escT(lab('next'))}</a>` : '<span></span>';
+  return lessonHead(lang, file, pageTitle, desc, jsonld) + `
+<article class="lsn">
+  <div class="crumb"><a href="academy.html">${escT(lab('academy'))}</a> › <a href="${idx}">${escT(courseN)}</a> › ${escT(lab('lesson'))} ${L.id}</div>
+  <h1>${L.icon} ${escT(title)}</h1>
+  <div class="meta">${escT(lab('lesson'))} ${L.id} / ${total} · ${escT(secL)}</div>
+  <section><h2>📘 ${escT(lab('lesson'))}</h2><p>${escT(lessonTxt)}</p></section>
+  <section><h2>💡 ${escT(lab('analogy'))}</h2><p>${escT(analogy)}</p></section>
+  <section><h2>🌍 ${escT(lab('example'))}</h2><p>${escT(example)}</p></section>
+  <section class="money"><h2>💰 ${escT(lab('money'))}</h2><ul>${moneyLis}</ul></section>
+  <a class="cta" href="academy.html">${escT(lab('cta'))}<small>${escT(lab('ctaNote'))}</small></a>
+  <div class="nav-lsn">${prev}${next}</div>
+  <a class="back" href="${idx}">${escT(lab('all'))}</a>
+</article>
+` + LESSON_FOOT;
+}
+
+function lessonIndexPage(lessons, lang) {
+  const file = 'akademi-30-jou.html';
+  const lab = k => LL[k][lang] || LL[k].kw;
+  const courseN = COURSE_NAME[lang] || COURSE_NAME.kw;
+  const pageTitle = `${courseN} — ${lab('libTitle')} | KreyòlAIHub`;
+  const desc = lab('intro');
+  const groups = []; const seen = {};
+  lessons.forEach(L => { if (!seen[L.sec]) { seen[L.sec] = []; groups.push([L.sec, seen[L.sec]]); } seen[L.sec].push(L); });
+  const body = groups.map(([sec, ls]) => {
+    const items = ls.map(L => `<li><a href="akademi-leson-${L.id}.html"><span class="n">${L.id}</span><span>${L.icon} ${escT(L.title[lang] || L.title.kw)}</span></a></li>`).join('');
+    return `<h2 class="sec">${escT(secLabel(sec, lang))}</h2><ul class="lsn-list">${items}</ul>`;
+  }).join('\n');
+  const jsonld = {
+    '@context': 'https://schema.org', '@type': 'Course', name: courseN,
+    description: desc, inLanguage: lang === 'kw' ? 'ht' : lang, url: selfUrl(lang, file),
+    provider: { '@type': 'Organization', name: 'KreyòlAIHub', url: 'https://kreyolaihub.com/' },
+    isAccessibleForFree: true,
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', inLanguage: lang === 'kw' ? 'ht' : lang },
+  };
+  return lessonHead(lang, file, pageTitle, desc, jsonld) + `
+<article class="lsn">
+  <div class="crumb"><a href="academy.html">${escT(lab('academy'))}</a> › ${escT(courseN)}</div>
+  <h1>${escT(courseN)}</h1>
+  <div class="meta">${escT(desc)}</div>
+  <a class="cta" href="academy.html">${escT(lab('cta'))}<small>${escT(lab('ctaNote'))}</small></a>
+  ${body}
+</article>
+` + LESSON_FOOT;
+}
+
+function buildLessons() {
+  const win = {};
+  new Function('window', fs.readFileSync(path.join(SITE, 'lessons.js'), 'utf8'))(win);
+  const lessons = win.KAH_LESSONS || [];
+  if (!lessons.length) { console.warn('No lessons found — skipping lesson pages.'); return []; }
+  const total = lessons.length;
+  const files = ['akademi-30-jou.html'].concat(lessons.map(L => `akademi-leson-${L.id}.html`));
+  let n = 0;
+  for (const lang of ['kw', 'fr', 'en']) {
+    fs.writeFileSync(lessonWritePath(lang, 'akademi-30-jou.html'), lessonIndexPage(lessons, lang)); n++;
+    for (const L of lessons) { fs.writeFileSync(lessonWritePath(lang, `akademi-leson-${L.id}.html`), lessonPage(L, lang, total)); n++; }
+  }
+  console.log('Generated', n, 'crawlable lesson pages (', files.length, 'x 3 languages ).');
+  return files;
+}
+
 function build() {
   LANGS.forEach(l => fs.mkdirSync(path.join(SITE, l), { recursive: true }));
   let made = 0;
@@ -203,9 +372,12 @@ function build() {
   }
   console.log('Generated', made, 'language pages from', PAGES.length, 'source pages.');
 
+  // ---- crawlable Academy lesson pages ----
+  const lessonFiles = buildLessons();
+
   // ---- sitemap.xml ----
   const urls = [];
-  for (const file of PAGES) {
+  for (const file of PAGES.concat(lessonFiles)) {
     const entry = ['kw', 'fr', 'en'].map(l =>
       `    <xhtml:link rel="alternate" hreflang="${l === 'kw' ? 'ht' : l}" href="${selfUrl(l, file)}"/>`
     ).concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${selfUrl('kw', file)}"/>`).join('\n');

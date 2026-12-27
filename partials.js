@@ -185,6 +185,7 @@
               <a href="blog.html">Blog</a>
               <a href="academy.html" data-kw="Akademi" data-fr="Académie" data-en="Academy">Academy</a>
               <a href="academy.html" data-kw="30 Jou pou Aprann AI" data-fr="30 Jours pour Apprendre l'AI" data-en="30 Days to Learn AI">30 Jou pou Aprann AI</a>
+              <a href="akademi-30-jou.html" data-kw="Tout leson yo" data-fr="Toutes les leçons" data-en="All lessons">Tout leson yo</a>
             </div>
             <div>
               <h4 data-kw="${cols.build.kw}" data-fr="${cols.build.fr}" data-en="${cols.build.en}">${cols.build[l]}</h4>
